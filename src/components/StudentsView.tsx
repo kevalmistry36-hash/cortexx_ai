@@ -69,10 +69,13 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
   // Lock background page scroll while modal is open so mobile touch scrolling stays inside the modal
   useEffect(() => {
     if (!showModal && !studentToDelete) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, [showModal, studentToDelete]);
 
@@ -1339,46 +1342,49 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
         </div>
       )}
 
-      {/* Admission / Edit Student Modal (Portaled to document.body for exact mobile viewport fit & smooth scrolling) */}
+      {/* Admission / Edit Student Modal (Dedicated mobile-first bottom-sheet scrollable layout + desktop centered modal) */}
       {showModal &&
         createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm overflow-hidden"
+            className="fixed inset-0 z-[9999] flex flex-col justify-end sm:items-center sm:justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-sm overflow-hidden"
             role="dialog"
             aria-modal="true"
             aria-labelledby="student-admission-modal-title"
           >
             <form
               onSubmit={handleSaveStudent}
-              className="modal-viewport-fit bg-neutral-900 border border-neutral-800 rounded-2xl flex flex-col overflow-hidden shadow-2xl"
+              className="mobile-sheet-modal bg-neutral-900 border-t border-x border-b-0 sm:border border-neutral-800 rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl"
             >
-              {/* Pinned Modal Header */}
-              <div className="shrink-0 flex items-center justify-between gap-2.5 px-3.5 sm:px-6 py-3 sm:py-3.5 border-b border-neutral-800 bg-neutral-900">
-                <div className="min-w-0 flex-1">
-                  <h3
-                    id="student-admission-modal-title"
-                    className="text-sm sm:text-lg font-black tracking-tight text-neutral-100 truncate"
+              {/* Pinned Mobile Sheet Handle & Modal Header */}
+              <div className="shrink-0 px-4 sm:px-6 pt-2.5 sm:pt-3.5 pb-3 sm:pb-3.5 border-b border-neutral-800 bg-neutral-900">
+                <div className="sm:hidden w-11 h-1 rounded-full bg-neutral-600/40 mx-auto mb-2.5" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
+                    <h3
+                      id="student-admission-modal-title"
+                      className="text-base sm:text-lg font-black tracking-tight text-neutral-100 truncate"
+                    >
+                      {editingStudent ? 'Edit Student Details' : 'New Student Admission'}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-neutral-400 font-semibold mt-0.5 truncate">
+                      {editingStudent ? `Updating ${editingStudent.id}` : 'Auto-generated ID & Enrollment Number'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCloseModal}
+                    aria-label="Close modal"
+                    className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 bg-neutral-950 sm:bg-transparent hover:bg-neutral-800 border border-neutral-800 sm:border-transparent rounded-xl sm:rounded-lg transition-colors shrink-0 cursor-pointer"
                   >
-                    {editingStudent ? 'Edit Student Details' : 'New Student Admission'}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-neutral-400 font-semibold mt-0.5 truncate">
-                    {editingStudent ? `Updating ${editingStudent.id}` : 'Auto-generated ID & Enrollment Number'}
-                  </p>
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCloseModal}
-                  aria-label="Close modal"
-                  className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 rounded-lg transition-colors shrink-0 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
               </div>
 
-              {/* Scrollable Form Body */}
-              <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden modal-scroll-area px-3.5 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-3.5">
+              {/* Dedicated Touch-Scrollable Form Body */}
+              <div className="flex-1 sm:flex-auto min-h-0 overflow-y-scroll sm:overflow-y-auto overflow-x-hidden modal-scroll-area px-4 sm:px-6 pt-3.5 pb-8 sm:py-4 space-y-4 sm:space-y-3.5">
                 {!editingStudent && (
-                  <div className="p-2.5 sm:p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
+                  <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 text-neutral-300 font-medium min-w-0">
                       <FileSpreadsheet className="w-4 h-4 text-[#587731] dark:text-[#8CB752] shrink-0" />
                       <span className="leading-snug break-words">Enrolling multiple students from a spreadsheet?</span>
@@ -1397,14 +1403,14 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 )}
 
                 {formError && (
-                  <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500 dark:text-rose-400 break-words">
+                  <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500 dark:text-rose-400 break-words">
                     {formError}
                   </div>
                 )}
 
                 {/* Student Name */}
                 <div className="min-w-0">
-                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Student Full Name *
                   </label>
                   <input
@@ -1413,18 +1419,18 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     value={formName}
                     onChange={e => setFormName(e.target.value)}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                   />
                 </div>
 
                 {/* Mobile & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-3 min-w-0">
                   <div className="min-w-0">
-                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                       Mobile Number (+91) *
                     </label>
                     <div className="relative min-w-0">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-neutral-500 pointer-events-none">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-neutral-500 pointer-events-none">
                         +91
                       </span>
                       <input
@@ -1434,13 +1440,13 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         value={formPhone}
                         onChange={e => setFormPhone(e.target.value.replace(/\D/g, ''))}
                         placeholder="9825012345"
-                        className="w-full min-w-0 max-w-full box-border pl-11 pr-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                        className="w-full min-w-0 max-w-full box-border pl-11 pr-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-mono font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                       />
                     </div>
                   </div>
 
                   <div className="min-w-0">
-                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -1449,20 +1455,20 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       value={formEmail}
                       onChange={e => setFormEmail(e.target.value)}
                       placeholder="student@example.com"
-                      className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                     />
                   </div>
                 </div>
 
                 {/* Course Selector */}
                 <div className="min-w-0">
-                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Select Course *
                   </label>
                   <select
                     value={formCourseId}
                     onChange={e => setFormCourseId(e.target.value)}
-                    className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
                   >
                     {courses.map(course => (
                       <option key={course.id} value={course.id}>
@@ -1477,15 +1483,15 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 </div>
 
                 {/* Fee Status (Dropbox: Paid / Unpaid) & Amount Paid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-3 min-w-0">
                   <div className="min-w-0">
-                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                       Fee Status (Dropbox) *
                     </label>
                     <select
                       value={formFeeStatus}
                       onChange={e => handleFormFeeStatusChange(e.target.value as PaymentStatus)}
-                      className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
                     >
                       <option value="paid" className="bg-neutral-900 text-emerald-400 font-semibold">
                         ✓ Paid (Full Fee: ₹{courseFee.toLocaleString('en-IN')})
@@ -1500,7 +1506,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                   </div>
 
                   <div className="min-w-0">
-                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                       Amount Paid (₹)
                     </label>
                     <input
@@ -1509,9 +1515,9 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       max={courseFee}
                       value={formAmountPaid}
                       onChange={e => handleFormAmountPaidChange(Number(e.target.value))}
-                      className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-mono font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
                     />
-                    <div className="text-[11px] text-neutral-500 mt-1 flex items-center justify-between gap-2 font-mono font-semibold">
+                    <div className="text-[11px] text-neutral-500 mt-1.5 flex items-center justify-between gap-2 font-mono font-semibold">
                       <span className="truncate">Balance: ₹{Math.max(0, courseFee - formAmountPaid).toLocaleString('en-IN')}</span>
                       <span className={`shrink-0 ${formAmountPaid >= courseFee ? 'text-emerald-600 dark:text-emerald-400 font-black' : formAmountPaid === 0 ? 'text-rose-600 dark:text-rose-400 font-black' : 'text-amber-600 dark:text-amber-400 font-black'}`}>
                         {formAmountPaid >= courseFee ? 'Full Paid' : formAmountPaid === 0 ? 'Unpaid' : 'Partial'}
@@ -1525,41 +1531,41 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Assign Phase Workflow *
                   </label>
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 min-w-0">
+                  <div className="grid grid-cols-3 gap-2 min-w-0">
                     <button
                       type="button"
                       onClick={() => setFormPhase(1)}
-                      className={`min-w-0 py-2 px-1 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                      className={`min-w-0 py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         formPhase === 1
                           ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-md font-black'
                           : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
                       }`}
                     >
-                      <span className="text-[11px] sm:text-xs leading-tight truncate max-w-full">Phase 1</span>
+                      <span className="text-xs leading-tight truncate max-w-full">Phase 1</span>
                       <span className="text-[10px] opacity-90 font-mono leading-tight truncate max-w-full">Keval</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormPhase(2)}
-                      className={`min-w-0 py-2 px-1 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                      className={`min-w-0 py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         formPhase === 2
                           ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-md font-black'
                           : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
                       }`}
                     >
-                      <span className="text-[11px] sm:text-xs leading-tight truncate max-w-full">Phase 2</span>
+                      <span className="text-xs leading-tight truncate max-w-full">Phase 2</span>
                       <span className="text-[10px] opacity-90 font-mono leading-tight truncate max-w-full">Hiren</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormPhase(3)}
-                      className={`min-w-0 py-2 px-1 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                      className={`min-w-0 py-2.5 sm:py-2 px-1.5 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         formPhase === 3
                           ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-md font-black'
                           : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
                       }`}
                     >
-                      <span className="text-[11px] sm:text-xs leading-tight truncate max-w-full">Phase 3</span>
+                      <span className="text-xs leading-tight truncate max-w-full">Phase 3</span>
                       <span className="text-[10px] opacity-90 font-mono leading-tight truncate max-w-full">Shweta</span>
                     </button>
                   </div>
@@ -1572,14 +1578,14 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
 
                 {/* Enrollment Date */}
                 <div className="min-w-0">
-                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Enrollment Date
                   </label>
                   <input
                     type="date"
                     value={formEnrollmentDate}
                     onChange={e => setFormEnrollmentDate(e.target.value)}
-                    className="w-full min-w-0 max-w-full block box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full block box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-mono font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
                   />
                 </div>
 
@@ -1594,7 +1600,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         type="button"
                         key={method}
                         onClick={() => setFormPaymentMethod(method)}
-                        className={`min-w-0 py-2 px-2 text-xs rounded-xl border text-center transition-all cursor-pointer truncate ${
+                        className={`min-w-0 py-2.5 sm:py-2 px-2 text-xs rounded-xl border text-center transition-all cursor-pointer truncate ${
                           formPaymentMethod === method
                             ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] font-black shadow-sm'
                             : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
@@ -1608,31 +1614,31 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
 
                 {/* Notes */}
                 <div className="min-w-0">
-                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Administrative Notes (Optional)
                   </label>
                   <textarea
-                    rows={2}
+                    rows={3}
                     value={formNotes}
                     onChange={e => setFormNotes(e.target.value)}
                     placeholder="e.g. Paid first installment via UPI. Batch timings confirmed."
-                    className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-base sm:text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                   />
                 </div>
               </div>
 
-              {/* Pinned Modal Actions Footer */}
-              <div className="shrink-0 flex items-center justify-end gap-2 sm:gap-2.5 px-3.5 sm:px-6 py-3 border-t border-neutral-800 bg-neutral-900">
+              {/* Pinned Mobile & Desktop Modal Actions Footer */}
+              <div className="shrink-0 flex items-center justify-end gap-2.5 px-4 sm:px-6 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:py-3 border-t border-neutral-800 bg-neutral-900 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="flex-1 sm:flex-none px-4 py-2.5 text-xs font-bold text-neutral-300 hover:text-neutral-100 bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 rounded-xl transition-colors cursor-pointer text-center"
+                  className="flex-1 sm:flex-none px-4 py-3 sm:py-2.5 text-sm sm:text-xs font-bold text-neutral-300 hover:text-neutral-100 bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 rounded-xl transition-colors cursor-pointer text-center"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 sm:flex-none px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-all cursor-pointer border border-[#486228] text-center whitespace-nowrap"
+                  className="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-sm sm:text-xs rounded-xl shadow-md transition-all cursor-pointer border border-[#486228] text-center whitespace-nowrap"
                 >
                   {editingStudent ? 'Save Changes' : 'Confirm Admission'}
                 </button>

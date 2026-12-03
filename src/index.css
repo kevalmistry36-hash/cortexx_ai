@@ -273,26 +273,40 @@ html.light footer {
   }
 }
 
-/* Mobile-safe viewport-fitted modal container & smooth touch scroll area */
+/* Mobile-first full-fit bottom sheet & desktop centered scrollable modal */
+.mobile-sheet-modal {
+  width: 100%;
+  max-width: 100%;
+  height: 94%;
+  max-height: 94%;
+}
+
+@media (min-width: 640px) {
+  .mobile-sheet-modal {
+    width: 100%;
+    max-width: 32rem;
+    height: auto;
+    max-height: 90%;
+  }
+}
+
 .modal-viewport-fit {
   width: 100%;
-  max-width: calc(100vw - 1.5rem);
-  max-height: 84vh;
-  max-height: 84dvh;
+  max-width: calc(100% - 1.5rem);
+  max-height: 88%;
 }
 
 @media (min-width: 640px) {
   .modal-viewport-fit {
-    max-width: 32rem;
-    max-height: 88vh;
-    max-height: 88dvh;
+    max-width: 28rem;
+    max-height: 88%;
   }
 }
 
 .modal-scroll-area {
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 
 /* Custom smooth scrollbar */
