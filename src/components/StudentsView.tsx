@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Student, Course, PaymentStatus, PaymentMethod, Invoice, PhaseNumber, PhasePerson } from '../types';
 import { getNextStudentId, getNextEnrollmentId, saveStudent, deleteStudent, updateStudentFeeStatus, getInvoices, getNextInvoiceNumber, saveInvoice } from '../services/storage';
 import { Search, Plus, User, Users, Phone, Mail, BookOpen, Trash2, Edit3, Receipt, IndianRupee, ArrowUpDown, FileSpreadsheet, CheckCircle2, RotateCcw, X, AlertTriangle, Download, FileDown, ShieldCheck, Check, Calendar, Clock, LayoutGrid, LayoutList } from 'lucide-react';
@@ -59,11 +60,21 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
   const [formError, setFormError] = useState('');
 
   // Sync external add modal prop
-  React.useEffect(() => {
+  useEffect(() => {
     if (isAddModalOpen) {
       openAddModal();
     }
   }, [isAddModalOpen]);
+
+  // Lock background page scroll while modal is open so mobile touch scrolling stays inside the modal
+  useEffect(() => {
+    if (!showModal && !studentToDelete) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [showModal, studentToDelete]);
 
   const selectedCourse = courses.find(c => c.id === formCourseId) || courses[0];
   const courseFee = selectedCourse?.fee || 6000;
@@ -1328,38 +1339,49 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
         </div>
       )}
 
-      {/* Admission / Edit Student Modal */}
-      {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
-            {/* Pinned Modal Header */}
-            <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-neutral-900">
-              <div className="min-w-0">
-                <h3 className="text-base sm:text-lg font-black tracking-tight text-neutral-100 truncate">
-                  {editingStudent ? 'Edit Student Details' : 'New Student Admission'}
-                </h3>
-                <p className="text-[11px] sm:text-xs text-neutral-400 font-semibold mt-0.5 truncate">
-                  {editingStudent ? `Updating ${editingStudent.id}` : 'Auto-generated ID & Enrollment Number'}
-                </p>
+      {/* Admission / Edit Student Modal (Portaled to document.body for exact mobile viewport fit & smooth scrolling) */}
+      {showModal &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="student-admission-modal-title"
+          >
+            <form
+              onSubmit={handleSaveStudent}
+              className="modal-viewport-fit bg-neutral-900 border border-neutral-800 rounded-2xl flex flex-col overflow-hidden shadow-2xl"
+            >
+              {/* Pinned Modal Header */}
+              <div className="shrink-0 flex items-center justify-between gap-2.5 px-3.5 sm:px-6 py-3 sm:py-3.5 border-b border-neutral-800 bg-neutral-900">
+                <div className="min-w-0 flex-1">
+                  <h3
+                    id="student-admission-modal-title"
+                    className="text-sm sm:text-lg font-black tracking-tight text-neutral-100 truncate"
+                  >
+                    {editingStudent ? 'Edit Student Details' : 'New Student Admission'}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-neutral-400 font-semibold mt-0.5 truncate">
+                    {editingStudent ? `Updating ${editingStudent.id}` : 'Auto-generated ID & Enrollment Number'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCloseModal}
+                  aria-label="Close modal"
+                  className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 rounded-lg transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={handleCloseModal}
-                aria-label="Close modal"
-                className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 rounded-lg transition-colors shrink-0 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            {/* Form wrapping scrollable body + pinned footer */}
-            <form onSubmit={handleSaveStudent} className="flex flex-col flex-1 min-h-0 overflow-hidden">
-              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+              {/* Scrollable Form Body */}
+              <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden modal-scroll-area px-3.5 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-3.5">
                 {!editingStudent && (
-                  <div className="p-2.5 sm:p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="p-2.5 sm:p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
                     <div className="flex items-center gap-2 text-neutral-300 font-medium min-w-0">
                       <FileSpreadsheet className="w-4 h-4 text-[#587731] dark:text-[#8CB752] shrink-0" />
-                      <span className="leading-snug">Enrolling multiple students from a spreadsheet?</span>
+                      <span className="leading-snug break-words">Enrolling multiple students from a spreadsheet?</span>
                     </div>
                     <button
                       type="button"
@@ -1367,7 +1389,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         handleCloseModal();
                         setIsBulkImportOpen(true);
                       }}
-                      className="text-[#587731] dark:text-[#8CB752] hover:underline font-black shrink-0 cursor-pointer"
+                      className="text-[#587731] dark:text-[#8CB752] hover:underline font-black shrink-0 self-start sm:self-auto cursor-pointer"
                     >
                       Bulk Import Excel →
                     </button>
@@ -1375,13 +1397,13 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 )}
 
                 {formError && (
-                  <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500 dark:text-rose-400">
+                  <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500 dark:text-rose-400 break-words">
                     {formError}
                   </div>
                 )}
 
                 {/* Student Name */}
-                <div>
+                <div className="min-w-0">
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                     Student Full Name *
                   </label>
@@ -1391,18 +1413,18 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     value={formName}
                     onChange={e => setFormName(e.target.value)}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                   />
                 </div>
 
                 {/* Mobile & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+                  <div className="min-w-0">
                     <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                       Mobile Number (+91) *
                     </label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-neutral-500">
+                    <div className="relative min-w-0">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-neutral-500 pointer-events-none">
                         +91
                       </span>
                       <input
@@ -1412,12 +1434,12 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         value={formPhone}
                         onChange={e => setFormPhone(e.target.value.replace(/\D/g, ''))}
                         placeholder="9825012345"
-                        className="w-full pl-11 pr-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                        className="w-full min-w-0 max-w-full box-border pl-11 pr-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                       />
                     </div>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                       Email Address *
                     </label>
@@ -1427,20 +1449,20 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       value={formEmail}
                       onChange={e => setFormEmail(e.target.value)}
                       placeholder="student@example.com"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                     />
                   </div>
                 </div>
 
                 {/* Course Selector */}
-                <div>
+                <div className="min-w-0">
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                     Select Course *
                   </label>
                   <select
                     value={formCourseId}
                     onChange={e => setFormCourseId(e.target.value)}
-                    className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
                   >
                     {courses.map(course => (
                       <option key={course.id} value={course.id}>
@@ -1455,15 +1477,15 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 </div>
 
                 {/* Fee Status (Dropbox: Paid / Unpaid) & Amount Paid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+                  <div className="min-w-0">
                     <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                       Fee Status (Dropbox) *
                     </label>
                     <select
                       value={formFeeStatus}
                       onChange={e => handleFormFeeStatusChange(e.target.value as PaymentStatus)}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
                     >
                       <option value="paid" className="bg-neutral-900 text-emerald-400 font-semibold">
                         ✓ Paid (Full Fee: ₹{courseFee.toLocaleString('en-IN')})
@@ -1477,7 +1499,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     </select>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                       Amount Paid (₹)
                     </label>
@@ -1487,11 +1509,11 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       max={courseFee}
                       value={formAmountPaid}
                       onChange={e => handleFormAmountPaidChange(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
                     />
-                    <div className="text-[11px] text-neutral-500 mt-1 flex items-center justify-between font-mono font-semibold">
-                      <span>Balance: ₹{Math.max(0, courseFee - formAmountPaid).toLocaleString('en-IN')}</span>
-                      <span className={formAmountPaid >= courseFee ? 'text-emerald-600 dark:text-emerald-400 font-black' : formAmountPaid === 0 ? 'text-rose-600 dark:text-rose-400 font-black' : 'text-amber-600 dark:text-amber-400 font-black'}>
+                    <div className="text-[11px] text-neutral-500 mt-1 flex items-center justify-between gap-2 font-mono font-semibold">
+                      <span className="truncate">Balance: ₹{Math.max(0, courseFee - formAmountPaid).toLocaleString('en-IN')}</span>
+                      <span className={`shrink-0 ${formAmountPaid >= courseFee ? 'text-emerald-600 dark:text-emerald-400 font-black' : formAmountPaid === 0 ? 'text-rose-600 dark:text-rose-400 font-black' : 'text-amber-600 dark:text-amber-400 font-black'}`}>
                         {formAmountPaid >= courseFee ? 'Full Paid' : formAmountPaid === 0 ? 'Unpaid' : 'Partial'}
                       </span>
                     </div>
@@ -1499,46 +1521,46 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 </div>
 
                 {/* Phase Selection (Phase 1 Keval / Phase 2 Hiren / Phase 3 Shweta) */}
-                <div>
+                <div className="min-w-0">
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Assign Phase Workflow *
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 min-w-0">
                     <button
                       type="button"
                       onClick={() => setFormPhase(1)}
-                      className={`py-2 px-1.5 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                      className={`min-w-0 py-2 px-1 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         formPhase === 1
                           ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-md font-black'
                           : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
                       }`}
                     >
-                      <span className="text-xs leading-tight">Phase 1</span>
-                      <span className="text-[10px] opacity-90 font-mono leading-tight">Keval</span>
+                      <span className="text-[11px] sm:text-xs leading-tight truncate max-w-full">Phase 1</span>
+                      <span className="text-[10px] opacity-90 font-mono leading-tight truncate max-w-full">Keval</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormPhase(2)}
-                      className={`py-2 px-1.5 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                      className={`min-w-0 py-2 px-1 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         formPhase === 2
                           ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-md font-black'
                           : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
                       }`}
                     >
-                      <span className="text-xs leading-tight">Phase 2</span>
-                      <span className="text-[10px] opacity-90 font-mono leading-tight">Hiren</span>
+                      <span className="text-[11px] sm:text-xs leading-tight truncate max-w-full">Phase 2</span>
+                      <span className="text-[10px] opacity-90 font-mono leading-tight truncate max-w-full">Hiren</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormPhase(3)}
-                      className={`py-2 px-1.5 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                      className={`min-w-0 py-2 px-1 sm:px-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         formPhase === 3
                           ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-md font-black'
                           : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
                       }`}
                     >
-                      <span className="text-xs leading-tight">Phase 3</span>
-                      <span className="text-[10px] opacity-90 font-mono leading-tight">Shweta</span>
+                      <span className="text-[11px] sm:text-xs leading-tight truncate max-w-full">Phase 3</span>
+                      <span className="text-[10px] opacity-90 font-mono leading-tight truncate max-w-full">Shweta</span>
                     </button>
                   </div>
                   <p className="text-[11px] text-neutral-400 mt-1.5 font-medium leading-snug">
@@ -1549,7 +1571,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 </div>
 
                 {/* Enrollment Date */}
-                <div>
+                <div className="min-w-0">
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                     Enrollment Date
                   </label>
@@ -1557,22 +1579,22 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     type="date"
                     value={formEnrollmentDate}
                     onChange={e => setFormEnrollmentDate(e.target.value)}
-                    className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full block box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
                   />
                 </div>
 
                 {/* Payment Method */}
-                <div>
+                <div className="min-w-0">
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1.5">
                     Payment Method
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 min-w-0">
                     {(['UPI', 'Cash', 'Bank Transfer', 'Card'] as PaymentMethod[]).map(method => (
                       <button
                         type="button"
                         key={method}
                         onClick={() => setFormPaymentMethod(method)}
-                        className={`py-2 px-2 text-xs rounded-xl border text-center transition-all cursor-pointer whitespace-nowrap ${
+                        className={`min-w-0 py-2 px-2 text-xs rounded-xl border text-center transition-all cursor-pointer truncate ${
                           formPaymentMethod === method
                             ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] font-black shadow-sm'
                             : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
@@ -1585,7 +1607,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 </div>
 
                 {/* Notes */}
-                <div>
+                <div className="min-w-0">
                   <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
                     Administrative Notes (Optional)
                   </label>
@@ -1594,116 +1616,118 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     value={formNotes}
                     onChange={e => setFormNotes(e.target.value)}
                     placeholder="e.g. Paid first installment via UPI. Batch timings confirmed."
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
                   />
                 </div>
               </div>
 
               {/* Pinned Modal Actions Footer */}
-              <div className="shrink-0 flex items-center justify-end gap-2.5 px-4 sm:px-6 py-3 border-t border-neutral-800 bg-neutral-900">
+              <div className="shrink-0 flex items-center justify-end gap-2 sm:gap-2.5 px-3.5 sm:px-6 py-3 border-t border-neutral-800 bg-neutral-900">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2.5 text-xs font-bold text-neutral-300 hover:text-neutral-100 bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 rounded-xl transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-none px-4 py-2.5 text-xs font-bold text-neutral-300 hover:text-neutral-100 bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 rounded-xl transition-colors cursor-pointer text-center"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-all cursor-pointer border border-[#486228]"
+                  className="flex-1 sm:flex-none px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-all cursor-pointer border border-[#486228] text-center whitespace-nowrap"
                 >
                   {editingStudent ? 'Save Changes' : 'Confirm Admission'}
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* In-App Delete Student Confirmation Modal */}
-      {studentToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
-                  <Trash2 className="w-5 h-5" />
+      {studentToDelete &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm overflow-hidden">
+            <div className="modal-viewport-fit max-w-md bg-neutral-900 border border-neutral-800 rounded-2xl overflow-y-auto modal-scroll-area p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+                    <Trash2 className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-base font-bold text-neutral-100">Delete Student Admission</h3>
+                    <p className="text-xs text-neutral-400 mt-0.5">
+                      Are you sure you want to remove this student?
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-neutral-100">Delete Student Admission</h3>
-                  <p className="text-xs text-neutral-400 mt-0.5">
-                    Are you sure you want to remove this student?
-                  </p>
+                <button
+                  onClick={() => setStudentToDelete(null)}
+                  className="text-neutral-400 hover:text-neutral-200 p-1 rounded-lg shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Student Preview Card */}
+              <div className="bg-neutral-950 border border-neutral-800/90 rounded-xl p-4 space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-neutral-400 shrink-0">Student Name:</span>
+                  <span className="font-bold text-neutral-100 text-sm truncate">{studentToDelete.name}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 font-mono">
+                  <span className="text-neutral-400 shrink-0">Student ID:</span>
+                  <span className="text-orange-400 font-semibold truncate">{studentToDelete.id}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2 font-mono">
+                  <span className="text-neutral-400 shrink-0">Contact:</span>
+                  <span className="text-neutral-300 truncate">+91 {studentToDelete.phone}</span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-neutral-400 shrink-0">Course:</span>
+                  <span className="text-neutral-300 font-medium truncate max-w-[180px] sm:max-w-[210px]">
+                    {studentToDelete.enrolledCourseName}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-t border-neutral-800 pt-2 font-mono">
+                  <span className="text-neutral-400 shrink-0">Fee Status:</span>
+                  <span className="text-neutral-200 text-right">
+                    ₹{studentToDelete.totalPaid.toLocaleString('en-IN')} paid of ₹{studentToDelete.agreedFee.toLocaleString('en-IN')}
+                  </span>
                 </div>
               </div>
-              <button
-                onClick={() => setStudentToDelete(null)}
-                className="text-neutral-400 hover:text-neutral-200 p-1 rounded-lg"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            {/* Student Preview Card */}
-            <div className="bg-neutral-950 border border-neutral-800/90 rounded-xl p-4 space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-neutral-400">Student Name:</span>
-                <span className="font-bold text-neutral-100 text-sm">{studentToDelete.name}</span>
-              </div>
-              <div className="flex items-center justify-between font-mono">
-                <span className="text-neutral-400">Student ID:</span>
-                <span className="text-orange-400 font-semibold">{studentToDelete.id}</span>
-              </div>
-              <div className="flex items-center justify-between font-mono">
-                <span className="text-neutral-400">Contact:</span>
-                <span className="text-neutral-300">+91 {studentToDelete.phone}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-neutral-400">Course:</span>
-                <span className="text-neutral-300 font-medium truncate max-w-[210px]">
-                  {studentToDelete.enrolledCourseName}
-                </span>
-              </div>
-              <div className="flex items-center justify-between border-t border-neutral-800 pt-2 font-mono">
-                <span className="text-neutral-400">Fee Status:</span>
-                <span className="text-neutral-200">
-                  ₹{studentToDelete.totalPaid.toLocaleString('en-IN')} paid of ₹{studentToDelete.agreedFee.toLocaleString('en-IN')}
-                </span>
+              {/* Cascade option */}
+              <label className="flex items-start gap-2.5 cursor-pointer text-xs text-neutral-300 select-none bg-neutral-950/60 p-3 rounded-xl border border-neutral-800">
+                <input
+                  type="checkbox"
+                  checked={deleteFinancials}
+                  onChange={e => setDeleteFinancials(e.target.checked)}
+                  className="mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500 cursor-pointer shrink-0"
+                />
+                <span>Also delete associated Tax Invoice and Payment Receipts for this student</span>
+              </label>
+
+              {/* Action buttons */}
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-800">
+                <button
+                  type="button"
+                  onClick={() => setStudentToDelete(null)}
+                  className="px-4 py-2 text-xs font-semibold text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmDelete}
+                  className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-md shadow-rose-950/50 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Yes, Delete Student</span>
+                </button>
               </div>
             </div>
-
-            {/* Cascade option */}
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-neutral-300 select-none bg-neutral-950/60 p-3 rounded-xl border border-neutral-800">
-              <input
-                type="checkbox"
-                checked={deleteFinancials}
-                onChange={e => setDeleteFinancials(e.target.checked)}
-                className="mt-0.5 rounded border-neutral-700 text-orange-600 focus:ring-orange-500 cursor-pointer"
-              />
-              <span>Also delete associated Tax Invoice and Payment Receipts for this student</span>
-            </label>
-
-            {/* Action buttons */}
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-800">
-              <button
-                type="button"
-                onClick={() => setStudentToDelete(null)}
-                className="px-4 py-2 text-xs font-semibold text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmDelete}
-                className="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-md shadow-rose-950/50 cursor-pointer"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Yes, Delete Student</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* Bulk Student Import from Excel / Spreadsheet Modal */}
       <BulkStudentImportModal

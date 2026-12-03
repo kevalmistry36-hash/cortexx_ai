@@ -273,6 +273,28 @@ html.light footer {
   }
 }
 
+/* Mobile-safe viewport-fitted modal container & smooth touch scroll area */
+.modal-viewport-fit {
+  width: 100%;
+  max-width: calc(100vw - 1.5rem);
+  max-height: 84vh;
+  max-height: 84dvh;
+}
+
+@media (min-width: 640px) {
+  .modal-viewport-fit {
+    max-width: 32rem;
+    max-height: 88vh;
+    max-height: 88dvh;
+  }
+}
+
+.modal-scroll-area {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
 /* Custom smooth scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -284,22 +306,22 @@ html.light footer {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: #3a4f26;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ea580c;
+  background: #587731;
 }
 
 html.light ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f5efdf;
 }
 
 html.light ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c2b694;
 }
 
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: #ea580c;
+  background: #587731;
 }
