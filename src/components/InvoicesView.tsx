@@ -1525,192 +1525,196 @@ Accounts Office, Cortexx AI Institute`;
 
       {/* Generate Invoice Modal */}
       {showGenerateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className={`border rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-5 ${
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+          <div className={`border rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl ${
             isLight ? 'bg-white border-2 border-neutral-300 text-black' : 'bg-neutral-900 border-neutral-800 text-neutral-100'
           }`}>
-            <div className={`flex items-center justify-between pb-3 border-b ${isLight ? 'border-neutral-200' : 'border-neutral-800'}`}>
-              <div>
-                <h3 className={`text-lg font-black tracking-tight ${isLight ? 'text-black' : 'text-neutral-100'}`}>Generate Student Invoice</h3>
-                <p className={`text-xs mt-0.5 font-bold ${isLight ? 'text-black' : 'text-neutral-400'}`}>Creates formal A4 invoice with live arithmetic</p>
+            <div className={`shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b ${isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-900'}`}>
+              <div className="min-w-0">
+                <h3 className={`text-base sm:text-lg font-black tracking-tight truncate ${isLight ? 'text-black' : 'text-neutral-100'}`}>Generate Student Invoice</h3>
+                <p className={`text-[11px] sm:text-xs mt-0.5 font-bold truncate ${isLight ? 'text-black' : 'text-neutral-400'}`}>Creates formal A4 invoice with live arithmetic</p>
               </div>
               <button
+                type="button"
                 onClick={handleCloseGenerateModal}
-                className={`p-1 rounded-lg transition-colors cursor-pointer ${isLight ? 'text-neutral-600 hover:text-black hover:bg-neutral-100' : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800'}`}
+                aria-label="Close modal"
+                className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors shrink-0 cursor-pointer ${isLight ? 'text-neutral-600 hover:text-black hover:bg-neutral-100' : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800'}`}
               >
                 ✕
               </button>
             </div>
 
-            {formError && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-xs font-bold text-rose-500">
-                {formError}
-              </div>
-            )}
-
-            <form onSubmit={handleCreateInvoice} className="space-y-4">
-              {/* Select Student */}
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Select Student *
-                </label>
-                <select
-                  value={selectedStudentId}
-                  onChange={e => {
-                    setSelectedStudentId(e.target.value);
-                    const stu = students.find(s => s.id === e.target.value);
-                    if (stu) {
-                      setSelectedCourseId(stu.enrolledCourseId);
-                      setAmountPaidNow(stu.totalPaid);
-                    }
-                  }}
-                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold focus:outline-none focus:border-orange-500 cursor-pointer ${
-                    isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                  }`}
-                >
-                  {students.map(s => (
-                    <option key={s.id} value={s.id}>
-                      {s.name} ({s.id} · +91 {s.phone})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Course Selection */}
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Course
-                </label>
-                <select
-                  value={selectedCourseId}
-                  onChange={e => setSelectedCourseId(e.target.value)}
-                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold focus:outline-none focus:border-orange-500 cursor-pointer ${
-                    isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                  }`}
-                >
-                  {courses.map(c => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} ({c.duration} · ₹{c.fee.toLocaleString('en-IN')})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Discount Amount & Amount Paid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                    Special Discount (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={baseFee}
-                    value={discountAmount}
-                    onChange={e => setDiscountAmount(Number(e.target.value))}
-                    className={`w-full px-3.5 py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-orange-500 ${
-                      isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                    Amount Paid Today (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={netPayable}
-                    value={amountPaidNow}
-                    onChange={e => setAmountPaidNow(Number(e.target.value))}
-                    className={`w-full px-3.5 py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-orange-500 ${
-                      isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              {/* Live Arithmetic Breakdown Summary */}
-              <div className={`p-3.5 border rounded-xl space-y-1.5 text-xs font-mono ${
-                isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800/80'
-              }`}>
-                <div className={`flex justify-between ${isLight ? 'text-black font-bold' : 'text-neutral-400'}`}>
-                  <span>Course Standard Fee:</span>
-                  <span className="font-bold">₹{baseFee.toLocaleString('en-IN')}</span>
-                </div>
-                {discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
-                    <span>Discount Applied:</span>
-                    <span>- ₹{discountAmount.toLocaleString('en-IN')}</span>
+            <form onSubmit={handleCreateInvoice} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+                {formError && (
+                  <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500">
+                    {formError}
                   </div>
                 )}
-                <div className={`flex justify-between font-black pt-1 border-t ${isLight ? 'border-neutral-200 text-black' : 'border-neutral-800 text-neutral-200'}`}>
-                  <span>Net Payable Amount:</span>
-                  <span>₹{netPayable.toLocaleString('en-IN')}</span>
-                </div>
-                <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
-                  <span>Payment Recorded:</span>
-                  <span>₹{amountPaidNow.toLocaleString('en-IN')}</span>
-                </div>
-                <div className={`flex justify-between font-black pt-1 border-t ${isLight ? 'border-neutral-200 text-rose-700' : 'border-neutral-800 text-amber-400'}`}>
-                  <span>Remaining Due Balance:</span>
-                  <span>₹{calcRemainingBalance.toLocaleString('en-IN')}</span>
-                </div>
-              </div>
 
-              {/* Payment Method */}
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Payment Method
-                </label>
-                <div className="grid grid-cols-4 gap-2">
-                  {(['UPI', 'Cash', 'Bank Transfer', 'Card'] as PaymentMethod[]).map(method => (
-                    <button
-                      type="button"
-                      key={method}
-                      onClick={() => setPaymentMethod(method)}
-                      className={`py-1.5 text-xs font-black rounded-lg border text-center transition-colors cursor-pointer ${
-                        paymentMethod === method
-                          ? 'bg-orange-500/20 text-orange-600 dark:text-orange-400 border-orange-500'
-                          : isLight
-                          ? 'bg-neutral-50 text-black border-neutral-300 hover:bg-neutral-200'
-                          : 'bg-neutral-950 text-neutral-400 border-neutral-800 hover:text-white'
+                {/* Select Student */}
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Select Student *
+                  </label>
+                  <select
+                    value={selectedStudentId}
+                    onChange={e => {
+                      setSelectedStudentId(e.target.value);
+                      const stu = students.find(s => s.id === e.target.value);
+                      if (stu) {
+                        setSelectedCourseId(stu.enrolledCourseId);
+                        setAmountPaidNow(stu.totalPaid);
+                      }
+                    }}
+                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-bold focus:outline-none focus:border-[#587731] cursor-pointer ${
+                      isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                    }`}
+                  >
+                    {students.map(s => (
+                      <option key={s.id} value={s.id}>
+                        {s.name} ({s.id} · +91 {s.phone})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Course Selection */}
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Course
+                  </label>
+                  <select
+                    value={selectedCourseId}
+                    onChange={e => setSelectedCourseId(e.target.value)}
+                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-bold focus:outline-none focus:border-[#587731] cursor-pointer ${
+                      isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                    }`}
+                  >
+                    {courses.map(c => (
+                      <option key={c.id} value={c.id}>
+                        {c.name} ({c.duration} · ₹{c.fee.toLocaleString('en-IN')})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Discount Amount & Amount Paid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                      Special Discount (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={baseFee}
+                      value={discountAmount}
+                      onChange={e => setDiscountAmount(Number(e.target.value))}
+                      className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-[#587731] ${
+                        isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                       }`}
-                    >
-                      {method}
-                    </button>
-                  ))}
+                    />
+                  </div>
+
+                  <div>
+                    <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                      Amount Paid Today (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={netPayable}
+                      value={amountPaidNow}
+                      onChange={e => setAmountPaidNow(Number(e.target.value))}
+                      className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-[#587731] ${
+                        isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                {/* Live Arithmetic Breakdown Summary */}
+                <div className={`p-3 sm:p-3.5 border rounded-xl space-y-1.5 text-xs font-mono ${
+                  isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800/80'
+                }`}>
+                  <div className={`flex justify-between ${isLight ? 'text-black font-bold' : 'text-neutral-400'}`}>
+                    <span>Course Standard Fee:</span>
+                    <span className="font-bold">₹{baseFee.toLocaleString('en-IN')}</span>
+                  </div>
+                  {discountAmount > 0 && (
+                    <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+                      <span>Discount Applied:</span>
+                      <span>- ₹{discountAmount.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
+                  <div className={`flex justify-between font-black pt-1 border-t ${isLight ? 'border-neutral-200 text-black' : 'border-neutral-800 text-neutral-200'}`}>
+                    <span>Net Payable Amount:</span>
+                    <span>₹{netPayable.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+                    <span>Payment Recorded:</span>
+                    <span>₹{amountPaidNow.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className={`flex justify-between font-black pt-1 border-t ${isLight ? 'border-neutral-200 text-rose-700' : 'border-neutral-800 text-amber-400'}`}>
+                    <span>Remaining Due Balance:</span>
+                    <span>₹{calcRemainingBalance.toLocaleString('en-IN')}</span>
+                  </div>
+                </div>
+
+                {/* Payment Method */}
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1.5 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Payment Method
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {(['UPI', 'Cash', 'Bank Transfer', 'Card'] as PaymentMethod[]).map(method => (
+                      <button
+                        type="button"
+                        key={method}
+                        onClick={() => setPaymentMethod(method)}
+                        className={`py-2 px-2 text-xs font-black rounded-xl border text-center transition-colors cursor-pointer whitespace-nowrap ${
+                          paymentMethod === method
+                            ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm'
+                            : isLight
+                            ? 'bg-neutral-50 text-black border-neutral-300 hover:bg-neutral-200'
+                            : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:text-white'
+                        }`}
+                      >
+                        {method}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Notes */}
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Invoice Notes / Terms
+                  </label>
+                  <input
+                    type="text"
+                    value={invoiceNotes}
+                    onChange={e => setInvoiceNotes(e.target.value)}
+                    placeholder="Tuition fee for 1-Month Practical AI Course"
+                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-xs sm:text-sm font-bold focus:outline-none focus:border-[#587731] ${
+                      isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                    }`}
+                  />
                 </div>
               </div>
 
-              {/* Notes */}
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Invoice Notes / Terms
-                </label>
-                <input
-                  type="text"
-                  value={invoiceNotes}
-                  onChange={e => setInvoiceNotes(e.target.value)}
-                  placeholder="Tuition fee for 1-Month Practical AI Course"
-                  className={`w-full px-3 py-2 border rounded-xl text-xs font-bold focus:outline-none focus:border-orange-500 ${
-                    isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                  }`}
-                />
-              </div>
-
-              <div className={`flex items-center justify-end gap-3 pt-3 border-t ${isLight ? 'border-neutral-200' : 'border-neutral-800'}`}>
+              <div className={`shrink-0 flex items-center justify-end gap-2.5 px-4 sm:px-6 py-3 border-t ${isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-900'}`}>
                 <button
                   type="button"
                   onClick={handleCloseGenerateModal}
-                  className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer ${isLight ? 'text-neutral-700 hover:text-black hover:bg-neutral-100' : 'text-neutral-400 hover:text-neutral-200'}`}
+                  className={`px-4 py-2.5 text-xs font-bold rounded-xl border cursor-pointer ${isLight ? 'text-neutral-700 border-neutral-300 hover:text-black hover:bg-neutral-100' : 'text-neutral-300 border-neutral-800 hover:text-neutral-100 hover:bg-neutral-800'}`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer border border-[#486228]"
                 >
                   <Receipt className="w-4 h-4" />
                   <span>Generate & Preview</span>
@@ -1723,132 +1727,136 @@ Accounts Office, Cortexx AI Institute`;
 
       {/* Record Payment Installment Modal */}
       {showPaymentModal && paymentInvoice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className={`border rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 ${
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+          <div className={`border rounded-2xl w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl ${
             isLight ? 'bg-white border-2 border-neutral-300 text-black' : 'bg-neutral-900 border-neutral-800 text-neutral-100'
           }`}>
-            <div className={`flex items-center justify-between pb-3 border-b ${isLight ? 'border-neutral-200' : 'border-neutral-800'}`}>
-              <div>
-                <h3 className={`text-lg font-black tracking-tight ${isLight ? 'text-black' : 'text-neutral-100'}`}>Record Fee Payment</h3>
-                <p className={`text-xs mt-0.5 font-bold ${isLight ? 'text-black' : 'text-neutral-400'}`}>
+            <div className={`shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b ${isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-900'}`}>
+              <div className="min-w-0">
+                <h3 className={`text-base sm:text-lg font-black tracking-tight truncate ${isLight ? 'text-black' : 'text-neutral-100'}`}>Record Fee Payment</h3>
+                <p className={`text-[11px] sm:text-xs mt-0.5 font-bold truncate ${isLight ? 'text-black' : 'text-neutral-400'}`}>
                   Official Payment Collection & Ledger Receipt
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setShowPaymentModal(false)}
-                className={`p-1 rounded-lg transition-colors cursor-pointer ${isLight ? 'text-neutral-600 hover:text-black hover:bg-neutral-100' : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800'}`}
+                aria-label="Close modal"
+                className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors shrink-0 cursor-pointer ${isLight ? 'text-neutral-600 hover:text-black hover:bg-neutral-100' : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800'}`}
               >
                 ✕
               </button>
             </div>
 
-            {/* Dedicated Student Details Box in Pure Black Font */}
-            <div className={`p-4 rounded-xl border-2 space-y-1.5 ${
-              isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-200'
-            }`}>
-              <div className={`text-[10px] font-black uppercase tracking-wider ${isLight ? 'text-black' : 'text-neutral-400'}`}>
-                Student Payment Details
-              </div>
-              <div className={`text-lg font-black tracking-tight ${isLight ? 'text-black' : 'text-white'}`}>
-                {paymentInvoice.studentName}
-              </div>
-              <div className={`text-xs font-mono space-y-0.5 pt-1 border-t ${isLight ? 'border-neutral-200 text-black font-bold' : 'border-neutral-800/80 text-neutral-300'}`}>
-                <p><span className="font-black">Course: </span><span className={isLight ? 'text-black font-black' : 'text-white font-bold'}>{paymentInvoice.courseName}</span></p>
-                <p><span className="font-black">Student ID: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>{paymentInvoice.studentId}</span> · <span className="font-black">Invoice: </span><span className="text-orange-600 dark:text-orange-400 font-black">{paymentInvoice.invoiceNumber}</span></p>
-                {paymentInvoice.studentPhone && (
-                  <p><span className="font-black">Mobile: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>+91 {paymentInvoice.studentPhone}</span></p>
-                )}
-                {paymentInvoice.studentEmail && (
-                  <p><span className="font-black">Email: </span><span className={isLight ? 'text-black font-bold' : 'text-neutral-300'}>{paymentInvoice.studentEmail}</span></p>
-                )}
-              </div>
-            </div>
-
-            <form onSubmit={handleConfirmPayment} className="space-y-4">
-              <div className={`p-3.5 border rounded-xl space-y-1.5 text-xs font-mono ${
-                isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-200'
-              }`}>
-                <div className={`flex justify-between ${isLight ? 'text-black font-bold' : 'text-neutral-400'}`}>
-                  <span>Total Payable:</span>
-                  <span className={`font-black ${isLight ? 'text-black' : 'text-neutral-100'}`}>₹{paymentInvoice.totalPayable.toLocaleString('en-IN')}</span>
+            <form onSubmit={handleConfirmPayment} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+                {/* Dedicated Student Details Box in Pure Black Font */}
+                <div className={`p-3.5 sm:p-4 rounded-xl border-2 space-y-1.5 ${
+                  isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-200'
+                }`}>
+                  <div className={`text-[10px] font-black uppercase tracking-wider ${isLight ? 'text-black' : 'text-neutral-400'}`}>
+                    Student Payment Details
+                  </div>
+                  <div className={`text-base sm:text-lg font-black tracking-tight ${isLight ? 'text-black' : 'text-white'}`}>
+                    {paymentInvoice.studentName}
+                  </div>
+                  <div className={`text-xs font-mono space-y-0.5 pt-1 border-t ${isLight ? 'border-neutral-200 text-black font-bold' : 'border-neutral-800/80 text-neutral-300'}`}>
+                    <p><span className="font-black">Course: </span><span className={isLight ? 'text-black font-black' : 'text-white font-bold'}>{paymentInvoice.courseName}</span></p>
+                    <p><span className="font-black">Student ID: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>{paymentInvoice.studentId}</span> · <span className="font-black">Invoice: </span><span className="text-[#587731] dark:text-[#8CB752] font-black">{paymentInvoice.invoiceNumber}</span></p>
+                    {paymentInvoice.studentPhone && (
+                      <p><span className="font-black">Mobile: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>+91 {paymentInvoice.studentPhone}</span></p>
+                    )}
+                    {paymentInvoice.studentEmail && (
+                      <p className="break-all"><span className="font-black">Email: </span><span className={isLight ? 'text-black font-bold' : 'text-neutral-300'}>{paymentInvoice.studentEmail}</span></p>
+                    )}
+                  </div>
                 </div>
-                <div className={`flex justify-between ${isLight ? 'text-emerald-800 font-bold' : 'text-emerald-400'}`}>
-                  <span>Previously Paid:</span>
-                  <span className="font-black">₹{paymentInvoice.amountPaid.toLocaleString('en-IN')}</span>
+
+                <div className={`p-3 sm:p-3.5 border rounded-xl space-y-1.5 text-xs font-mono ${
+                  isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-200'
+                }`}>
+                  <div className={`flex justify-between ${isLight ? 'text-black font-bold' : 'text-neutral-400'}`}>
+                    <span>Total Payable:</span>
+                    <span className={`font-black ${isLight ? 'text-black' : 'text-neutral-100'}`}>₹{paymentInvoice.totalPayable.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className={`flex justify-between ${isLight ? 'text-emerald-800 font-bold' : 'text-emerald-400'}`}>
+                    <span>Previously Paid:</span>
+                    <span className="font-black">₹{paymentInvoice.amountPaid.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className={`flex justify-between font-black pt-1 border-t ${isLight ? 'border-neutral-200 text-rose-700' : 'border-neutral-800 text-amber-400'}`}>
+                    <span>Current Outstanding Balance:</span>
+                    <span className="font-mono text-sm">₹{paymentInvoice.remainingBalance.toLocaleString('en-IN')}</span>
+                  </div>
                 </div>
-                <div className={`flex justify-between font-black pt-1 border-t ${isLight ? 'border-neutral-200 text-rose-700' : 'border-neutral-800 text-amber-400'}`}>
-                  <span>Current Outstanding Balance:</span>
-                  <span className="font-mono text-sm">₹{paymentInvoice.remainingBalance.toLocaleString('en-IN')}</span>
+
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Payment Amount to Collect (₹) *
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    min={1}
+                    max={paymentInvoice.remainingBalance}
+                    value={payAmount}
+                    onChange={e => setPayAmount(Number(e.target.value))}
+                    className={`w-full px-3.5 py-2.5 border rounded-xl text-sm font-mono font-black focus:outline-none focus:border-[#587731] ${
+                      isLight ? 'bg-white border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                    }`}
+                  />
+                </div>
+
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1.5 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Payment Method
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {(['UPI', 'Cash', 'Bank Transfer', 'Card'] as PaymentMethod[]).map(method => (
+                      <button
+                        type="button"
+                        key={method}
+                        onClick={() => setPayMethod(method)}
+                        className={`py-2 px-2 text-xs font-black rounded-xl border text-center transition-colors cursor-pointer whitespace-nowrap ${
+                          payMethod === method
+                            ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm'
+                            : isLight
+                            ? 'bg-neutral-100 text-black border-neutral-300 hover:bg-neutral-200'
+                            : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:text-white'
+                        }`}
+                      >
+                        {method}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className={`block text-[11px] sm:text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
+                    Transaction / UPI Reference Number
+                  </label>
+                  <input
+                    type="text"
+                    value={payRef}
+                    onChange={e => setPayRef(e.target.value)}
+                    placeholder="e.g. UPI/260314092144/COR"
+                    className={`w-full px-3.5 py-2.5 sm:py-2 border rounded-xl text-xs font-mono font-bold focus:outline-none focus:border-[#587731] ${
+                      isLight ? 'bg-white border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                    }`}
+                  />
                 </div>
               </div>
 
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Payment Amount to Collect (₹) *
-                </label>
-                <input
-                  type="number"
-                  required
-                  min={1}
-                  max={paymentInvoice.remainingBalance}
-                  value={payAmount}
-                  onChange={e => setPayAmount(Number(e.target.value))}
-                  className={`w-full px-3.5 py-2.5 border rounded-xl text-sm font-mono font-black focus:outline-none focus:border-orange-500 ${
-                    isLight ? 'bg-white border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                  }`}
-                />
-              </div>
-
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Payment Method
-                </label>
-                <div className="grid grid-cols-4 gap-2">
-                  {(['UPI', 'Cash', 'Bank Transfer', 'Card'] as PaymentMethod[]).map(method => (
-                    <button
-                      type="button"
-                      key={method}
-                      onClick={() => setPayMethod(method)}
-                      className={`py-1.5 text-xs font-black rounded-lg border text-center transition-colors cursor-pointer ${
-                        payMethod === method
-                          ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                          : isLight
-                          ? 'bg-neutral-100 text-black border-neutral-300 hover:bg-neutral-200'
-                          : 'bg-neutral-950 text-neutral-400 border-neutral-800 hover:text-white'
-                      }`}
-                    >
-                      {method}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className={`block text-xs font-black uppercase tracking-wider mb-1 ${isLight ? 'text-black' : 'text-neutral-300'}`}>
-                  Transaction / UPI Reference Number
-                </label>
-                <input
-                  type="text"
-                  value={payRef}
-                  onChange={e => setPayRef(e.target.value)}
-                  placeholder="e.g. UPI/260314092144/COR"
-                  className={`w-full px-3.5 py-2 border rounded-xl text-xs font-mono font-bold focus:outline-none focus:border-orange-500 ${
-                    isLight ? 'bg-white border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
-                  }`}
-                />
-              </div>
-
-              <div className={`flex items-center justify-end gap-3 pt-3 border-t ${isLight ? 'border-neutral-200' : 'border-neutral-800'}`}>
+              <div className={`shrink-0 flex items-center justify-end gap-2.5 px-4 sm:px-6 py-3 border-t ${isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-900'}`}>
                 <button
                   type="button"
                   onClick={() => setShowPaymentModal(false)}
-                  className={`px-4 py-2 text-xs font-bold rounded-lg cursor-pointer ${isLight ? 'text-neutral-700 hover:text-black hover:bg-neutral-100' : 'text-neutral-400 hover:text-neutral-200'}`}
+                  className={`px-4 py-2.5 text-xs font-bold rounded-xl border cursor-pointer ${isLight ? 'text-neutral-700 border-neutral-300 hover:text-black hover:bg-neutral-100' : 'text-neutral-300 border-neutral-800 hover:text-neutral-100 hover:bg-neutral-800'}`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer border border-[#486228]"
                 >
                   <CheckCircle className="w-4 h-4 stroke-[2.5]" />
                   <span>Confirm & Issue Receipt</span>
@@ -1861,8 +1869,8 @@ Accounts Office, Cortexx AI Institute`;
 
       {/* Delete Invoice Confirmation Modal */}
       {invoiceToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">

@@ -356,130 +356,137 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
       {/* Course Edit/Create Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-              <h3 className="text-lg font-bold text-neutral-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-neutral-900">
+              <h3 className="text-base sm:text-lg font-black tracking-tight text-neutral-100 truncate">
                 {editingCourse ? 'Edit Course Curriculum' : 'Add New Course'}
               </h3>
-              <button onClick={handleCloseModal} className="text-neutral-400 hover:text-neutral-200 p-1">
-                ✕
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                aria-label="Close modal"
+                className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 rounded-lg transition-colors shrink-0 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {formError && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg text-xs text-rose-400">
-                {formError}
-              </div>
-            )}
+            <form onSubmit={handleSaveCourse} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+                {formError && (
+                  <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500 dark:text-rose-400">
+                    {formError}
+                  </div>
+                )}
 
-            <form onSubmit={handleSaveCourse} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1">
-                  Course Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={e => setName(e.target.value)}
-                  placeholder="e.g. 1-Month Practical AI Course"
-                  className="w-full px-3.5 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1">
-                    Duration
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    Course Name *
                   </label>
                   <input
                     type="text"
-                    value={duration}
-                    onChange={e => setDuration(e.target.value)}
-                    placeholder="1 Month"
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    required
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    placeholder="e.g. 1-Month Practical AI Course"
+                    className="w-full px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                      Duration
+                    </label>
+                    <input
+                      type="text"
+                      value={duration}
+                      onChange={e => setDuration(e.target.value)}
+                      placeholder="1 Month"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                      Mode
+                    </label>
+                    <input
+                      type="text"
+                      value={mode}
+                      onChange={e => setMode(e.target.value)}
+                      placeholder="100% Online"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                      Standard Fee (₹)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={fee}
+                      onChange={e => setFee(Number(e.target.value))}
+                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="certCheck"
+                    checked={certificateIncluded}
+                    onChange={e => setCertificateIncluded(e.target.checked)}
+                    className="rounded border-neutral-700 text-[#587731] focus:ring-[#587731]"
+                  />
+                  <label htmlFor="certCheck" className="text-xs font-medium text-neutral-300">
+                    Official Course Certificate Included upon Completion
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    Course Overview Description
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={description}
+                    onChange={e => setDescription(e.target.value)}
+                    placeholder="Hands-on practical AI mastery from foundation to agentic tools."
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1">
-                    Mode
+                  <label className="block text-[11px] sm:text-xs font-black text-neutral-300 uppercase tracking-wider mb-1">
+                    Curriculum Modules (1 per line) *
                   </label>
-                  <input
-                    type="text"
-                    value={mode}
-                    onChange={e => setMode(e.target.value)}
-                    placeholder="100% Online"
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1">
-                    Standard Fee (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={fee}
-                    onChange={e => setFee(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-sm font-mono text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                  <textarea
+                    rows={5}
+                    required
+                    value={modulesText}
+                    onChange={e => setModulesText(e.target.value)}
+                    placeholder="01. AI Tools & Productivity&#10;02. Prompt Engineering&#10;03. AI Image Generation..."
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs font-mono text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="certCheck"
-                  checked={certificateIncluded}
-                  onChange={e => setCertificateIncluded(e.target.checked)}
-                  className="rounded border-neutral-700 text-[#587731] focus:ring-[#587731]"
-                />
-                <label htmlFor="certCheck" className="text-xs text-neutral-300">
-                  Official Course Certificate Included upon Completion
-                </label>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1">
-                  Course Overview Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={description}
-                  onChange={e => setDescription(e.target.value)}
-                  placeholder="Hands-on practical AI mastery from foundation to agentic tools."
-                  className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-1">
-                  Curriculum Modules (1 per line) *
-                </label>
-                <textarea
-                  rows={5}
-                  required
-                  value={modulesText}
-                  onChange={e => setModulesText(e.target.value)}
-                  placeholder="01. AI Tools & Productivity&#10;02. Prompt Engineering&#10;03. AI Image Generation..."
-                  className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-neutral-800">
+              <div className="shrink-0 flex items-center justify-end gap-2.5 px-4 sm:px-6 py-3 border-t border-neutral-800 bg-neutral-900">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 text-xs font-semibold text-neutral-400 hover:text-neutral-200"
+                  className="px-4 py-2.5 text-xs font-bold text-neutral-300 hover:text-neutral-100 bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 rounded-xl transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-colors cursor-pointer"
+                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-colors cursor-pointer border border-[#486228]"
                 >
                   Save Course
                 </button>
@@ -491,8 +498,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
       {/* In-App Delete Course Confirmation Modal */}
       {courseToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-md max-h-[92dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-4 sm:space-y-5">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
