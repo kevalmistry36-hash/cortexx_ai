@@ -1525,10 +1525,16 @@ Accounts Office, Cortexx AI Institute`;
 
       {/* Generate Invoice Modal */}
       {showGenerateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className={`border rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl ${
-            isLight ? 'bg-white border-2 border-neutral-300 text-black' : 'bg-neutral-900 border-neutral-800 text-neutral-100'
-          }`}>
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+          style={{ width: '100vw', height: '100dvh' }}
+        >
+          <div
+            className={`mobile-sheet-modal border rounded-2xl w-full max-w-lg flex flex-col overflow-hidden shadow-2xl ${
+              isLight ? 'bg-white border-2 border-neutral-300 text-black' : 'bg-neutral-900 border-neutral-800 text-neutral-100'
+            }`}
+            style={{ width: '100%', maxHeight: 'calc(100dvh - 16px)' }}
+          >
             <div className={`shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b ${isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-900'}`}>
               <div className="min-w-0">
                 <h3 className={`text-base sm:text-lg font-black tracking-tight truncate ${isLight ? 'text-black' : 'text-neutral-100'}`}>Generate Student Invoice</h3>
@@ -1545,7 +1551,14 @@ Accounts Office, Cortexx AI Institute`;
             </div>
 
             <form onSubmit={handleCreateInvoice} className="flex flex-col flex-1 min-h-0 overflow-hidden">
-              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+              <div
+                className="flex-1 min-h-0 overflow-y-scroll overflow-x-hidden modal-scroll-area px-4 sm:px-6 py-3.5 space-y-3.5"
+                style={{
+                  maxHeight: 'calc(100dvh - 156px)',
+                  overflowY: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                }}
+              >
                 {formError && (
                   <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500">
                     {formError}
@@ -1727,10 +1740,16 @@ Accounts Office, Cortexx AI Institute`;
 
       {/* Record Payment Installment Modal */}
       {showPaymentModal && paymentInvoice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className={`border rounded-2xl w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl ${
-            isLight ? 'bg-white border-2 border-neutral-300 text-black' : 'bg-neutral-900 border-neutral-800 text-neutral-100'
-          }`}>
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+          style={{ width: '100vw', height: '100dvh' }}
+        >
+          <div
+            className={`mobile-sheet-modal border rounded-2xl w-full max-w-md flex flex-col overflow-hidden shadow-2xl ${
+              isLight ? 'bg-white border-2 border-neutral-300 text-black' : 'bg-neutral-900 border-neutral-800 text-neutral-100'
+            }`}
+            style={{ width: '100%', maxHeight: 'calc(100dvh - 16px)' }}
+          >
             <div className={`shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b ${isLight ? 'border-neutral-200 bg-white' : 'border-neutral-800 bg-neutral-900'}`}>
               <div className="min-w-0">
                 <h3 className={`text-base sm:text-lg font-black tracking-tight truncate ${isLight ? 'text-black' : 'text-neutral-100'}`}>Record Fee Payment</h3>
@@ -1749,7 +1768,14 @@ Accounts Office, Cortexx AI Institute`;
             </div>
 
             <form onSubmit={handleConfirmPayment} className="flex flex-col flex-1 min-h-0 overflow-hidden">
-              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+              <div
+                className="flex-1 min-h-0 overflow-y-scroll overflow-x-hidden modal-scroll-area px-4 sm:px-6 py-3.5 space-y-3.5"
+                style={{
+                  maxHeight: 'calc(100dvh - 156px)',
+                  overflowY: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                }}
+              >
                 {/* Dedicated Student Details Box in Pure Black Font */}
                 <div className={`p-3.5 sm:p-4 rounded-xl border-2 space-y-1.5 ${
                   isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-200'

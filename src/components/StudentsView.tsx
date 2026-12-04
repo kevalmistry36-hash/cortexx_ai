@@ -58,6 +58,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
   const [formNotes, setFormNotes] = useState('');
   const [formPhase, setFormPhase] = useState<PhaseNumber>(1);
   const [formError, setFormError] = useState('');
+  const modalScrollRef = React.useRef<HTMLDivElement | null>(null);
 
   // Sync external add modal prop
   useEffect(() => {
@@ -1342,23 +1343,25 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
         </div>
       )}
 
-      {/* Admission / Edit Student Modal (Dedicated mobile-first bottom-sheet scrollable layout + desktop centered modal) */}
+      {/* Admission / Edit Student Modal (Dedicated mobile-first scrollable layout + desktop centered modal) */}
       {showModal &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] flex flex-col justify-end sm:items-center sm:justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-sm overflow-hidden"
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto"
+            style={{ width: '100vw', height: '100dvh' }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="student-admission-modal-title"
           >
             <form
               onSubmit={handleSaveStudent}
-              className="mobile-sheet-modal bg-neutral-900 border-t border-x border-b-0 sm:border border-neutral-800 rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl"
+              className="mobile-sheet-modal bg-neutral-900 border border-neutral-800 rounded-2xl flex flex-col overflow-hidden shadow-2xl"
+              style={{ width: '100%', maxHeight: 'calc(100dvh - 16px)' }}
             >
               {/* Pinned Mobile Sheet Handle & Modal Header */}
-              <div className="shrink-0 px-4 sm:px-6 pt-2.5 sm:pt-3.5 pb-3 sm:pb-3.5 border-b border-neutral-800 bg-neutral-900">
-                <div className="sm:hidden w-11 h-1 rounded-full bg-neutral-600/40 mx-auto mb-2.5" aria-hidden="true" />
-                <div className="flex items-center justify-between gap-2.5">
+              <div className="shrink-0 px-3.5 sm:px-6 pt-2.5 sm:pt-3.5 pb-2.5 sm:pb-3 border-b border-neutral-800 bg-neutral-900">
+                <div className="sm:hidden w-10 h-1 rounded-full bg-neutral-500/40 mx-auto mb-2" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <h3
                       id="student-admission-modal-title"
@@ -1370,21 +1373,48 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       {editingStudent ? `Updating ${editingStudent.id}` : 'Auto-generated ID & Enrollment Number'}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCloseModal}
-                    aria-label="Close modal"
-                    className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 bg-neutral-950 sm:bg-transparent hover:bg-neutral-800 border border-neutral-800 sm:border-transparent rounded-xl sm:rounded-lg transition-colors shrink-0 cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const el = modalScrollRef.current;
+                        if (!el) return;
+                        const isNearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 40;
+                        el.scrollTo({
+                          top: isNearBottom ? 0 : el.scrollTop + Math.max(180, el.clientHeight * 0.65),
+                          behavior: 'smooth',
+                        });
+                      }}
+                      title="Scroll form fields"
+                      className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/35 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                    >
+                      <ArrowUpDown className="w-3 h-3" />
+                      <span>Scroll</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCloseModal}
+                      aria-label="Close modal"
+                      className="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-neutral-100 bg-neutral-950 sm:bg-transparent hover:bg-neutral-800 border border-neutral-800 sm:border-transparent rounded-xl sm:rounded-lg transition-colors shrink-0 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
 
               {/* Dedicated Touch-Scrollable Form Body */}
-              <div className="flex-1 sm:flex-auto min-h-0 overflow-y-scroll sm:overflow-y-auto overflow-x-hidden modal-scroll-area px-4 sm:px-6 pt-3.5 pb-8 sm:py-4 space-y-4 sm:space-y-3.5">
+              <div
+                ref={modalScrollRef}
+                className="flex-1 min-h-0 overflow-y-scroll overflow-x-hidden modal-scroll-area px-3.5 sm:px-6 pt-3 pb-6 sm:py-4 space-y-3 sm:space-y-3.5"
+                style={{
+                  maxHeight: 'calc(100dvh - 156px)',
+                  overflowY: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                }}
+              >
                 {!editingStudent && (
-                  <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div className="p-2.5 sm:p-3 bg-neutral-950 border border-neutral-800 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
                     <div className="flex items-center gap-2 text-neutral-300 font-medium min-w-0">
                       <FileSpreadsheet className="w-4 h-4 text-[#587731] dark:text-[#8CB752] shrink-0" />
                       <span className="leading-snug break-words">Enrolling multiple students from a spreadsheet?</span>

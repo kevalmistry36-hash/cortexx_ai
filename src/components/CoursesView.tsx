@@ -356,8 +356,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
       {/* Course Edit/Create Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+          style={{ width: '100vw', height: '100dvh' }}
+        >
+          <div
+            className="mobile-sheet-modal bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-lg flex flex-col overflow-hidden shadow-2xl"
+            style={{ width: '100%', maxHeight: 'calc(100dvh - 16px)' }}
+          >
             <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-neutral-900">
               <h3 className="text-base sm:text-lg font-black tracking-tight text-neutral-100 truncate">
                 {editingCourse ? 'Edit Course Curriculum' : 'Add New Course'}
@@ -373,7 +379,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             </div>
 
             <form onSubmit={handleSaveCourse} className="flex flex-col flex-1 min-h-0 overflow-hidden">
-              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 space-y-3.5">
+              <div
+                className="flex-1 min-h-0 overflow-y-scroll overflow-x-hidden modal-scroll-area px-4 sm:px-6 py-3.5 space-y-3.5"
+                style={{
+                  maxHeight: 'calc(100dvh - 156px)',
+                  overflowY: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                }}
+              >
                 {formError && (
                   <div className="p-2.5 sm:p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs font-bold text-rose-500 dark:text-rose-400">
                     {formError}

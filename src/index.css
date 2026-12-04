@@ -273,37 +273,45 @@ html.light footer {
   }
 }
 
-/* Mobile-first full-fit bottom sheet & desktop centered scrollable modal */
+/* Mobile-first full-fit scrollable modal & guaranteed touch-scroll body */
 .mobile-sheet-modal {
-  width: 100%;
+  width: calc(100vw - 16px);
   max-width: 100%;
-  height: 94%;
-  max-height: 94%;
+  max-height: calc(100vh - 16px) !important;
+  max-height: calc(100dvh - 16px) !important;
+  margin: auto;
 }
 
 @media (min-width: 640px) {
   .mobile-sheet-modal {
     width: 100%;
     max-width: 32rem;
-    height: auto;
-    max-height: 90%;
+    max-height: calc(100vh - 32px) !important;
+    max-height: calc(100dvh - 32px) !important;
   }
 }
 
 .modal-viewport-fit {
-  width: 100%;
-  max-width: calc(100% - 1.5rem);
-  max-height: 88%;
+  width: calc(100vw - 16px);
+  max-width: 28rem;
+  max-height: calc(100vh - 20px) !important;
+  max-height: calc(100dvh - 20px) !important;
+  margin: auto;
 }
 
 @media (min-width: 640px) {
   .modal-viewport-fit {
     max-width: 28rem;
-    max-height: 88%;
+    max-height: calc(100vh - 32px) !important;
+    max-height: calc(100dvh - 32px) !important;
   }
 }
 
 .modal-scroll-area {
+  max-height: calc(100vh - 156px) !important;
+  max-height: calc(100dvh - 156px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   touch-action: pan-y;
