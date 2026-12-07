@@ -130,6 +130,25 @@
           window.WebSocket.CLOSING = OrigWS.CLOSING;
           window.WebSocket.CLOSED = OrigWS.CLOSED;
         }
+
+        // Automatically purge stale PWA Service Worker asset caches when a new UI build is loaded
+        try {
+          var UI_BUILD_VERSION = '2026-12-04-compact-modal-v5';
+          var prevVersion = localStorage.getItem('cortexx_ui_build_version');
+          if (prevVersion !== UI_BUILD_VERSION) {
+            localStorage.setItem('cortexx_ui_build_version', UI_BUILD_VERSION);
+            if ('caches' in window) {
+              caches.keys().then(function(names) {
+                names.forEach(function(name) { caches.delete(name); });
+              });
+            }
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker.getRegistrations().then(function(regs) {
+                regs.forEach(function(reg) { reg.update(); });
+              });
+            }
+          }
+        } catch (e) {}
       })();
     </script>
     <title>Cortexx AI Institute & Ad Studio</title>

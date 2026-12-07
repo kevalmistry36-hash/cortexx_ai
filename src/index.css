@@ -276,7 +276,7 @@ html.light footer {
 /* Mobile-first full-fit scrollable modal & guaranteed touch-scroll body */
 .mobile-sheet-modal {
   width: calc(100vw - 16px);
-  max-width: 100%;
+  max-width: 26.5rem;
   max-height: calc(100vh - 16px) !important;
   max-height: calc(100dvh - 16px) !important;
   margin: auto;
@@ -285,15 +285,15 @@ html.light footer {
 @media (min-width: 640px) {
   .mobile-sheet-modal {
     width: 100%;
-    max-width: 32rem;
-    max-height: calc(100vh - 32px) !important;
-    max-height: calc(100dvh - 32px) !important;
+    max-width: 27.5rem;
+    max-height: calc(100vh - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
   }
 }
 
 .modal-viewport-fit {
   width: calc(100vw - 16px);
-  max-width: 28rem;
+  max-width: 26rem;
   max-height: calc(100vh - 20px) !important;
   max-height: calc(100dvh - 20px) !important;
   margin: auto;
@@ -301,15 +301,15 @@ html.light footer {
 
 @media (min-width: 640px) {
   .modal-viewport-fit {
-    max-width: 28rem;
-    max-height: calc(100vh - 32px) !important;
-    max-height: calc(100dvh - 32px) !important;
+    max-width: 27rem;
+    max-height: calc(100vh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
   }
 }
 
 .modal-scroll-area {
-  max-height: calc(100vh - 156px) !important;
-  max-height: calc(100dvh - 156px) !important;
+  max-height: calc(100vh - 116px) !important;
+  max-height: calc(100dvh - 116px) !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch;

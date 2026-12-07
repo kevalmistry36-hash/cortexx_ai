@@ -103,7 +103,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true, // Enables service worker in development / AI Studio preview
+          enabled: false,
           type: 'module',
         },
       }),
