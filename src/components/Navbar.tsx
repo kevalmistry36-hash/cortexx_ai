@@ -1,8 +1,8 @@
 import React from 'react';
 import { CortexxLogo } from './CortexxLogo';
-import { Lock, Settings, Sparkles, LayoutDashboard, Users, BookOpen, Receipt, Sun, Moon, Award, Layers } from 'lucide-react';
+import { Lock, Settings, Sparkles, LayoutDashboard, Users, BookOpen, Receipt, Sun, Moon, Award, Layers, FileText } from 'lucide-react';
 
-export type NavView = 'dashboard' | 'students' | 'courses' | 'invoices' | 'certificates' | 'phase' | 'youtube' | 'ad-studio';
+export type NavView = 'dashboard' | 'students' | 'courses' | 'invoices' | 'admission-letters' | 'certificates' | 'phase' | 'youtube' | 'ad-studio';
 
 interface NavbarProps {
   activeView: NavView;
@@ -28,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'students', label: 'Students', icon: <Users className="w-5 h-5 md:w-3.5 md:h-3.5" /> },
     { id: 'courses', label: 'Courses', icon: <BookOpen className="w-5 h-5 md:w-3.5 md:h-3.5" /> },
     { id: 'invoices', label: 'Invoices', icon: <Receipt className="w-5 h-5 md:w-3.5 md:h-3.5" /> },
+    { id: 'admission-letters', label: 'Admission', icon: <FileText className="w-5 h-5 md:w-3.5 md:h-3.5 text-[#587731] dark:text-[#8CB752]" /> },
     { id: 'certificates', label: 'Certificates', icon: <Award className="w-5 h-5 md:w-3.5 md:h-3.5 text-black dark:text-amber-400" /> },
     { id: 'phase', label: 'Phase', icon: <Layers className="w-5 h-5 md:w-3.5 md:h-3.5 text-[#587731] dark:text-[#8CB752]" /> },
   ];
@@ -143,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ? 'bg-[#FAF6EE]/95 border-t-[#587731] text-[#243315] shadow-[0_-6px_25px_rgba(88,119,49,0.14)]'
           : 'bg-[#11180E]/95 border-t-[#587731]/60 text-neutral-200'
       }`}>
-        <div className="grid grid-cols-6 w-full items-center gap-0.5 max-w-full">
+        <div className="grid grid-cols-7 w-full items-center gap-0.5 max-w-full">
           {navItems
             .map(item => {
               const isActive = activeView === item.id;

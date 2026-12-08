@@ -23,6 +23,7 @@ import {
   CertificateRecord,
   PhaseAssignment,
   PhaseAuditLog,
+  AdmissionLetterRecord,
 } from '../types';
 import {
   getStudents,
@@ -31,6 +32,7 @@ import {
   getReceipts,
   getCertificates,
   saveCertificate,
+  getAdmissionLetters,
 } from './storage';
 
 // Initialize Firebase App & Firestore with specific Database ID
@@ -395,6 +397,74 @@ export async function batchSavePhaseAssignmentsToFirebase(
   }
 }
 
+export async function deletePhaseAssignmentFromFirebase(studentId: string): Promise<void> {
+  const path = `phase_assignments/${studentId}`;
+  try {
+    await deleteDoc(doc(db, 'phase_assignments', studentId));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+  }
+}
+
+// --- Admission Letters ---
+export async function syncAdmissionLetterToFirebase(letter: AdmissionLetterRecord): Promise<{ success: boolean; error?: string }> {
+  const docId = letter.id || letter.letterNumber || letter.studentId;
+  const path = `admission_letters/${docId}`;
+  try {
+    await setDoc(doc(db, 'admission_letters', docId), {
+      id: docId,
+      letterNumber: letter.letterNumber || docId,
+      studentId: letter.studentId || '',
+      studentName: letter.studentName || '',
+      studentPhone: letter.studentPhone || '',
+      studentEmail: letter.studentEmail || '',
+      enrollmentId: letter.enrollmentId || '',
+      courseId: letter.courseId || '',
+      courseName: letter.courseName || '',
+      courseDuration: letter.courseDuration || '1 Month',
+      courseMode: letter.courseMode || '100% Online',
+      agreedFee: Number(letter.agreedFee) || 5000,
+      amountPaid: Number(letter.amountPaid) || 0,
+      paymentStatus: letter.paymentStatus || 'unpaid',
+      enrollmentDate: letter.enrollmentDate || '',
+      batchStartDate: letter.batchStartDate || letter.enrollmentDate || '',
+      batchTiming: letter.batchTiming || '7:00 PM - 8:30 PM IST (Mon - Sat)',
+      assignedMentor: letter.assignedMentor || 'Keval',
+      status: letter.status || 'issued',
+      sentVia: letter.sentVia || 'PDF',
+      sentAt: letter.sentAt || '',
+      notes: letter.notes || '',
+      createdAt: letter.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+    return { success: true };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+    return { success: false, error: String(err) };
+  }
+}
+
+export async function deleteAdmissionLetterFromFirebase(id: string): Promise<void> {
+  const path = `admission_letters/${id}`;
+  try {
+    await deleteDoc(doc(db, 'admission_letters', id));
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, path);
+  }
+}
+
+function syncDeactivatedListFromStudents(students: Student[]): void {
+  const deactivatedKeys: string[] = [];
+  students.forEach(s => {
+    if (s.isDeactivated || s.status === 'deactivated') {
+      if (s.id && !deactivatedKeys.includes(s.id)) deactivatedKeys.push(s.id);
+      const lowerName = s.name?.trim().toLowerCase();
+      if (lowerName && !deactivatedKeys.includes(lowerName)) deactivatedKeys.push(lowerName);
+    }
+  });
+  localStorage.setItem('cortexx_deactivated_students_v1', JSON.stringify(deactivatedKeys));
+}
+
 // ==========================================
 // BULK PUSH: ALL LOCAL DATA TO FIREBASE
 // ==========================================
@@ -412,14 +482,27 @@ export async function pushAllLocalDataToFirebase(): Promise<{
     const invoices = getInvoices();
     const receipts = getReceipts();
     const certs = getCertificates();
+    const admissionLetters = getAdmissionLetters();
 
     // Sync all in parallel
     await Promise.all([
       ...courses.map(c => syncCourseToFirebase(c)),
       ...students.map(s => syncStudentToFirebase(s)),
+      ...students.map(s =>
+        syncPhaseAssignmentToFirebase({
+          studentId: s.id,
+          studentName: s.name,
+          phase: s.phase || 1,
+          assignedPerson: s.phaseAssignedPerson || (s.phase === 2 ? 'Hiren' : s.phase === 3 ? 'Shweta' : 'Keval'),
+          assignedAt: s.phaseAssignedAt || s.enrollmentDate || s.createdAt || new Date().toISOString().split('T')[0],
+          updatedAt: s.phaseUpdatedAt || new Date().toISOString(),
+          updatedBy: s.phaseUpdatedBy || 'Kevalmistry36@gmail.com',
+        })
+      ),
       ...invoices.map(i => syncInvoiceToFirebase(i)),
       ...receipts.map(r => syncReceiptToFirebase(r)),
       ...certs.map(c => syncCertificateToFirebase(c)),
+      ...admissionLetters.map(l => syncAdmissionLetterToFirebase(l)),
     ]);
 
     return {
@@ -453,12 +536,15 @@ export async function fetchAndSyncAllDataFromFirebase(): Promise<{
   certificates: CertificateRecord[];
 }> {
   try {
-    const [coursesSnap, studentsSnap, invoicesSnap, receiptsSnap, certsSnap] = await Promise.allSettled([
+    const [coursesSnap, studentsSnap, invoicesSnap, receiptsSnap, certsSnap, phasesSnap, logsSnap, lettersSnap] = await Promise.allSettled([
       getDocs(collection(db, 'courses')),
       getDocs(collection(db, 'students')),
       getDocs(collection(db, 'invoices')),
       getDocs(collection(db, 'receipts')),
       getDocs(collection(db, 'certificates')),
+      getDocs(collection(db, 'phase_assignments')),
+      getDocs(collection(db, 'phase_audit_logs')),
+      getDocs(collection(db, 'admission_letters')),
     ]);
 
     let updatedAny = false;
@@ -466,60 +552,77 @@ export async function fetchAndSyncAllDataFromFirebase(): Promise<{
     // Courses
     if (coursesSnap.status === 'fulfilled' && !coursesSnap.value.empty) {
       const remote = coursesSnap.value.docs.map(d => d.data() as Course);
-      const local = getCourses();
-      const map = new Map<string, Course>();
-      local.forEach(c => map.set(c.id, c));
-      remote.forEach(c => map.set(c.id, c));
-      const merged = Array.from(map.values());
-      localStorage.setItem('cortexx_courses_v1', JSON.stringify(merged));
+      localStorage.setItem('cortexx_courses_v1', JSON.stringify(remote));
       updatedAny = true;
     }
 
-    // Students
-    if (studentsSnap.status === 'fulfilled' && !studentsSnap.value.empty) {
-      const remote = studentsSnap.value.docs.map(d => d.data() as Student);
-      const local = getStudents();
-      const map = new Map<string, Student>();
-      local.forEach(s => map.set(s.id, s));
-      remote.forEach(s => map.set(s.id, s));
-      const merged = Array.from(map.values());
-      localStorage.setItem('cortexx_students_v1', JSON.stringify(merged));
+    // Phase assignments map
+    const phaseMap = new Map<string, PhaseAssignment>();
+    if (phasesSnap.status === 'fulfilled' && !phasesSnap.value.empty) {
+      phasesSnap.value.docs.forEach(d => {
+        const data = d.data() as PhaseAssignment;
+        if (data?.studentId) {
+          phaseMap.set(data.studentId, data);
+        }
+      });
+    }
+
+    // Students (authoritative cloud sync so additions, edits, deactivations & deletions reflect across devices)
+    if (studentsSnap.status === 'fulfilled') {
+      const remote = studentsSnap.value.docs.map(d => {
+        const s = d.data() as Student;
+        const pa = phaseMap.get(s.id);
+        if (pa) {
+          return {
+            ...s,
+            phase: pa.phase,
+            phaseAssignedPerson: pa.assignedPerson,
+            phaseAssignedAt: pa.assignedAt || s.phaseAssignedAt,
+            phaseUpdatedAt: pa.updatedAt || s.phaseUpdatedAt,
+            phaseUpdatedBy: pa.updatedBy || s.phaseUpdatedBy,
+          };
+        }
+        return s;
+      });
+      localStorage.setItem('cortexx_students_v1', JSON.stringify(remote));
+      syncDeactivatedListFromStudents(remote);
       updatedAny = true;
     }
 
     // Invoices
-    if (invoicesSnap.status === 'fulfilled' && !invoicesSnap.value.empty) {
+    if (invoicesSnap.status === 'fulfilled') {
       const remote = invoicesSnap.value.docs.map(d => d.data() as Invoice);
-      const local = getInvoices();
-      const map = new Map<string, Invoice>();
-      local.forEach(i => map.set(i.invoiceNumber, i));
-      remote.forEach(i => map.set(i.invoiceNumber, i));
-      const merged = Array.from(map.values());
-      localStorage.setItem('cortexx_invoices_v1', JSON.stringify(merged));
+      localStorage.setItem('cortexx_invoices_v1', JSON.stringify(remote));
       updatedAny = true;
     }
 
     // Receipts
-    if (receiptsSnap.status === 'fulfilled' && !receiptsSnap.value.empty) {
+    if (receiptsSnap.status === 'fulfilled') {
       const remote = receiptsSnap.value.docs.map(d => d.data() as PaymentReceipt);
-      const local = getReceipts();
-      const map = new Map<string, PaymentReceipt>();
-      local.forEach(r => map.set(r.receiptNumber, r));
-      remote.forEach(r => map.set(r.receiptNumber, r));
-      const merged = Array.from(map.values());
-      localStorage.setItem('cortexx_receipts_v1', JSON.stringify(merged));
+      localStorage.setItem('cortexx_receipts_v1', JSON.stringify(remote));
       updatedAny = true;
     }
 
     // Certificates
-    if (certsSnap.status === 'fulfilled' && !certsSnap.value.empty) {
+    if (certsSnap.status === 'fulfilled') {
       const remote = certsSnap.value.docs.map(d => d.data() as CertificateRecord);
-      const local = getCertificates();
-      const map = new Map<string, CertificateRecord>();
-      local.forEach(c => map.set(c.id, c));
-      remote.forEach(c => map.set(c.id, c));
-      const merged = Array.from(map.values());
-      localStorage.setItem('cortexx_certificates_v1', JSON.stringify(merged));
+      localStorage.setItem('cortexx_certificates_v1', JSON.stringify(remote));
+      updatedAny = true;
+    }
+
+    // Phase Audit Logs
+    if (logsSnap.status === 'fulfilled' && !logsSnap.value.empty) {
+      const remoteLogs = logsSnap.value.docs
+        .map(d => d.data() as PhaseAuditLog)
+        .sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+      localStorage.setItem('cortexx_phase_audit_logs_v1', JSON.stringify(remoteLogs));
+      updatedAny = true;
+    }
+
+    // Admission Letters
+    if (lettersSnap.status === 'fulfilled' && !lettersSnap.value.empty) {
+      const remoteLetters = lettersSnap.value.docs.map(d => d.data() as AdmissionLetterRecord);
+      localStorage.setItem('cortexx_admission_letters_v1', JSON.stringify(remoteLetters));
       updatedAny = true;
     }
 
@@ -610,19 +713,9 @@ export async function verifyCertificateFromCloud(code: string): Promise<Certific
 export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void {
   try {
     const unsubStudents = onSnapshot(collection(db, 'students'), snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const student = change.doc.data() as Student;
-        const current = getStudents();
-        if (change.type === 'added' || change.type === 'modified') {
-          const idx = current.findIndex(s => s.id === student.id);
-          if (idx >= 0) current[idx] = student;
-          else current.unshift(student);
-        } else if (change.type === 'removed') {
-          const idx = current.findIndex(s => s.id === student.id);
-          if (idx >= 0) current.splice(idx, 1);
-        }
-        localStorage.setItem('cortexx_students_v1', JSON.stringify(current));
-      });
+      const remoteStudents = snapshot.docs.map(d => d.data() as Student);
+      localStorage.setItem('cortexx_students_v1', JSON.stringify(remoteStudents));
+      syncDeactivatedListFromStudents(remoteStudents);
       window.dispatchEvent(new CustomEvent('cortexx-db-change'));
       if (onSync) onSync();
     }, err => {
@@ -630,39 +723,19 @@ export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void 
     });
 
     const unsubCourses = onSnapshot(collection(db, 'courses'), snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const course = change.doc.data() as Course;
-        const current = getCourses();
-        if (change.type === 'added' || change.type === 'modified') {
-          const idx = current.findIndex(c => c.id === course.id);
-          if (idx >= 0) current[idx] = course;
-          else current.push(course);
-        } else if (change.type === 'removed') {
-          const idx = current.findIndex(c => c.id === course.id);
-          if (idx >= 0) current.splice(idx, 1);
-        }
-        localStorage.setItem('cortexx_courses_v1', JSON.stringify(current));
-      });
-      window.dispatchEvent(new CustomEvent('cortexx-db-change'));
-      if (onSync) onSync();
+      if (!snapshot.empty) {
+        const remoteCourses = snapshot.docs.map(d => d.data() as Course);
+        localStorage.setItem('cortexx_courses_v1', JSON.stringify(remoteCourses));
+        window.dispatchEvent(new CustomEvent('cortexx-db-change'));
+        if (onSync) onSync();
+      }
     }, err => {
       handleFirestoreError(err, OperationType.LIST, 'courses');
     });
 
     const unsubInvoices = onSnapshot(collection(db, 'invoices'), snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const inv = change.doc.data() as Invoice;
-        const current = getInvoices();
-        if (change.type === 'added' || change.type === 'modified') {
-          const idx = current.findIndex(i => i.invoiceNumber === inv.invoiceNumber);
-          if (idx >= 0) current[idx] = inv;
-          else current.unshift(inv);
-        } else if (change.type === 'removed') {
-          const idx = current.findIndex(i => i.invoiceNumber === inv.invoiceNumber);
-          if (idx >= 0) current.splice(idx, 1);
-        }
-        localStorage.setItem('cortexx_invoices_v1', JSON.stringify(current));
-      });
+      const remoteInvoices = snapshot.docs.map(d => d.data() as Invoice);
+      localStorage.setItem('cortexx_invoices_v1', JSON.stringify(remoteInvoices));
       window.dispatchEvent(new CustomEvent('cortexx-db-change'));
       if (onSync) onSync();
     }, err => {
@@ -670,19 +743,8 @@ export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void 
     });
 
     const unsubReceipts = onSnapshot(collection(db, 'receipts'), snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const rec = change.doc.data() as PaymentReceipt;
-        const current = getReceipts();
-        if (change.type === 'added' || change.type === 'modified') {
-          const idx = current.findIndex(r => r.receiptNumber === rec.receiptNumber);
-          if (idx >= 0) current[idx] = rec;
-          else current.unshift(rec);
-        } else if (change.type === 'removed') {
-          const idx = current.findIndex(r => r.receiptNumber === rec.receiptNumber);
-          if (idx >= 0) current.splice(idx, 1);
-        }
-        localStorage.setItem('cortexx_receipts_v1', JSON.stringify(current));
-      });
+      const remoteReceipts = snapshot.docs.map(d => d.data() as PaymentReceipt);
+      localStorage.setItem('cortexx_receipts_v1', JSON.stringify(remoteReceipts));
       window.dispatchEvent(new CustomEvent('cortexx-db-change'));
       if (onSync) onSync();
     }, err => {
@@ -690,19 +752,8 @@ export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void 
     });
 
     const unsubCertificates = onSnapshot(collection(db, 'certificates'), snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const cert = change.doc.data() as CertificateRecord;
-        const current = getCertificates();
-        if (change.type === 'added' || change.type === 'modified') {
-          const idx = current.findIndex(c => c.id === cert.id);
-          if (idx >= 0) current[idx] = cert;
-          else current.unshift(cert);
-        } else if (change.type === 'removed') {
-          const idx = current.findIndex(c => c.id === cert.id);
-          if (idx >= 0) current.splice(idx, 1);
-        }
-        localStorage.setItem('cortexx_certificates_v1', JSON.stringify(current));
-      });
+      const remoteCerts = snapshot.docs.map(d => d.data() as CertificateRecord);
+      localStorage.setItem('cortexx_certificates_v1', JSON.stringify(remoteCerts));
       window.dispatchEvent(new CustomEvent('cortexx-db-change'));
       if (onSync) onSync();
     }, err => {
@@ -715,7 +766,7 @@ export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void 
       snapshot.docChanges().forEach(change => {
         const assignment = change.doc.data() as PhaseAssignment;
         const sIdx = currentStudents.findIndex(s => s.id === assignment.studentId);
-        if (sIdx >= 0) {
+        if (sIdx >= 0 && (change.type === 'added' || change.type === 'modified')) {
           currentStudents[sIdx] = {
             ...currentStudents[sIdx],
             phase: assignment.phase,
@@ -736,6 +787,28 @@ export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void 
       handleFirestoreError(err, OperationType.LIST, 'phase_assignments');
     });
 
+    const unsubPhaseAuditLogs = onSnapshot(collection(db, 'phase_audit_logs'), snapshot => {
+      if (!snapshot.empty) {
+        const remoteLogs = snapshot.docs
+          .map(d => d.data() as PhaseAuditLog)
+          .sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+        localStorage.setItem('cortexx_phase_audit_logs_v1', JSON.stringify(remoteLogs));
+        window.dispatchEvent(new CustomEvent('cortexx-db-change'));
+        if (onSync) onSync();
+      }
+    }, err => {
+      handleFirestoreError(err, OperationType.LIST, 'phase_audit_logs');
+    });
+
+    const unsubAdmissionLetters = onSnapshot(collection(db, 'admission_letters'), snapshot => {
+      const remoteLetters = snapshot.docs.map(d => d.data() as AdmissionLetterRecord);
+      localStorage.setItem('cortexx_admission_letters_v1', JSON.stringify(remoteLetters));
+      window.dispatchEvent(new CustomEvent('cortexx-db-change'));
+      if (onSync) onSync();
+    }, err => {
+      handleFirestoreError(err, OperationType.LIST, 'admission_letters');
+    });
+
     return () => {
       unsubStudents();
       unsubCourses();
@@ -743,6 +816,8 @@ export function subscribeToAllFirebaseRealtime(onSync?: () => void): () => void 
       unsubReceipts();
       unsubCertificates();
       unsubPhaseAssignments();
+      unsubPhaseAuditLogs();
+      unsubAdmissionLetters();
     };
   } catch (err) {
     console.error('Failed to subscribe to Firebase realtime:', err);

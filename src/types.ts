@@ -155,3 +155,31 @@ export interface CertificateRecord {
   status?: 'issued' | 'revoked' | 'verified';
 }
 
+export interface AdmissionLetterRecord {
+  id: string; // e.g. COR-ADM-2026-0001
+  letterNumber: string; // e.g. COR-ADM-2026-0001
+  studentId: string;
+  studentName: string;
+  studentPhone: string;
+  studentEmail: string;
+  enrollmentId: string;
+  courseId: string;
+  courseName: string;
+  courseDuration: string;
+  courseMode: string;
+  agreedFee: number;
+  amountPaid: number;
+  paymentStatus: PaymentStatus;
+  enrollmentDate: string;
+  batchStartDate: string;
+  batchTiming: string;
+  assignedMentor: string;
+  status: 'pending' | 'issued' | 'sent';
+  sentVia?: 'PDF' | 'WhatsApp' | 'Email' | 'Print';
+  sentAt?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+

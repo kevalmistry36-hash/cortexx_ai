@@ -1,4 +1,4 @@
-import { Student, Course, Invoice, PaymentReceipt, PaymentMethod, PaymentStatus, CertificateRecord, PhaseAssignment, PhaseAuditLog, PhaseNumber, PhasePerson } from '../types';
+import { Student, Course, Invoice, PaymentReceipt, PaymentMethod, PaymentStatus, CertificateRecord, PhaseAssignment, PhaseAuditLog, PhaseNumber, PhasePerson, AdmissionLetterRecord } from '../types';
 import { INITIAL_COURSES, INITIAL_STUDENTS, INITIAL_INVOICES, INITIAL_RECEIPTS } from '../constants/initialData';
 import {
   syncCourseToFirebase,
@@ -12,7 +12,11 @@ import {
   syncCertificateToFirebase,
   deleteCertificateFromFirebase,
   syncPhaseAssignmentToFirebase,
+  deletePhaseAssignmentFromFirebase,
   batchSavePhaseAssignmentsToFirebase,
+  syncAdmissionLetterToFirebase,
+  deleteAdmissionLetterFromFirebase,
+  pushAllLocalDataToFirebase,
 } from './firebase';
 
 const STORAGE_KEYS = {
@@ -21,6 +25,7 @@ const STORAGE_KEYS = {
   INVOICES: 'cortexx_invoices_v1',
   RECEIPTS: 'cortexx_receipts_v1',
   CERTIFICATES: 'cortexx_certificates_v1',
+  ADMISSION_LETTERS: 'cortexx_admission_letters_v1',
   DEACTIVATED_STUDENTS: 'cortexx_deactivated_students_v1',
   ADMIN_PIN: 'cortexx_admin_pin_v1',
   PHASE_ASSIGNMENTS: 'cortexx_phase_assignments_v1',
@@ -268,6 +273,7 @@ export function saveStudent(student: Student): Student {
     updatedAt: new Date().toISOString(),
     updatedBy: studentToSave.phaseUpdatedBy || 'admin',
   }).catch(() => {});
+  ensureAdmissionLetterForStudent(studentToSave);
   return studentToSave;
 }
 
@@ -381,6 +387,7 @@ export function deleteStudent(studentId: string, deleteAssociatedFinancials: boo
   const students = getStudents().filter(s => s.id !== studentId);
   localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
   deleteStudentFromFirebase(studentId).catch(() => {});
+  deletePhaseAssignmentFromFirebase(studentId).catch(() => {});
 
   if (deleteAssociatedFinancials) {
     const invsToDelete = getInvoices().filter(i => i.studentId === studentId);
@@ -392,9 +399,132 @@ export function deleteStudent(studentId: string, deleteAssociatedFinancials: boo
     const receipts = getReceipts().filter(r => r.studentId !== studentId);
     localStorage.setItem(STORAGE_KEYS.RECEIPTS, JSON.stringify(receipts));
     recsToDelete.forEach(r => deleteReceiptFromFirebase(r.receiptNumber).catch(() => {}));
+
+    const lettersToDelete = getAdmissionLetters().filter(l => l.studentId === studentId);
+    const letters = getAdmissionLetters().filter(l => l.studentId !== studentId);
+    localStorage.setItem(STORAGE_KEYS.ADMISSION_LETTERS, JSON.stringify(letters));
+    lettersToDelete.forEach(l => deleteAdmissionLetterFromFirebase(l.id).catch(() => {}));
   }
 
   emitChange();
+}
+
+// ----------------- Admission Letters -----------------
+export function getAdmissionLetters(): AdmissionLetterRecord[] {
+  if (typeof window === 'undefined') return [];
+  const raw = localStorage.getItem(STORAGE_KEYS.ADMISSION_LETTERS);
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return [];
+  }
+}
+
+export function getNextAdmissionLetterNumber(): string {
+  const letters = getAdmissionLetters();
+  const year = new Date().getFullYear();
+  let maxNum = 0;
+  letters.forEach(l => {
+    const match = (l.letterNumber || l.id || '').match(/COR-ADM-(\d{4})-(\d{4})/);
+    if (match) {
+      const num = parseInt(match[2], 10);
+      if (num > maxNum) maxNum = num;
+    }
+  });
+  return `COR-ADM-${year}-${String(maxNum + 1).padStart(4, '0')}`;
+}
+
+export function saveAdmissionLetter(letter: AdmissionLetterRecord): AdmissionLetterRecord {
+  const letters = getAdmissionLetters();
+  const index = letters.findIndex(l => l.id === letter.id || l.studentId === letter.studentId);
+  const updated: AdmissionLetterRecord = {
+    ...letter,
+    updatedAt: new Date().toISOString(),
+  };
+  if (index >= 0) {
+    letters[index] = updated;
+  } else {
+    letters.unshift(updated);
+  }
+  localStorage.setItem(STORAGE_KEYS.ADMISSION_LETTERS, JSON.stringify(letters));
+  emitChange();
+  syncAdmissionLetterToFirebase(updated).catch(() => {});
+  return updated;
+}
+
+export function deleteAdmissionLetter(id: string): void {
+  const letters = getAdmissionLetters().filter(l => l.id !== id);
+  localStorage.setItem(STORAGE_KEYS.ADMISSION_LETTERS, JSON.stringify(letters));
+  emitChange();
+  deleteAdmissionLetterFromFirebase(id).catch(() => {});
+}
+
+export function ensureAdmissionLetterForStudent(student: Student): AdmissionLetterRecord {
+  const letters = getAdmissionLetters();
+  const courses = getCourses();
+  const course = courses.find(c => c.id === student.enrolledCourseId || c.name === student.enrolledCourseName) || courses[0];
+  const existingIndex = letters.findIndex(l => l.studentId === student.id);
+
+  if (existingIndex >= 0) {
+    const existing = letters[existingIndex];
+    const synced: AdmissionLetterRecord = {
+      ...existing,
+      studentName: student.name,
+      studentPhone: student.phone,
+      studentEmail: student.email,
+      enrollmentId: student.enrollmentId,
+      courseId: student.enrolledCourseId || course?.id || '',
+      courseName: student.enrolledCourseName || course?.name || '1-Month Practical AI Course',
+      courseDuration: course?.duration || existing.courseDuration || '1 Month',
+      courseMode: course?.mode || existing.courseMode || '100% Online',
+      agreedFee: student.agreedFee,
+      amountPaid: student.totalPaid,
+      paymentStatus: student.paymentStatus,
+      enrollmentDate: student.enrollmentDate,
+      assignedMentor: student.phaseAssignedPerson || existing.assignedMentor || 'Keval',
+      updatedAt: new Date().toISOString(),
+    };
+    letters[existingIndex] = synced;
+    localStorage.setItem(STORAGE_KEYS.ADMISSION_LETTERS, JSON.stringify(letters));
+    syncAdmissionLetterToFirebase(synced).catch(() => {});
+    return synced;
+  }
+
+  const numMatch = student.id.match(/COR-STU-(\d{4})-(\d{4})/);
+  const letterNumber = numMatch
+    ? `COR-ADM-${numMatch[1]}-${numMatch[2]}`
+    : getNextAdmissionLetterNumber();
+
+  const newLetter: AdmissionLetterRecord = {
+    id: letterNumber,
+    letterNumber,
+    studentId: student.id,
+    studentName: student.name,
+    studentPhone: student.phone,
+    studentEmail: student.email,
+    enrollmentId: student.enrollmentId,
+    courseId: student.enrolledCourseId || course?.id || '',
+    courseName: student.enrolledCourseName || course?.name || '1-Month Practical AI Course',
+    courseDuration: course?.duration || '1 Month',
+    courseMode: course?.mode || '100% Online',
+    agreedFee: student.agreedFee || course?.fee || 5000,
+    amountPaid: student.totalPaid || 0,
+    paymentStatus: student.paymentStatus || 'unpaid',
+    enrollmentDate: student.enrollmentDate || new Date().toISOString().split('T')[0],
+    batchStartDate: student.enrollmentDate || new Date().toISOString().split('T')[0],
+    batchTiming: '7:00 PM - 8:30 PM IST (Mon - Sat)',
+    assignedMentor: student.phaseAssignedPerson || (student.phase === 2 ? 'Hiren' : student.phase === 3 ? 'Shweta' : 'Keval'),
+    status: 'pending',
+    notes: 'Official Course Admission & Welcome Letter',
+    createdAt: student.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  letters.unshift(newLetter);
+  localStorage.setItem(STORAGE_KEYS.ADMISSION_LETTERS, JSON.stringify(letters));
+  syncAdmissionLetterToFirebase(newLetter).catch(() => {});
+  return newLetter;
 }
 
 // ----------------- Certificates -----------------
@@ -479,62 +609,74 @@ export function toggleStudentDeactivated(studentId: string, studentName?: string
 
   localStorage.setItem(STORAGE_KEYS.DEACTIVATED_STUDENTS, JSON.stringify(deactivated));
 
-  // Sync students in storage
+  // Sync students in storage and Firebase
   const students = getStudents();
   let studentUpdated = false;
+  const studentsToSync: Student[] = [];
   const updatedStudents = students.map(s => {
     const matchesId = idKey && s.id === idKey;
     const matchesName = nameKey && s.name.trim().toLowerCase() === nameKey;
     if (matchesId || matchesName) {
       studentUpdated = true;
-      return {
+      const updatedStu: Student = {
         ...s,
         isDeactivated: nextStatus,
         status: nextStatus ? ('deactivated' as const) : ('active' as const),
       };
+      studentsToSync.push(updatedStu);
+      return updatedStu;
     }
     return s;
   });
   if (studentUpdated) {
     localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(updatedStudents));
+    studentsToSync.forEach(s => syncStudentToFirebase(s).catch(() => {}));
   }
 
-  // Sync invoices in storage
+  // Sync invoices in storage and Firebase
   const invoices = getInvoices();
   let invoiceUpdated = false;
+  const invoicesToSync: Invoice[] = [];
   const updatedInvoices = invoices.map(inv => {
     const matchesId = idKey && inv.studentId === idKey;
     const matchesName = nameKey && inv.studentName.trim().toLowerCase() === nameKey;
     if (matchesId || matchesName) {
       invoiceUpdated = true;
-      return {
+      const updatedInv: Invoice = {
         ...inv,
         isStudentDeactivated: nextStatus,
       };
+      invoicesToSync.push(updatedInv);
+      return updatedInv;
     }
     return inv;
   });
   if (invoiceUpdated) {
     localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(updatedInvoices));
+    invoicesToSync.forEach(i => syncInvoiceToFirebase(i).catch(() => {}));
   }
 
-  // Sync receipts in storage
+  // Sync receipts in storage and Firebase
   const receipts = getReceipts();
   let receiptUpdated = false;
+  const receiptsToSync: PaymentReceipt[] = [];
   const updatedReceipts = receipts.map(rec => {
     const matchesId = idKey && rec.studentId === idKey;
     const matchesName = nameKey && rec.studentName.trim().toLowerCase() === nameKey;
     if (matchesId || matchesName) {
       receiptUpdated = true;
-      return {
+      const updatedRec: PaymentReceipt = {
         ...rec,
         isStudentDeactivated: nextStatus,
       };
+      receiptsToSync.push(updatedRec);
+      return updatedRec;
     }
     return rec;
   });
   if (receiptUpdated) {
     localStorage.setItem(STORAGE_KEYS.RECEIPTS, JSON.stringify(updatedReceipts));
+    receiptsToSync.forEach(r => syncReceiptToFirebase(r).catch(() => {}));
   }
 
   emitChange();
@@ -718,6 +860,22 @@ export function bulkSaveStudents(items: BulkStudentInput[]): {
   localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(updatedInvoices));
   localStorage.setItem(STORAGE_KEYS.RECEIPTS, JSON.stringify(updatedReceipts));
   emitChange();
+
+  // Sync all newly imported records to Firebase Firestore
+  newStudents.forEach(s => {
+    syncStudentToFirebase(s).catch(() => {});
+    syncPhaseAssignmentToFirebase({
+      studentId: s.id,
+      studentName: s.name,
+      phase: s.phase || 1,
+      assignedPerson: s.phaseAssignedPerson || 'Keval',
+      assignedAt: s.phaseAssignedAt || s.enrollmentDate,
+      updatedAt: new Date().toISOString(),
+      updatedBy: s.phaseUpdatedBy || 'system_import',
+    }).catch(() => {});
+  });
+  newInvoices.forEach(inv => syncInvoiceToFirebase(inv).catch(() => {}));
+  newReceipts.forEach(rec => syncReceiptToFirebase(rec).catch(() => {}));
 
   return { addedCount: newStudents.length, students: updatedStudents };
 }
@@ -978,7 +1136,8 @@ export function importDataJson(jsonStr: string): { success: boolean; message: st
       localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(data.certificates));
     }
     emitChange();
-    return { success: true, message: 'Database successfully restored from backup.' };
+    pushAllLocalDataToFirebase().catch(() => {});
+    return { success: true, message: 'Database successfully restored from backup and synced to cloud.' };
   } catch (err: any) {
     return { success: false, message: `Import error: ${err.message || 'Malformed JSON'}` };
   }

@@ -22,6 +22,7 @@ import { BannerStudioView } from './components/BannerStudioView';
 import { YouTubeVideosView } from './components/YouTubeVideosView';
 import { PhaseManagementView } from './components/PhaseManagementView';
 import { CertificatesView } from './components/CertificatesView';
+import { AdmissionLettersView } from './components/AdmissionLettersView';
 import { CertificateVerificationGateway } from './components/CertificateVerificationGateway';
 import { InvoiceModal } from './components/InvoiceModal';
 import { ReceiptModal } from './components/ReceiptModal';
@@ -115,9 +116,24 @@ export default function App() {
       reloadData();
     });
 
+    // 3. Re-sync when mobile app comes back to foreground or regains network/focus
+    const handleForegroundSync = () => {
+      if (document.visibilityState === 'visible') {
+        fetchAndSyncAllDataFromFirebase()
+          .then(() => reloadData())
+          .catch(() => {});
+      }
+    };
+    window.addEventListener('focus', handleForegroundSync);
+    document.addEventListener('visibilitychange', handleForegroundSync);
+    window.addEventListener('online', handleForegroundSync);
+
     return () => {
       unsubscribeDb();
       unsubscribeRealtime();
+      window.removeEventListener('focus', handleForegroundSync);
+      document.removeEventListener('visibilitychange', handleForegroundSync);
+      window.removeEventListener('online', handleForegroundSync);
     };
   }, []);
 
@@ -293,6 +309,15 @@ export default function App() {
               setIsGenerateInvoiceOpen(false);
               setSelectedStudentForInvoice(null);
             }}
+            theme={theme}
+          />
+        )}
+
+        {activeView === 'admission-letters' && (
+          <AdmissionLettersView
+            students={students}
+            courses={courses}
+            onOpenAddStudent={handleOpenAddStudent}
             theme={theme}
           />
         )}

@@ -55,5 +55,16 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isValidId(logId);
     }
+
+    // 8. Admission Letters Collection
+    match /admission_letters/{letterId} {
+      allow read: if true;
+      allow write: if isValidId(letterId);
+    }
+
+    // 9. Connectivity Health Check
+    match /test/{docId} {
+      allow read: if true;
+    }
   }
 }

@@ -1,5 +1,5 @@
 import jsPDF from 'jspdf';
-import { Invoice, PaymentReceipt, InstituteProfile } from '../types';
+import { Invoice, PaymentReceipt, InstituteProfile, AdmissionLetterRecord } from '../types';
 import { INSTITUTE_PROFILE } from '../constants/initialData';
 
 /**
@@ -649,3 +649,314 @@ export function downloadReceiptAsPdf(
   const cleanStudent = receipt.studentName.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
   pdf.save(`Receipt_${receipt.receiptNumber}_${cleanStudent}.pdf`);
 }
+
+/**
+ * Downloads an official Course Admission & Welcome Letter as an A4 PDF document.
+ * Guaranteed 100% pure black fonts, formal academic letter layout, and curriculum breakdown.
+ */
+export function downloadAdmissionLetterAsPdf(
+  letter: AdmissionLetterRecord,
+  courseModules: string[] = [],
+  profile: InstituteProfile = INSTITUTE_PROFILE
+): void {
+  const pdf = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  });
+
+  const pageWidth = 210;
+  const pageHeight = 297;
+  const margin = 14;
+  const contentWidth = pageWidth - margin * 2; // 182mm
+
+  // Background clean white
+  pdf.setFillColor(255, 255, 255);
+  pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+
+  // Outer framing double border (academic formal letterhead)
+  pdf.setDrawColor(0, 0, 0);
+  pdf.setLineWidth(0.7);
+  pdf.rect(margin - 3, margin - 3, contentWidth + 6, pageHeight - (margin * 2) + 6);
+  pdf.setLineWidth(0.25);
+  pdf.rect(margin - 1.5, margin - 1.5, contentWidth + 3, pageHeight - (margin * 2) + 3);
+
+  let y = margin + 5;
+
+  // ==========================================
+  // 1. TOP HEADER: Institute Letterhead & Admission Letter Title
+  // ==========================================
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(16.5);
+  pdf.setTextColor(0, 0, 0);
+  pdf.text(profile.name.toUpperCase(), margin + 2, y);
+
+  y += 5;
+  pdf.setFont('helvetica', 'italic');
+  pdf.setFontSize(8.5);
+  pdf.text(`"${profile.tagline}"`, margin + 2, y);
+
+  y += 4.5;
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8);
+  pdf.text('Office of Admissions & Academic Affairs · Applied AI Training Center', margin + 2, y);
+  y += 4;
+  pdf.text(`Phone: ${profile.phone}  |  Email: ${profile.email}`, margin + 2, y);
+  y += 4;
+  pdf.text(`Website: ${profile.website}  |  Location: ${profile.address}`, margin + 2, y);
+
+  // Right: ADMISSION LETTER headline
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(15);
+  pdf.text('ADMISSION LETTER', pageWidth - margin - 2, margin + 6, { align: 'right' });
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8.5);
+  pdf.text(`Letter Ref: ${letter.letterNumber}`, pageWidth - margin - 2, margin + 11.5, { align: 'right' });
+
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8.5);
+  pdf.text(`Enrollment Date: ${letter.enrollmentDate}`, pageWidth - margin - 2, margin + 16, { align: 'right' });
+  pdf.text(`Enrollment ID: ${letter.enrollmentId}`, pageWidth - margin - 2, margin + 20.5, { align: 'right' });
+
+  // Admission Status Box
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(7.8);
+  const badgeText = 'ADMISSION CONFIRMED';
+  const badgeW = pdf.getTextWidth(badgeText) + 6;
+  const badgeX = pageWidth - margin - 2 - badgeW;
+  pdf.setLineWidth(0.4);
+  pdf.rect(badgeX, margin + 23, badgeW, 5.5);
+  pdf.text(badgeText, badgeX + 3, margin + 27);
+
+  // Header separator rule
+  y += 6.5;
+  pdf.setLineWidth(0.8);
+  pdf.line(margin, y, pageWidth - margin, y);
+
+  // ==========================================
+  // 2. RECIPIENT BLOCK & SUBJECT LINE
+  // ==========================================
+  y += 6;
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8.5);
+  pdf.text('TO (ADMITTED STUDENT):', margin + 1, y);
+
+  y += 5;
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(11.5);
+  pdf.text(letter.studentName, margin + 1, y);
+
+  y += 4.5;
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8.5);
+  pdf.text(
+    `Student ID: ${letter.studentId}   |   Mobile: +91 ${letter.studentPhone}   |   Email: ${letter.studentEmail || 'N/A'}`,
+    margin + 1,
+    y
+  );
+
+  // Subject Box
+  y += 6;
+  pdf.setLineWidth(0.4);
+  pdf.rect(margin, y, contentWidth, 8.5);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(9);
+  pdf.text(
+    `SUBJECT: OFFICIAL CONFIRMATION OF COURSE ADMISSION — ${letter.courseName.toUpperCase()}`,
+    margin + 3,
+    y + 5.7
+  );
+
+  // ==========================================
+  // 3. FORMAL WELCOME LETTER PROSE
+  // ==========================================
+  y += 14;
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(9.5);
+  pdf.text(`Dear ${letter.studentName},`, margin + 1, y);
+
+  y += 5.5;
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8.8);
+  const para1 = `Congratulations and welcome to ${profile.name}! We are pleased to officially confirm your admission and enrollment into the "${letter.courseName}" (${letter.courseDuration}, ${letter.courseMode} Program).`;
+  const lines1 = pdf.splitTextToSize(para1, contentWidth - 2);
+  pdf.text(lines1, margin + 1, y);
+  y += lines1.length * 4.5 + 2;
+
+  const para2 = `Our curriculum is engineered around hands-on implementation—guiding you through modern AI productivity ecosystems, prompt engineering, generative media, workflow automation, and real-world projects. Below are your official enrollment particulars and academic schedule:`;
+  const lines2 = pdf.splitTextToSize(para2, contentWidth - 2);
+  pdf.text(lines2, margin + 1, y);
+  y += lines2.length * 4.5 + 3;
+
+  // ==========================================
+  // 4. ENROLLMENT & PROGRAM PARTICULARS TABLE
+  // ==========================================
+  const boxH = 38;
+  const colW = contentWidth / 2;
+  pdf.setLineWidth(0.4);
+  pdf.rect(margin, y, contentWidth, boxH);
+  pdf.line(margin, y + 6.5, pageWidth - margin, y + 6.5);
+  pdf.line(margin + colW, y + 6.5, margin + colW, y + boxH);
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8.5);
+  pdf.text('STUDENT & ENROLLMENT PARTICULARS', margin + 3, y + 4.7);
+  pdf.text('ACADEMIC SCHEDULE & FEE SUMMARY', margin + colW + 3, y + 4.7);
+
+  const rowStart = y + 12;
+  const lineGap = 5.5;
+
+  const drawKeyVal = (x: number, rowY: number, label: string, val: string) => {
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.2);
+    pdf.text(label, x, rowY);
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(val, x + 34, rowY);
+  };
+
+  drawKeyVal(margin + 3, rowStart, 'Student Name:', letter.studentName);
+  drawKeyVal(margin + 3, rowStart + lineGap, 'Student ID:', letter.studentId);
+  drawKeyVal(margin + 3, rowStart + lineGap * 2, 'Enrollment No:', letter.enrollmentId);
+  drawKeyVal(margin + 3, rowStart + lineGap * 3, 'Course Admitted:', letter.courseName);
+  drawKeyVal(margin + 3, rowStart + lineGap * 4, 'Duration & Mode:', `${letter.courseDuration} (${letter.courseMode})`);
+
+  const feeStatusLabel =
+    letter.paymentStatus === 'paid'
+      ? 'PAID IN FULL'
+      : letter.paymentStatus === 'partially_paid'
+      ? `PARTIALLY PAID (Paid Rs. ${letter.amountPaid.toLocaleString('en-IN')})`
+      : 'PENDING / UNPAID';
+
+  drawKeyVal(margin + colW + 3, rowStart, 'Batch Start Date:', letter.batchStartDate || letter.enrollmentDate);
+  drawKeyVal(margin + colW + 3, rowStart + lineGap, 'Session Timing:', letter.batchTiming || '7:00 PM - 8:30 PM IST');
+  drawKeyVal(margin + colW + 3, rowStart + lineGap * 2, 'Assigned Mentor:', `${letter.assignedMentor || 'Keval'} (Academic Lead)`);
+  drawKeyVal(margin + colW + 3, rowStart + lineGap * 3, 'Course Tuition:', `${formatInrSymbol(letter.agreedFee)}`);
+  drawKeyVal(margin + colW + 3, rowStart + lineGap * 4, 'Fee Clearance:', feeStatusLabel);
+
+  y += boxH + 6;
+
+  // ==========================================
+  // 5. COURSE CURRICULUM MODULES INCLUDED
+  // ==========================================
+  const modulesList =
+    courseModules && courseModules.length > 0
+      ? courseModules
+      : [
+          '01. AI Tools & Productivity',
+          '02. Prompt Engineering',
+          '03. AI Image Generation',
+          '04. AI Video Generation',
+          '05. AI Voice & Audio',
+          '06. AI Content Creation',
+          '07. AI Automation',
+          '08. AI for Business & Marketing',
+          '09. Real-World Projects',
+        ];
+
+  const modRows = Math.ceil(modulesList.length / 2);
+  const modBoxH = 8 + modRows * 5 + 3;
+  pdf.setLineWidth(0.35);
+  pdf.rect(margin, y, contentWidth, modBoxH);
+  pdf.line(margin, y + 6.5, pageWidth - margin, y + 6.5);
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8.5);
+  pdf.text('APPROVED COURSE CURRICULUM & PRACTICALTRAINING MODULES', margin + 3, y + 4.7);
+
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8);
+  modulesList.forEach((mod, idx) => {
+    const isRight = idx % 2 === 1;
+    const rIdx = Math.floor(idx / 2);
+    const modX = isRight ? margin + colW + 3 : margin + 3;
+    const modY = y + 11.5 + rIdx * 5;
+    pdf.text(`• ${mod}`, modX, modY);
+  });
+
+  y += modBoxH + 6;
+
+  // ==========================================
+  // 6. STUDENT ONBOARDING GUIDELINES
+  // ==========================================
+  const guideH = 26;
+  pdf.setLineWidth(0.35);
+  pdf.rect(margin, y, contentWidth, guideH);
+  pdf.line(margin, y + 6.5, pageWidth - margin, y + 6.5);
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8.5);
+  pdf.text('ACADEMIC ONBOARDING & CERTIFICATION GUIDELINES', margin + 3, y + 4.7);
+
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(7.9);
+  pdf.text(
+    '1. Attendance & Live Labs: Please join live online sessions on time and complete weekly hands-on AI assignments.',
+    margin + 3,
+    y + 11.5
+  );
+  pdf.text(
+    '2. Certification Clearance: An official QR-verified Course Completion Certificate is awarded upon module & fee completion.',
+    margin + 3,
+    y + 16
+  );
+  const noteLine = letter.notes
+    ? `3. Special Note: ${letter.notes}`
+    : '3. Support Desk: Quote your Enrollment ID in all academic or fee correspondence with the institute office.';
+  pdf.text(noteLine, margin + 3, y + 20.5);
+
+  y += guideH + 14;
+
+  // ==========================================
+  // 7. SIGNATORY & OFFICIAL SEAL
+  // ==========================================
+  const sigLineW = 58;
+  const sigX = pageWidth - margin - sigLineW - 4;
+
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8);
+  pdf.text('We wish you an inspiring and transformative learning journey.', margin + 2, y + 4);
+  pdf.setFont('helvetica', 'bold');
+  pdf.text('Issued under the authority of Cortexx AI Institute.', margin + 2, y + 9);
+  pdf.setFont('helvetica', 'normal');
+  pdf.text(`Verification Ref: ${letter.letterNumber} · ${letter.enrollmentId}`, margin + 2, y + 14);
+
+  pdf.setLineWidth(0.7);
+  pdf.line(sigX, y + 6, sigX + sigLineW, y + 6);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(9);
+  pdf.text('DIRECTOR OF ADMISSIONS', sigX + sigLineW / 2, y + 10.5, { align: 'center' });
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(8);
+  pdf.text('Academic & Enrollment Directorate', sigX + sigLineW / 2, y + 14.5, { align: 'center' });
+  pdf.text(profile.name, sigX + sigLineW / 2, y + 18.5, { align: 'center' });
+
+  // ==========================================
+  // 8. OFFICIAL FOOTER
+  // ==========================================
+  const footerY = pageHeight - margin - 5;
+  pdf.setLineWidth(0.5);
+  pdf.line(margin, footerY - 4, pageWidth - margin, footerY - 4);
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8);
+  pdf.text(
+    `CORTEXX AI INSTITUTE  ·  WHERE THINKING MEETS TECHNOLOGY  ·  ${profile.website.toUpperCase()}  ·  ${profile.phone}`,
+    pageWidth / 2,
+    footerY,
+    { align: 'center' }
+  );
+
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(7);
+  pdf.text(
+    'Registered Office: Gujarat, India  |  Official Course Admission Confirmation Letter',
+    pageWidth / 2,
+    footerY + 3.8,
+    { align: 'center' }
+  );
+
+  const cleanStudent = letter.studentName.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  pdf.save(`Admission_Letter_${letter.letterNumber}_${cleanStudent}.pdf`);
+}
+
