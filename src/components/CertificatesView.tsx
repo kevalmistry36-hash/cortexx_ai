@@ -253,19 +253,19 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
 
   // Shared card classes - Olive & Beige palette matching Dashboard, Students, Courses & Invoices
   const kpiCardClass = isLight
-    ? 'dashboard-kpi-card bg-[#FAF6EE] border-2 border-[#E5DCBE] border-t-4 border-t-[#587731] shadow-sm hover:shadow-xl hover:border-[#587731] hover:-translate-y-0.5 text-[#243315] rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between'
-    : 'dashboard-kpi-card bg-[#182214]/90 border border-[#2C3D21] border-t-4 border-t-[#587731] hover:border-[#587731]/70 hover:shadow-xl hover:shadow-[#587731]/10 hover:-translate-y-0.5 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between';
+    ? 'dashboard-kpi-card bg-[#FFFFFF] border-2 border-[#CBD5E1] border-t-4 border-t-[#2563EB] shadow-sm hover:shadow-xl hover:border-[#2563EB] hover:-translate-y-0.5 text-[#0F172A] rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between'
+    : 'dashboard-kpi-card bg-[#111827]/90 border border-[#1E293B] border-t-4 border-t-[#2563EB] hover:border-[#2563EB]/70 hover:shadow-xl hover:shadow-[#2563EB]/10 hover:-translate-y-0.5 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between';
   const kpiTitleClass = isLight
-    ? 'text-xs uppercase tracking-wider font-black text-[#243315] flex items-center gap-1.5'
+    ? 'text-xs uppercase tracking-wider font-black text-[#0F172A] flex items-center gap-1.5'
     : 'text-xs uppercase tracking-wider font-bold text-neutral-200 flex items-center gap-1.5';
   const kpiNumberClass = isLight
-    ? 'text-2xl font-black text-[#19240E] tracking-tight mt-1'
+    ? 'text-2xl font-black text-[#020617] tracking-tight mt-1'
     : 'text-2xl font-black text-white tracking-tight mt-1';
   const kpiSubtextClass = isLight
-    ? 'text-[11px] font-black text-[#243315] mt-1'
+    ? 'text-[11px] font-black text-[#0F172A] mt-1'
     : 'text-[11px] font-medium text-neutral-300 mt-1';
   const kpiBadgeClass =
-    'text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30';
+    'text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30';
 
   return (
     <div className="space-y-6 animate-fadeIn">
@@ -273,24 +273,24 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
       <div
         className={`p-4 sm:p-5 rounded-2xl border transition-all ${
           isLight
-            ? 'bg-[#FAF6EE] border-[#E5DCBE] text-[#243315] shadow-sm'
-            : 'bg-[#182214]/90 border-[#2C3D21] text-neutral-100'
+            ? 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A] shadow-sm'
+            : 'bg-[#111827]/90 border-[#1E293B] text-neutral-100'
         } flex flex-col md:flex-row md:items-center justify-between gap-4`}
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#587731]/15 border border-[#587731]/35 flex items-center justify-center text-xl sm:text-2xl shrink-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/35 flex items-center justify-center text-xl sm:text-2xl shrink-0">
             📜
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className={`text-xl sm:text-2xl font-black tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+              <h1 className={`text-xl sm:text-2xl font-black tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                 Course Completion Certificates
               </h1>
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30">
                 Verifiable Credentials
               </span>
             </div>
-            <p className={`text-xs sm:text-sm mt-0.5 font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
+            <p className={`text-xs sm:text-sm mt-0.5 font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
               Generate verifiable graduation credentials with QR validation, official institute seal, and instant PDF downloads
             </p>
           </div>
@@ -302,16 +302,16 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
             <button
               onClick={handleBulkPdfDownload}
               disabled={isBulkDownloading}
-              className="flex items-center gap-2 px-4 py-2 bg-[#587731] hover:bg-[#486228] disabled:opacity-50 text-[#FAF6EE] font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-50 text-[#FFFFFF] font-black text-xs uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer"
             >
               {isBulkDownloading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#FAF6EE]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#FFFFFF]" />
                   <span>Exporting ({bulkProgress.current}/{bulkProgress.total})...</span>
                 </>
               ) : (
                 <>
-                  <FileDown className="w-4 h-4 text-[#FAF6EE]" />
+                  <FileDown className="w-4 h-4 text-[#FFFFFF]" />
                   <span>Bulk PDF Download</span>
                 </>
               )}
@@ -320,11 +320,11 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
 
           <div
             className={`px-4 py-2 rounded-xl text-xs font-mono border ${
-              isLight ? 'bg-[#F5EFDF] border-[#E5DCBE] text-[#243315] shadow-xs' : 'bg-[#11180E] border-[#2C3D21] text-neutral-200'
+              isLight ? 'bg-[#F1F5F9] border-[#CBD5E1] text-[#0F172A] shadow-xs' : 'bg-[#0B0F19] border-[#1E293B] text-neutral-200'
             }`}
           >
-            <span className={isLight ? 'text-[#243315] font-bold' : 'text-neutral-400'}>Issued: </span>
-            <span className="text-[#587731] dark:text-[#8CB752] font-black text-sm">{certificates.length}</span>
+            <span className={isLight ? 'text-[#0F172A] font-bold' : 'text-neutral-400'}>Issued: </span>
+            <span className="text-[#2563EB] dark:text-[#60A5FA] font-black text-sm">{certificates.length}</span>
           </div>
         </div>
       </div>
@@ -402,19 +402,19 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
       {/* CERTIFICATE WIZARD CONTAINER */}
       <div
         className={`border-2 rounded-2xl p-5 sm:p-6 shadow-md space-y-6 ${
-          isLight ? 'bg-[#FAF6EE] border-[#E5DCBE] text-[#243315]' : 'bg-[#182214]/90 border-[#2C3D21] text-neutral-100'
+          isLight ? 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A]' : 'bg-[#111827]/90 border-[#1E293B] text-neutral-100'
         }`}
       >
         <div className={`flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b gap-3 ${
-          isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'
+          isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'
         }`}>
           <div className="flex items-center gap-2.5 group cursor-pointer">
-            <div className="w-8 h-8 rounded-lg bg-[#587731]/15 border border-[#587731]/30 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#587731]/25 transition-all">
-              <Sparkles className="w-4 h-4 text-[#587731] dark:text-[#8CB752] transition-colors" />
+            <div className="w-8 h-8 rounded-lg bg-[#2563EB]/15 border border-[#2563EB]/30 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#2563EB]/25 transition-all">
+              <Sparkles className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] transition-colors" />
             </div>
             <h2 className={`text-base sm:text-lg font-black tracking-tight transition-colors ${
               isLight
-                ? 'text-[#19240E]'
+                ? 'text-[#020617]'
                 : 'text-neutral-100'
             }`}>
               Certificate Generation Wizard
@@ -424,28 +424,28 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
             <span
               className={`px-2.5 py-1.5 rounded-lg font-bold text-center sm:text-left ${
                 wizardStep === 1
-                  ? 'bg-[#587731] text-[#FAF6EE]'
-                  : isLight ? 'bg-[#F5EFDF] text-[#243315] border border-[#E5DCBE]' : 'bg-neutral-800 text-neutral-400'
+                  ? 'bg-[#2563EB] text-[#FFFFFF]'
+                  : isLight ? 'bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]' : 'bg-neutral-800 text-neutral-400'
               }`}
             >
               Step 1: Course &amp; Dates
             </span>
-            <span className={`hidden sm:inline ${isLight ? 'text-[#243315]' : 'text-neutral-600'}`}>→</span>
+            <span className={`hidden sm:inline ${isLight ? 'text-[#0F172A]' : 'text-neutral-600'}`}>→</span>
             <span
               className={`px-2.5 py-1.5 rounded-lg font-bold text-center sm:text-left ${
                 wizardStep === 2
-                  ? 'bg-[#587731] text-[#FAF6EE]'
-                  : isLight ? 'bg-[#F5EFDF] text-[#243315] border border-[#E5DCBE]' : 'bg-neutral-800 text-neutral-400'
+                  ? 'bg-[#2563EB] text-[#FFFFFF]'
+                  : isLight ? 'bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]' : 'bg-neutral-800 text-neutral-400'
               }`}
             >
               Step 2: Select Students ({selectedStudentIds.length})
             </span>
-            <span className={`hidden sm:inline ${isLight ? 'text-[#243315]' : 'text-neutral-600'}`}>→</span>
+            <span className={`hidden sm:inline ${isLight ? 'text-[#0F172A]' : 'text-neutral-600'}`}>→</span>
             <span
               className={`px-2.5 py-1.5 rounded-lg font-bold text-center sm:text-left ${
                 wizardStep === 3
-                  ? 'bg-[#587731] text-[#FAF6EE]'
-                  : isLight ? 'bg-[#F5EFDF] text-[#243315] border border-[#E5DCBE]' : 'bg-neutral-800 text-neutral-400'
+                  ? 'bg-[#2563EB] text-[#FFFFFF]'
+                  : isLight ? 'bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]' : 'bg-neutral-800 text-neutral-400'
               }`}
             >
               Step 3: Generate
@@ -524,7 +524,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
               <button
                 type="button"
                 onClick={() => setWizardStep(2)}
-                className="w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-bold text-xs rounded-xl shadow-md transition-colors cursor-pointer"
+                className="w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-bold text-xs rounded-xl shadow-md transition-colors cursor-pointer"
               >
                 <span>Next: Select Students</span>
                 <ArrowRight className="w-4 h-4" />
@@ -537,13 +537,13 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
         {wizardStep === 2 && (
           <div className="space-y-4 animate-fadeIn">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <div className={`text-xs font-medium ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
-                Select students to issue certificates for <strong className="text-[#587731] dark:text-[#8CB752] font-black">"{activeCourseName}"</strong>:
+              <div className={`text-xs font-medium ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
+                Select students to issue certificates for <strong className="text-[#2563EB] dark:text-[#60A5FA] font-black">"{activeCourseName}"</strong>:
               </div>
               <button
                 type="button"
                 onClick={handleSelectAllStudents}
-                className="px-3.5 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer text-center bg-[#587731]/15 hover:bg-[#587731] text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] border border-[#587731]/40 hover:border-[#587731] shadow-xs flex items-center gap-1.5 shrink-0"
+                className="px-3.5 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer text-center bg-[#2563EB]/15 hover:bg-[#2563EB] text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] border border-[#2563EB]/40 hover:border-[#2563EB] shadow-xs flex items-center gap-1.5 shrink-0"
               >
                 <span>{selectedStudentIds.length === students.length ? '✕ Deselect All' : '✓ Select All Students'}</span>
               </button>
@@ -614,7 +614,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
               <button
                 type="button"
                 onClick={() => setWizardStep(1)}
-                className="w-full sm:w-auto justify-center flex items-center gap-2 px-4 py-2.5 font-black text-xs rounded-xl transition-all cursor-pointer bg-[#587731]/15 hover:bg-[#587731] text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] border border-[#587731]/40 hover:border-[#587731] shadow-xs"
+                className="w-full sm:w-auto justify-center flex items-center gap-2 px-4 py-2.5 font-black text-xs rounded-xl transition-all cursor-pointer bg-[#2563EB]/15 hover:bg-[#2563EB] text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] border border-[#2563EB]/40 hover:border-[#2563EB] shadow-xs"
               >
                 <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
                 <span>Back</span>
@@ -630,7 +630,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
                   }
                   setWizardStep(3);
                 }}
-                className="w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-bold text-xs rounded-xl shadow-md transition-colors cursor-pointer"
+                className="w-full sm:w-auto justify-center flex items-center gap-2 px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-bold text-xs rounded-xl shadow-md transition-colors cursor-pointer"
               >
                 <span>Review & Generate ({selectedStudentIds.length})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -674,7 +674,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
               <button
                 type="button"
                 onClick={() => setWizardStep(2)}
-                className="w-full sm:w-auto justify-center flex items-center gap-2 px-4 py-2.5 font-black text-xs rounded-xl transition-all duration-150 cursor-pointer bg-[#587731]/15 hover:bg-[#587731] text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] border border-[#587731]/40 hover:border-[#587731] shadow-xs active:scale-[0.99]"
+                className="w-full sm:w-auto justify-center flex items-center gap-2 px-4 py-2.5 font-black text-xs rounded-xl transition-all duration-150 cursor-pointer bg-[#2563EB]/15 hover:bg-[#2563EB] text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] border border-[#2563EB]/40 hover:border-[#2563EB] shadow-xs active:scale-[0.99]"
               >
                 <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
                 <span>Back</span>
@@ -683,7 +683,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
               <button
                 type="button"
                 onClick={handleGenerateCertificates}
-                className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-[#486228]"
+                className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-[#1D4ED8]"
               >
                 <Award className="w-4 h-4" />
                 <span>Generate Certificates</span>
@@ -726,7 +726,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead className={`text-xs uppercase tracking-wider font-black border-b ${
-                isLight ? 'bg-[#FAF6EE] text-[#19240E] border-[#E5DCBE]' : 'bg-neutral-900/90 text-neutral-200 font-bold border-neutral-800'
+                isLight ? 'bg-[#FFFFFF] text-[#020617] border-[#CBD5E1]' : 'bg-neutral-900/90 text-neutral-200 font-bold border-neutral-800'
               }`}>
                 <tr>
                   <th className="py-4 px-4 font-black">Cert ID & Code</th>
@@ -795,7 +795,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
                           <button
                             onClick={() => handleOpenPreview(cert)}
                             title="Preview Certificate"
-                            className="p-1.5 text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] bg-[#587731]/15 hover:bg-[#587731] border border-[#587731]/40 hover:border-[#587731] rounded-lg transition-all cursor-pointer shadow-2xs"
+                            className="p-1.5 text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] bg-[#2563EB]/15 hover:bg-[#2563EB] border border-[#2563EB]/40 hover:border-[#2563EB] rounded-lg transition-all cursor-pointer shadow-2xs"
                           >
                             <Eye className="w-4 h-4 stroke-[2.2]" />
                           </button>
@@ -805,10 +805,10 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
                             onClick={() => handleDownloadDirectPdf(cert)}
                             disabled={downloadingCertId === cert.id}
                             title="Download PDF Certificate"
-                            className="p-1.5 text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] bg-[#587731]/15 hover:bg-[#587731] border border-[#587731]/40 hover:border-[#587731] rounded-lg transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                            className="p-1.5 text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] bg-[#2563EB]/15 hover:bg-[#2563EB] border border-[#2563EB]/40 hover:border-[#2563EB] rounded-lg transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                           >
                             {downloadingCertId === cert.id ? (
-                              <Loader2 className="w-4 h-4 animate-spin text-[#587731]" />
+                              <Loader2 className="w-4 h-4 animate-spin text-[#2563EB]" />
                             ) : (
                               <FileDown className="w-4 h-4" />
                             )}
@@ -925,7 +925,7 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
                 }`}>
                   <button
                     onClick={() => handleOpenPreview(cert)}
-                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-black text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] bg-[#587731]/15 hover:bg-[#587731] border border-[#587731]/40 hover:border-[#587731] rounded-lg transition-all cursor-pointer shadow-xs"
+                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-black text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] bg-[#2563EB]/15 hover:bg-[#2563EB] border border-[#2563EB]/40 hover:border-[#2563EB] rounded-lg transition-all cursor-pointer shadow-xs"
                   >
                     <Eye className="w-4 h-4 stroke-[2.2]" />
                     <span>Preview</span>
@@ -933,10 +933,10 @@ export const CertificatesView: React.FC<CertificatesViewProps> = ({
                   <button
                     onClick={() => handleDownloadDirectPdf(cert)}
                     disabled={downloadingCertId === cert.id}
-                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#FAF6EE] bg-[#587731] hover:bg-[#486228] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#FFFFFF] bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {downloadingCertId === cert.id ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#FAF6EE]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#FFFFFF]" />
                     ) : (
                       <FileDown className="w-4 h-4" />
                     )}

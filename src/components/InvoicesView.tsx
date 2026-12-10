@@ -437,45 +437,45 @@ Accounts Office, Cortexx AI Institute`;
 
   // Shared card classes - Olive & Beige palette with proper responsive typography
   const kpiCardClass = isLight
-    ? 'dashboard-kpi-card bg-[#FAF6EE] border-2 border-[#E5DCBE] border-t-4 border-t-[#587731] shadow-md hover:border-[#587731] text-[#243315] rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between'
-    : 'dashboard-kpi-card bg-[#182214]/90 border border-[#2C3D21] border-t-4 border-t-[#587731] hover:border-[#587731]/70 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between';
+    ? 'dashboard-kpi-card bg-[#FFFFFF] border-2 border-[#CBD5E1] border-t-4 border-t-[#2563EB] shadow-md hover:border-[#2563EB] text-[#0F172A] rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between'
+    : 'dashboard-kpi-card bg-[#111827]/90 border border-[#1E293B] border-t-4 border-t-[#2563EB] hover:border-[#2563EB]/70 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between';
 
   const kpiTitleClass = isLight
-    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#243315] font-sans truncate'
+    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#0F172A] font-sans truncate'
     : 'text-[11px] sm:text-xs font-bold tracking-wider uppercase text-neutral-200 font-sans truncate';
 
   const kpiNumberClass = isLight
-    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#19240E] tracking-tight'
+    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#020617] tracking-tight'
     : 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-white tracking-tight';
 
   const kpiSubtextClass = isLight
-    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#243315] font-extrabold font-sans'
+    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#0F172A] font-extrabold font-sans'
     : 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-neutral-300 font-semibold font-sans';
 
   const kpiBadgeClass =
-    'kpi-orange-badge text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 font-sans shrink-0';
+    'kpi-orange-badge text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 font-sans shrink-0';
 
   const kpiIconBoxClass =
-    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#587731]/15 border border-[#587731]/35 flex items-center justify-center text-[#587731] dark:text-[#8CB752] shadow-sm shrink-0';
+    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/35 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shadow-sm shrink-0';
 
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header - Matches Dashboard Command Center */}
-      <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800/80'}`}>
+      <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800/80'}`}>
         <div>
-          <h1 className={`text-2xl lg:text-3xl font-extrabold tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+          <h1 className={`text-2xl lg:text-3xl font-extrabold tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
             Invoices & Payment Receipts
           </h1>
-          <p className={`text-sm mt-1 ${isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'}`}>
-            Cortexx AI Institute · <span className="text-[#587731] font-bold">Billing Ledgers, PDF Documents & WhatsApp Receipts</span>
+          <p className={`text-sm mt-1 ${isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'}`}>
+            Cortexx AI Institute · <span className="text-[#2563EB] font-bold">Billing Ledgers, PDF Documents & WhatsApp Receipts</span>
           </p>
         </div>
 
         <button
           onClick={openGenerateModal}
-          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black rounded-xl shadow-md transition-colors shrink-0 text-sm cursor-pointer"
+          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black rounded-xl shadow-md transition-colors shrink-0 text-sm cursor-pointer"
         >
-          <Plus className="w-4 h-4 text-[#FAF6EE]" />
+          <Plus className="w-4 h-4 text-[#FFFFFF]" />
           <span>Generate New Invoice</span>
         </button>
       </div>
@@ -542,7 +542,7 @@ Accounts Office, Cortexx AI Institute`;
               <span className={kpiTitleClass}>Total Invoices</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <Receipt className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <Receipt className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-1.5 flex-wrap">
@@ -602,7 +602,7 @@ Accounts Office, Cortexx AI Institute`;
               <span className={kpiTitleClass}>Total Billed</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <IndianRupee className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <IndianRupee className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-1.5 flex-wrap">
@@ -622,7 +622,7 @@ Accounts Office, Cortexx AI Institute`;
               <span className={kpiTitleClass}>Collected Fees</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <CheckCircle className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <CheckCircle className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-1.5 flex-wrap">
@@ -640,14 +640,14 @@ Accounts Office, Cortexx AI Institute`;
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Toggle between Invoices and Receipts */}
           <div className={`flex items-center gap-1 p-1 rounded-xl border shrink-0 ${
-            isLight ? 'bg-[#FAF6EE] border-[#E5DCBE] shadow-2xs' : 'bg-[#182214] border-[#2C3D21]'
+            isLight ? 'bg-[#FFFFFF] border-[#CBD5E1] shadow-2xs' : 'bg-[#111827] border-[#1E293B]'
           }`}>
             <button
               onClick={() => setActiveTab('invoices')}
               className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 activeTab === 'invoices'
-                  ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
-                  : isLight ? 'text-[#243315] hover:text-[#587731] font-bold hover:bg-[#587731]/10' : 'text-neutral-400 hover:text-white hover:bg-[#587731]/20'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
+                  : isLight ? 'text-[#0F172A] hover:text-[#2563EB] font-bold hover:bg-[#2563EB]/10' : 'text-neutral-400 hover:text-white hover:bg-[#2563EB]/20'
               }`}
             >
               Invoices ({invoices.length})
@@ -656,8 +656,8 @@ Accounts Office, Cortexx AI Institute`;
               onClick={() => setActiveTab('receipts')}
               className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 activeTab === 'receipts'
-                  ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
-                  : isLight ? 'text-[#243315] hover:text-[#587731] font-bold hover:bg-[#587731]/10' : 'text-neutral-400 hover:text-white hover:bg-[#587731]/20'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
+                  : isLight ? 'text-[#0F172A] hover:text-[#2563EB] font-bold hover:bg-[#2563EB]/10' : 'text-neutral-400 hover:text-white hover:bg-[#2563EB]/20'
               }`}
             >
               Payment Receipts ({receipts.length})
@@ -672,7 +672,7 @@ Accounts Office, Cortexx AI Institute`;
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search by invoice #, receipt #, student name, or course..."
-              className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-sm placeholder-neutral-500 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30 transition-all border ${
+              className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-sm placeholder-neutral-500 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30 transition-all border ${
                 isLight
                   ? 'bg-white border-neutral-300 text-black font-semibold shadow-sm'
                   : 'bg-neutral-900 border-neutral-800 text-neutral-200'
@@ -683,25 +683,25 @@ Accounts Office, Cortexx AI Institute`;
 
         {/* Filters Bar: Student Active/Deactive Mode & Payment Status */}
         <div className={`flex items-center justify-between gap-3 flex-wrap p-3 rounded-2xl border ${
-          isLight ? 'bg-[#FAF6EE] border-[#E5DCBE] shadow-2xs' : 'bg-[#182214] border-[#2C3D21]'
+          isLight ? 'bg-[#FFFFFF] border-[#CBD5E1] shadow-2xs' : 'bg-[#111827] border-[#1E293B]'
         }`}>
           {/* Student Active / Deactive Mode Filter */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className={`text-xs font-black mr-1 uppercase tracking-wider ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>
+            <span className={`text-xs font-black mr-1 uppercase tracking-wider ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>
               Student Status:
             </span>
             <div className={`inline-flex items-center gap-1 p-1 rounded-xl border shrink-0 ${
-              isLight ? 'bg-[#F5EFDF] border-[#E5DCBE]' : 'bg-[#11180E] border-[#2C3D21]'
+              isLight ? 'bg-[#F1F5F9] border-[#CBD5E1]' : 'bg-[#0B0F19] border-[#1E293B]'
             }`}>
               <button
                 type="button"
                 onClick={() => setStudentActiveFilter('all')}
                 className={`px-3 py-1.5 text-xs font-black rounded-lg cursor-pointer transition-all duration-150 ${
                   studentActiveFilter === 'all'
-                    ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                     : isLight
-                    ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                    : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                    ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                    : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                 }`}
               >
                 All Students
@@ -711,18 +711,18 @@ Accounts Office, Cortexx AI Institute`;
                 onClick={() => setStudentActiveFilter('active')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg cursor-pointer transition-all duration-150 ${
                   studentActiveFilter === 'active'
-                    ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                     : isLight
-                    ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                    : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                    ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                    : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                 }`}
               >
                 <UserCheck className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Active</span>
                 <span className={`text-[10px] font-mono font-black px-1.5 py-0.5 rounded ${
                   studentActiveFilter === 'active'
-                    ? 'bg-black/25 text-[#FAF6EE]'
-                    : isLight ? 'bg-[#587731]/15 text-[#243315]' : 'bg-[#587731]/25 text-[#8CB752]'
+                    ? 'bg-black/25 text-[#FFFFFF]'
+                    : isLight ? 'bg-[#2563EB]/15 text-[#0F172A]' : 'bg-[#2563EB]/25 text-[#60A5FA]'
                 }`}>
                   {activeTab === 'invoices' ? activeInvoicesCount : activeReceiptsCount}
                 </span>
@@ -732,10 +732,10 @@ Accounts Office, Cortexx AI Institute`;
                 onClick={() => setStudentActiveFilter('deactivated')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg cursor-pointer transition-all duration-150 ${
                   studentActiveFilter === 'deactivated'
-                    ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                     : isLight
-                    ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                    : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                    ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                    : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                 }`}
                 title="Show only students in Deactive Mode"
               >
@@ -744,8 +744,8 @@ Accounts Office, Cortexx AI Institute`;
                 {(activeTab === 'invoices' ? deactivatedInvoicesCount : deactivatedReceiptsCount) > 0 && (
                   <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-black ${
                     studentActiveFilter === 'deactivated'
-                      ? 'bg-black/25 text-[#FAF6EE]'
-                      : isLight ? 'bg-[#587731]/15 text-[#243315]' : 'bg-[#587731]/25 text-[#8CB752]'
+                      ? 'bg-black/25 text-[#FFFFFF]'
+                      : isLight ? 'bg-[#2563EB]/15 text-[#0F172A]' : 'bg-[#2563EB]/25 text-[#60A5FA]'
                   }`}>
                     {activeTab === 'invoices' ? deactivatedInvoicesCount : deactivatedReceiptsCount}
                   </span>
@@ -757,20 +757,20 @@ Accounts Office, Cortexx AI Institute`;
           {/* Payment Status Filter (when on Invoices tab) */}
           {activeTab === 'invoices' && (
             <div className="flex items-center gap-2 flex-wrap">
-              <span className={`text-xs font-black uppercase tracking-wider ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>
+              <span className={`text-xs font-black uppercase tracking-wider ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>
                 Fee Status:
               </span>
               <div className={`inline-flex items-center gap-1 p-1 rounded-xl border shrink-0 ${
-                isLight ? 'bg-[#F5EFDF] border-[#E5DCBE]' : 'bg-[#11180E] border-[#2C3D21]'
+                isLight ? 'bg-[#F1F5F9] border-[#CBD5E1]' : 'bg-[#0B0F19] border-[#1E293B]'
               }`}>
                 <button
                   onClick={() => setStatusFilter('all')}
                   className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                     statusFilter === 'all'
-                      ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                       : isLight
-                      ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                      : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                      ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                      : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                   }`}
                 >
                   All
@@ -779,10 +779,10 @@ Accounts Office, Cortexx AI Institute`;
                   onClick={() => setStatusFilter('paid')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                     statusFilter === 'paid'
-                      ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                       : isLight
-                      ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                      : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                      ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                      : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                   }`}
                 >
                   <CheckCircle className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -792,10 +792,10 @@ Accounts Office, Cortexx AI Institute`;
                   onClick={() => setStatusFilter('partially_paid')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                     statusFilter === 'partially_paid'
-                      ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                       : isLight
-                      ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                      : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                      ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                      : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                   }`}
                 >
                   <Clock className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -805,10 +805,10 @@ Accounts Office, Cortexx AI Institute`;
                   onClick={() => setStatusFilter('unpaid')}
                   className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                     statusFilter === 'unpaid'
-                      ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                       : isLight
-                      ? 'text-[#243315] hover:text-[#587731] hover:bg-[#587731]/10 border border-transparent'
-                      : 'text-neutral-200 hover:text-white hover:bg-[#587731]/20 border border-transparent'
+                      ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#2563EB]/10 border border-transparent'
+                      : 'text-neutral-200 hover:text-white hover:bg-[#2563EB]/20 border border-transparent'
                   }`}
                 >
                   <AlertCircle className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -829,7 +829,7 @@ Accounts Office, Cortexx AI Institute`;
           <div className="hidden md:block overflow-x-auto max-h-[75vh]">
             <table className="w-full text-left text-sm border-collapse">
               <thead className={`text-xs uppercase tracking-wider font-black border-b sticky top-0 z-10 backdrop-blur-md ${
-                isLight ? 'bg-[#FAF6EE] text-[#19240E] border-[#E5DCBE] shadow-2xs' : 'bg-neutral-900/95 text-neutral-200 font-bold border-neutral-800 shadow-2xs'
+                isLight ? 'bg-[#FFFFFF] text-[#020617] border-[#CBD5E1] shadow-2xs' : 'bg-neutral-900/95 text-neutral-200 font-bold border-neutral-800 shadow-2xs'
               }`}>
                 <tr>
                   <th className="py-3.5 px-4 font-black">Invoice #</th>
@@ -987,7 +987,7 @@ Accounts Office, Cortexx AI Institute`;
                           <button
                             onClick={() => handleDownloadInvoicePdf(inv)}
                             title="Download Invoice as PDF"
-                            className="p-1.5 text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border border-[#587731]/30 rounded-lg transition-colors cursor-pointer group flex items-center gap-1"
+                            className="p-1.5 text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border border-[#2563EB]/30 rounded-lg transition-colors cursor-pointer group flex items-center gap-1"
                           >
                             <Download className="w-4 h-4 group-hover:scale-110 transition-transform" />
                             <span className="text-[10px] font-black">PDF</span>
@@ -1023,21 +1023,21 @@ Accounts Office, Cortexx AI Institute`;
           </div>
 
           {/* Mobile Invoices Cards List (Properly Arranged Vertical Fees Status Layout) */}
-          <div className={`md:hidden divide-y ${isLight ? 'divide-[#E5DCBE] bg-[#FAF6EE]' : 'divide-neutral-800 bg-neutral-900/40'}`}>
+          <div className={`md:hidden divide-y ${isLight ? 'divide-[#CBD5E1] bg-[#FFFFFF]' : 'divide-neutral-800 bg-neutral-900/40'}`}>
             {filteredInvoices.map(inv => {
               const isDeact = checkIsStudentDeactivated(inv.studentId, inv.studentName);
               const percentPaid = inv.totalPayable > 0 ? Math.min(100, Math.round((inv.amountPaid / inv.totalPayable) * 100)) : 100;
 
               return (
-                <div key={inv.invoiceNumber} className={`p-4 space-y-3.5 transition-colors ${isLight ? 'hover:bg-[#F5EFDF]/60 text-[#243315]' : 'hover:bg-neutral-900/60 text-neutral-100'}`}>
+                <div key={inv.invoiceNumber} className={`p-4 space-y-3.5 transition-colors ${isLight ? 'hover:bg-[#F1F5F9]/60 text-[#0F172A]' : 'hover:bg-neutral-900/60 text-neutral-100'}`}>
                   {/* Top Header: Invoice # & Date & Status Badge */}
-                  <div className={`flex items-center justify-between gap-2 border-b pb-2.5 ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800/80'}`}>
+                  <div className={`flex items-center justify-between gap-2 border-b pb-2.5 ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800/80'}`}>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-black text-[#587731] dark:text-[#8CB752] bg-[#587731]/15 px-2.5 py-1 rounded-lg border border-[#587731]/30">
+                      <span className="font-mono text-xs font-black text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/15 px-2.5 py-1 rounded-lg border border-[#2563EB]/30">
                         {inv.invoiceNumber}
                       </span>
-                      <span className={`text-[11px] font-mono flex items-center gap-1 font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
-                        <Calendar className="w-3 h-3 text-[#587731]" />
+                      <span className={`text-[11px] font-mono flex items-center gap-1 font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
+                        <Calendar className="w-3 h-3 text-[#2563EB]" />
                         {inv.invoiceDate}
                       </span>
                     </div>
@@ -1079,7 +1079,7 @@ Accounts Office, Cortexx AI Institute`;
                           className={`font-black text-base truncate ${
                             isDeact
                               ? 'line-through text-rose-500 decoration-rose-600 decoration-2'
-                              : isLight ? 'text-[#19240E]' : 'text-neutral-100'
+                              : isLight ? 'text-[#020617]' : 'text-neutral-100'
                           }`}
                         >
                           {inv.studentName}
@@ -1107,7 +1107,7 @@ Accounts Office, Cortexx AI Institute`;
                         className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
                           isDeact
                             ? 'text-rose-400 bg-rose-500/15 border border-rose-500/30'
-                            : isLight ? 'text-neutral-500 hover:text-rose-600 hover:bg-[#E5DCBE]' : 'text-neutral-400 hover:text-rose-400 hover:bg-neutral-800'
+                            : isLight ? 'text-neutral-500 hover:text-rose-600 hover:bg-[#CBD5E1]' : 'text-neutral-400 hover:text-rose-400 hover:bg-neutral-800'
                         }`}
                       >
                         {isDeact ? (
@@ -1118,13 +1118,13 @@ Accounts Office, Cortexx AI Institute`;
                       </button>
                     </div>
 
-                    <div className={`flex items-center gap-2 flex-wrap text-xs font-mono font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
-                      <span className="font-black text-[#587731] dark:text-[#8CB752]">ID: {inv.studentId}</span>
+                    <div className={`flex items-center gap-2 flex-wrap text-xs font-mono font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
+                      <span className="font-black text-[#2563EB] dark:text-[#60A5FA]">ID: {inv.studentId}</span>
                       {inv.studentPhone && (
                         <>
                           <span>·</span>
                           <span className="flex items-center gap-1">
-                            <Phone className="w-3 h-3 text-[#587731]" />
+                            <Phone className="w-3 h-3 text-[#2563EB]" />
                             +91 {inv.studentPhone}
                           </span>
                         </>
@@ -1133,10 +1133,10 @@ Accounts Office, Cortexx AI Institute`;
                   </div>
 
                   {/* Course Details */}
-                  <div className={`p-2.5 rounded-xl border space-y-1 ${isLight ? 'bg-[#F5EFDF]/90 border-[#E5DCBE] text-[#243315]' : 'bg-neutral-950/70 border-neutral-800/80'}`}>
-                    <div className={`text-xs font-black ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>{inv.courseName}</div>
-                    <div className={`text-[11px] font-bold flex items-center gap-1 ${isLight ? 'text-[#3E5422]' : 'text-neutral-400'}`}>
-                      <BookOpen className="w-3 h-3 text-[#587731]" />
+                  <div className={`p-2.5 rounded-xl border space-y-1 ${isLight ? 'bg-[#F1F5F9]/90 border-[#CBD5E1] text-[#0F172A]' : 'bg-neutral-950/70 border-neutral-800/80'}`}>
+                    <div className={`text-xs font-black ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>{inv.courseName}</div>
+                    <div className={`text-[11px] font-bold flex items-center gap-1 ${isLight ? 'text-[#334155]' : 'text-neutral-400'}`}>
+                      <BookOpen className="w-3 h-3 text-[#2563EB]" />
                       <span>{inv.courseDuration || 'Practical AI Course'}</span>
                     </div>
                   </div>
@@ -1144,33 +1144,33 @@ Accounts Office, Cortexx AI Institute`;
                   {/* PROPER VERTICAL FEES STATUS BLOCK */}
                   <div className={`p-3.5 rounded-xl border-2 space-y-2.5 ${
                     isLight
-                      ? 'bg-[#FAF6EE] border-[#587731]/40 shadow-sm'
-                      : 'bg-[#182214]/90 border-[#2C3D21]'
+                      ? 'bg-[#FFFFFF] border-[#2563EB]/40 shadow-sm'
+                      : 'bg-[#111827]/90 border-[#1E293B]'
                   }`}>
                     {/* Header with Fee Status & Payment Mode */}
-                    <div className="flex items-center justify-between pb-2 border-b border-[#E5DCBE] dark:border-[#2C3D21]">
-                      <span className="text-[11px] font-black uppercase tracking-wider font-sans text-[#587731] dark:text-[#8CB752] flex items-center gap-1.5">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#CBD5E1] dark:border-[#1E293B]">
+                      <span className="text-[11px] font-black uppercase tracking-wider font-sans text-[#2563EB] dark:text-[#60A5FA] flex items-center gap-1.5">
                         <IndianRupee className="w-3.5 h-3.5" />
                         <span>Vertical Fee Status</span>
                       </span>
-                      <span className="text-[10px] font-mono uppercase font-black px-2 py-0.5 rounded bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30">
+                      <span className="text-[10px] font-mono uppercase font-black px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30">
                         Mode: {inv.paymentMethod || 'UPI'}
                       </span>
                     </div>
 
                     {/* Vertical Fee Row 1: Total Fee Payable */}
                     <div className="flex items-center justify-between text-xs">
-                      <span className={`font-bold font-sans ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                      <span className={`font-bold font-sans ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                         Total Fee Payable:
                       </span>
-                      <span className={`font-mono font-black text-sm ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                      <span className={`font-mono font-black text-sm ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                         ₹{inv.totalPayable.toLocaleString('en-IN')}
                       </span>
                     </div>
 
                     {/* Vertical Fee Row 2: Amount Paid */}
                     <div className="flex items-center justify-between text-xs">
-                      <span className={`font-bold font-sans ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                      <span className={`font-bold font-sans ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                         Total Amount Paid:
                       </span>
                       <span className="font-mono font-black text-base text-emerald-700 dark:text-emerald-400">
@@ -1179,8 +1179,8 @@ Accounts Office, Cortexx AI Institute`;
                     </div>
 
                     {/* Vertical Fee Row 3: Remaining Due / Balance */}
-                    <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
-                      <span className={`font-bold font-sans ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                    <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#CBD5E1] dark:border-[#1E293B]">
+                      <span className={`font-bold font-sans ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                         Remaining Due / Balance:
                       </span>
                       {inv.remainingBalance > 0 ? (
@@ -1195,14 +1195,14 @@ Accounts Office, Cortexx AI Institute`;
                     </div>
 
                     {/* Vertical Fee Row 4: Progress Bar */}
-                    <div className="space-y-1 pt-1 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
+                    <div className="space-y-1 pt-1 border-t border-[#CBD5E1] dark:border-[#1E293B]">
                       <div className="flex items-center justify-between text-[10px] font-mono font-bold">
-                        <span className={isLight ? 'text-[#243315]' : 'text-neutral-400'}>Collection Progress</span>
-                        <span className="text-[#587731] dark:text-[#8CB752] font-black">{percentPaid}% Cleared</span>
+                        <span className={isLight ? 'text-[#0F172A]' : 'text-neutral-400'}>Collection Progress</span>
+                        <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">{percentPaid}% Cleared</span>
                       </div>
-                      <div className={`w-full h-2 rounded-full overflow-hidden ${isLight ? 'bg-[#E5DCBE]' : 'bg-neutral-800'}`}>
+                      <div className={`w-full h-2 rounded-full overflow-hidden ${isLight ? 'bg-[#CBD5E1]' : 'bg-neutral-800'}`}>
                         <div
-                          className="h-full bg-gradient-to-r from-[#587731] to-[#8CB752] rounded-full transition-all duration-300"
+                          className="h-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA] rounded-full transition-all duration-300"
                           style={{ width: `${percentPaid}%` }}
                         />
                       </div>
@@ -1210,7 +1210,7 @@ Accounts Office, Cortexx AI Institute`;
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#E5DCBE] dark:border-neutral-800/80 flex-wrap">
+                  <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#CBD5E1] dark:border-neutral-800/80 flex-wrap">
                     {inv.remainingBalance > 0 && (
                       <button
                         onClick={() => openRecordPaymentModal(inv)}
@@ -1222,7 +1222,7 @@ Accounts Office, Cortexx AI Institute`;
                     <button
                       onClick={() => onOpenInvoiceModal(inv)}
                       className={`px-2.5 py-1.5 text-xs rounded-lg flex items-center gap-1 cursor-pointer font-bold ${
-                        isLight ? 'text-[#243315] bg-[#E5DCBE] hover:bg-[#DCD1B0]' : 'text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700'
+                        isLight ? 'text-[#0F172A] bg-[#CBD5E1] hover:bg-[#CBD5E1]' : 'text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700'
                       }`}
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -1230,7 +1230,7 @@ Accounts Office, Cortexx AI Institute`;
                     </button>
                     <button
                       onClick={() => handleDownloadInvoicePdf(inv)}
-                      className="px-2.5 py-1.5 text-xs font-bold text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border border-[#587731]/40 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-2.5 py-1.5 text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border border-[#2563EB]/40 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                       title="Download Invoice as PDF"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -1271,7 +1271,7 @@ Accounts Office, Cortexx AI Institute`;
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead className={`text-xs uppercase tracking-wider font-black border-b ${
-                isLight ? 'bg-[#FAF6EE] text-[#19240E] border-[#E5DCBE]' : 'bg-neutral-900/90 text-neutral-200 font-bold border-neutral-800'
+                isLight ? 'bg-[#FFFFFF] text-[#020617] border-[#CBD5E1]' : 'bg-neutral-900/90 text-neutral-200 font-bold border-neutral-800'
               }`}>
                 <tr>
                   <th className="py-3.5 px-4 font-black">Receipt #</th>
@@ -1408,10 +1408,10 @@ Accounts Office, Cortexx AI Institute`;
           </div>
 
           {/* Mobile Receipts Cards List (Clean Vertical Layout) */}
-          <div className={`md:hidden divide-y ${isLight ? 'bg-[#FAF6EE] divide-[#E5DCBE] border border-[#E5DCBE]' : 'bg-neutral-900/40 divide-neutral-800'}`}>
+          <div className={`md:hidden divide-y ${isLight ? 'bg-[#FFFFFF] divide-[#CBD5E1] border border-[#CBD5E1]' : 'bg-neutral-900/40 divide-neutral-800'}`}>
             {filteredReceipts.map(rec => (
-              <div key={rec.receiptNumber} className={`p-4 space-y-3.5 transition-colors ${isLight ? 'hover:bg-[#F5EFDF]/60 text-[#243315]' : 'hover:bg-neutral-900/60 text-neutral-100'}`}>
-                <div className="flex items-start justify-between gap-2 border-b pb-2.5 border-[#E5DCBE] dark:border-neutral-800/80">
+              <div key={rec.receiptNumber} className={`p-4 space-y-3.5 transition-colors ${isLight ? 'hover:bg-[#F1F5F9]/60 text-[#0F172A]' : 'hover:bg-neutral-900/60 text-neutral-100'}`}>
+                <div className="flex items-start justify-between gap-2 border-b pb-2.5 border-[#CBD5E1] dark:border-neutral-800/80">
                   <div>
                     <span className="font-mono text-xs font-black text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30">
                       {rec.receiptNumber}
@@ -1421,7 +1421,7 @@ Accounts Office, Cortexx AI Institute`;
                         className={`font-black text-base ${
                           checkIsStudentDeactivated(rec.studentId, rec.studentName)
                             ? 'line-through text-rose-500 decoration-rose-600 decoration-2'
-                            : isLight ? 'text-[#19240E]' : 'text-neutral-100'
+                            : isLight ? 'text-[#020617]' : 'text-neutral-100'
                         }`}
                       >
                         {rec.studentName}
@@ -1448,7 +1448,7 @@ Accounts Office, Cortexx AI Institute`;
                         className={`p-1 rounded cursor-pointer ${
                           checkIsStudentDeactivated(rec.studentId, rec.studentName)
                             ? 'text-rose-400 bg-rose-500/15 border border-rose-500/30'
-                            : isLight ? 'text-neutral-500 hover:text-rose-500 hover:bg-[#E5DCBE]' : 'text-neutral-400 hover:text-rose-400'
+                            : isLight ? 'text-neutral-500 hover:text-rose-500 hover:bg-[#CBD5E1]' : 'text-neutral-400 hover:text-rose-400'
                         }`}
                       >
                         {checkIsStudentDeactivated(rec.studentId, rec.studentName) ? (
@@ -1458,7 +1458,7 @@ Accounts Office, Cortexx AI Institute`;
                         )}
                       </button>
                     </div>
-                    <div className={`text-xs font-mono font-bold mt-1 ${isLight ? 'text-[#3E5422]' : 'text-neutral-400'}`}>
+                    <div className={`text-xs font-mono font-bold mt-1 ${isLight ? 'text-[#334155]' : 'text-neutral-400'}`}>
                       Invoice Ref: {rec.invoiceNumber}
                     </div>
                   </div>
@@ -1468,26 +1468,26 @@ Accounts Office, Cortexx AI Institute`;
                 </div>
 
                 {/* Vertical Receipt Details */}
-                <div className={`p-3 rounded-xl border space-y-1.5 text-xs font-mono ${isLight ? 'bg-[#F5EFDF] text-[#243315] border-[#E5DCBE]' : 'bg-neutral-950/60 text-neutral-300 border-neutral-800'}`}>
+                <div className={`p-3 rounded-xl border space-y-1.5 text-xs font-mono ${isLight ? 'bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]' : 'bg-neutral-950/60 text-neutral-300 border-neutral-800'}`}>
                   <div className="flex items-center justify-between">
                     <span className="font-sans font-bold">Payment Date:</span>
                     <span className="font-bold">{rec.paymentDate}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-sans font-bold">Payment Mode:</span>
-                    <span className="font-bold uppercase text-[#587731] dark:text-[#8CB752]">{rec.paymentMethod}</span>
+                    <span className="font-bold uppercase text-[#2563EB] dark:text-[#60A5FA]">{rec.paymentMethod}</span>
                   </div>
-                  <div className="flex items-center justify-between pt-1 border-t border-[#E5DCBE] dark:border-neutral-800/80">
+                  <div className="flex items-center justify-between pt-1 border-t border-[#CBD5E1] dark:border-neutral-800/80">
                     <span className="font-sans font-bold">Remaining Balance:</span>
                     <span className="font-black text-rose-700 dark:text-rose-400">₹{rec.remainingBalanceAfter.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#E5DCBE] dark:border-neutral-800/80 flex-wrap">
+                <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#CBD5E1] dark:border-neutral-800/80 flex-wrap">
                   <button
                     onClick={() => onOpenReceiptModal(rec)}
                     className={`px-2.5 py-1.5 text-xs rounded-lg flex items-center gap-1 font-bold cursor-pointer ${
-                      isLight ? 'text-[#243315] bg-[#E5DCBE] hover:bg-[#DCD1B0]' : 'text-neutral-300 hover:text-white bg-neutral-800'
+                      isLight ? 'text-[#0F172A] bg-[#CBD5E1] hover:bg-[#CBD5E1]' : 'text-neutral-300 hover:text-white bg-neutral-800'
                     }`}
                   >
                     <Eye className="w-3.5 h-3.5" />
@@ -1495,7 +1495,7 @@ Accounts Office, Cortexx AI Institute`;
                   </button>
                   <button
                     onClick={() => handleDownloadReceiptPdf(rec)}
-                    className="px-2.5 py-1.5 text-xs font-bold text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border border-[#587731]/40 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                    className="px-2.5 py-1.5 text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border border-[#2563EB]/40 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                     title="Download Receipt as PDF"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -1580,7 +1580,7 @@ Accounts Office, Cortexx AI Institute`;
                         setAmountPaidNow(stu.totalPaid);
                       }
                     }}
-                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-bold focus:outline-none focus:border-[#587731] cursor-pointer ${
+                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-bold focus:outline-none focus:border-[#2563EB] cursor-pointer ${
                       isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                     }`}
                   >
@@ -1600,7 +1600,7 @@ Accounts Office, Cortexx AI Institute`;
                   <select
                     value={selectedCourseId}
                     onChange={e => setSelectedCourseId(e.target.value)}
-                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-bold focus:outline-none focus:border-[#587731] cursor-pointer ${
+                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-bold focus:outline-none focus:border-[#2563EB] cursor-pointer ${
                       isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                     }`}
                   >
@@ -1624,7 +1624,7 @@ Accounts Office, Cortexx AI Institute`;
                       max={baseFee}
                       value={discountAmount}
                       onChange={e => setDiscountAmount(Number(e.target.value))}
-                      className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-[#587731] ${
+                      className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-[#2563EB] ${
                         isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                       }`}
                     />
@@ -1640,7 +1640,7 @@ Accounts Office, Cortexx AI Institute`;
                       max={netPayable}
                       value={amountPaidNow}
                       onChange={e => setAmountPaidNow(Number(e.target.value))}
-                      className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-[#587731] ${
+                      className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-sm font-mono font-bold focus:outline-none focus:border-[#2563EB] ${
                         isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                       }`}
                     />
@@ -1688,7 +1688,7 @@ Accounts Office, Cortexx AI Institute`;
                         onClick={() => setPaymentMethod(method)}
                         className={`py-2 px-2 text-xs font-black rounded-xl border text-center transition-colors cursor-pointer whitespace-nowrap ${
                           paymentMethod === method
-                            ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm'
+                            ? 'bg-[#2563EB] text-[#FFFFFF] border-[#1D4ED8] shadow-sm'
                             : isLight
                             ? 'bg-neutral-50 text-black border-neutral-300 hover:bg-neutral-200'
                             : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:text-white'
@@ -1710,7 +1710,7 @@ Accounts Office, Cortexx AI Institute`;
                     value={invoiceNotes}
                     onChange={e => setInvoiceNotes(e.target.value)}
                     placeholder="Tuition fee for 1-Month Practical AI Course"
-                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-xs sm:text-sm font-bold focus:outline-none focus:border-[#587731] ${
+                    className={`w-full px-3 py-2.5 sm:py-2 border rounded-xl text-xs sm:text-sm font-bold focus:outline-none focus:border-[#2563EB] ${
                       isLight ? 'bg-neutral-50 border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                     }`}
                   />
@@ -1727,7 +1727,7 @@ Accounts Office, Cortexx AI Institute`;
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer border border-[#486228]"
+                  className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer border border-[#1D4ED8]"
                 >
                   <Receipt className="w-4 h-4" />
                   <span>Generate & Preview</span>
@@ -1788,7 +1788,7 @@ Accounts Office, Cortexx AI Institute`;
                   </div>
                   <div className={`text-xs font-mono space-y-0.5 pt-1 border-t ${isLight ? 'border-neutral-200 text-black font-bold' : 'border-neutral-800/80 text-neutral-300'}`}>
                     <p><span className="font-black">Course: </span><span className={isLight ? 'text-black font-black' : 'text-white font-bold'}>{paymentInvoice.courseName}</span></p>
-                    <p><span className="font-black">Student ID: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>{paymentInvoice.studentId}</span> · <span className="font-black">Invoice: </span><span className="text-[#587731] dark:text-[#8CB752] font-black">{paymentInvoice.invoiceNumber}</span></p>
+                    <p><span className="font-black">Student ID: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>{paymentInvoice.studentId}</span> · <span className="font-black">Invoice: </span><span className="text-[#2563EB] dark:text-[#60A5FA] font-black">{paymentInvoice.invoiceNumber}</span></p>
                     {paymentInvoice.studentPhone && (
                       <p><span className="font-black">Mobile: </span><span className={isLight ? 'text-black font-black' : 'text-neutral-200'}>+91 {paymentInvoice.studentPhone}</span></p>
                     )}
@@ -1826,7 +1826,7 @@ Accounts Office, Cortexx AI Institute`;
                     max={paymentInvoice.remainingBalance}
                     value={payAmount}
                     onChange={e => setPayAmount(Number(e.target.value))}
-                    className={`w-full px-3.5 py-2.5 border rounded-xl text-sm font-mono font-black focus:outline-none focus:border-[#587731] ${
+                    className={`w-full px-3.5 py-2.5 border rounded-xl text-sm font-mono font-black focus:outline-none focus:border-[#2563EB] ${
                       isLight ? 'bg-white border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                     }`}
                   />
@@ -1844,7 +1844,7 @@ Accounts Office, Cortexx AI Institute`;
                         onClick={() => setPayMethod(method)}
                         className={`py-2 px-2 text-xs font-black rounded-xl border text-center transition-colors cursor-pointer whitespace-nowrap ${
                           payMethod === method
-                            ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm'
+                            ? 'bg-[#2563EB] text-[#FFFFFF] border-[#1D4ED8] shadow-sm'
                             : isLight
                             ? 'bg-neutral-100 text-black border-neutral-300 hover:bg-neutral-200'
                             : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:text-white'
@@ -1865,7 +1865,7 @@ Accounts Office, Cortexx AI Institute`;
                     value={payRef}
                     onChange={e => setPayRef(e.target.value)}
                     placeholder="e.g. UPI/260314092144/COR"
-                    className={`w-full px-3.5 py-2.5 sm:py-2 border rounded-xl text-xs font-mono font-bold focus:outline-none focus:border-[#587731] ${
+                    className={`w-full px-3.5 py-2.5 sm:py-2 border rounded-xl text-xs font-mono font-bold focus:outline-none focus:border-[#2563EB] ${
                       isLight ? 'bg-white border-neutral-300 text-black' : 'bg-neutral-950 border-neutral-800 text-neutral-100'
                     }`}
                   />
@@ -1882,7 +1882,7 @@ Accounts Office, Cortexx AI Institute`;
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer border border-[#486228]"
+                  className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer border border-[#1D4ED8]"
                 >
                   <CheckCircle className="w-4 h-4 stroke-[2.5]" />
                   <span>Confirm & Issue Receipt</span>

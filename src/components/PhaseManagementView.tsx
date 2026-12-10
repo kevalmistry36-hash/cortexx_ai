@@ -599,33 +599,33 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
 
   // Unified Olive & Beige Theme Classes matching Dashboard, Students & Invoices
   const kpiCardClass = isLight
-    ? 'bg-[#FAF6EE] border-2 border-[#E5DCBE] border-t-4 border-t-[#587731] shadow-sm hover:shadow-xl hover:border-[#587731] hover:-translate-y-0.5 text-[#243315] rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between cursor-pointer'
-    : 'bg-[#182214]/90 border border-[#2C3D21] border-t-4 border-t-[#587731] hover:border-[#587731]/70 hover:shadow-xl hover:shadow-[#587731]/10 hover:-translate-y-0.5 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between cursor-pointer';
+    ? 'bg-[#FFFFFF] border-2 border-[#CBD5E1] border-t-4 border-t-[#2563EB] shadow-sm hover:shadow-xl hover:border-[#2563EB] hover:-translate-y-0.5 text-[#0F172A] rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between cursor-pointer'
+    : 'bg-[#111827]/90 border border-[#1E293B] border-t-4 border-t-[#2563EB] hover:border-[#2563EB]/70 hover:shadow-xl hover:shadow-[#2563EB]/10 hover:-translate-y-0.5 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between cursor-pointer';
 
   const kpiTitleClass = isLight
-    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#243315] font-sans truncate'
+    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#0F172A] font-sans truncate'
     : 'text-[11px] sm:text-xs font-bold tracking-wider uppercase text-neutral-200 font-sans truncate';
 
   const kpiNumberClass = isLight
-    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#19240E] tracking-tight'
+    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#020617] tracking-tight'
     : 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-white tracking-tight';
 
   const kpiSubtextClass = isLight
-    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#243315] font-extrabold font-sans'
+    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#0F172A] font-extrabold font-sans'
     : 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-neutral-300 font-semibold font-sans';
 
   const kpiBadgeClass =
-    'text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 font-sans shrink-0';
+    'text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 font-sans shrink-0';
 
   const kpiIconBoxClass =
-    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#587731]/15 border border-[#587731]/35 flex items-center justify-center text-[#587731] dark:text-[#8CB752] shadow-sm shrink-0';
+    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/35 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shadow-sm shrink-0';
 
   return (
     <div className="space-y-6 animate-fadeIn pb-12">
       {/* 1. Header Command Bar matching Olive & Beige Combination */}
       <div
         className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b ${
-          isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'
+          isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'
         }`}
       >
         <div>
@@ -635,7 +635,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
             </div>
             <h1
               className={`text-2xl sm:text-3xl font-black tracking-tight ${
-                isLight ? 'text-[#19240E]' : 'text-neutral-100'
+                isLight ? 'text-[#020617]' : 'text-neutral-100'
               }`}
             >
               Phase Management System
@@ -646,11 +646,11 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
           </div>
           <p
             className={`text-xs sm:text-sm mt-1.5 ${
-              isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'
+              isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'
             }`}
           >
             Cortexx AI Institute ·{' '}
-            <span className="text-[#587731] dark:text-[#8CB752] font-bold">
+            <span className="text-[#2563EB] dark:text-[#60A5FA] font-bold">
               Keval (Phase 1) · Hiren (Phase 2) · Shweta (Phase 3)
             </span>{' '}
             Student Routing &amp; Counselor Allocation
@@ -665,12 +665,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
             disabled={isRefreshing}
             className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
               isLight
-                ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700/80 hover:border-[#587731]'
+                ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700/80 hover:border-[#2563EB]'
             }`}
             title="Sync latest records from Firebase Cloud"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-[#587731]' : 'text-[#587731] dark:text-[#8CB752]'}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-[#2563EB]' : 'text-[#2563EB] dark:text-[#60A5FA]'}`} />
             <span>{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
           </button>
 
@@ -683,12 +683,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
             }}
             className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
               isLight
-                ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700/80 hover:border-[#587731]'
+                ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700/80 hover:border-[#2563EB]'
             }`}
             title="Download Excel reports for all three phases"
           >
-            <Download className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+            <Download className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             <span>Export All Phases</span>
           </button>
         </div>
@@ -702,7 +702,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
               : feedback.type === 'error'
               ? 'bg-rose-500/15 border-rose-500/40 text-rose-700 dark:text-rose-300'
-              : 'bg-[#587731]/15 border-[#587731]/40 text-[#243315] dark:text-[#8CB752]'
+              : 'bg-[#2563EB]/15 border-[#2563EB]/40 text-[#0F172A] dark:text-[#60A5FA]'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -711,7 +711,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
             ) : feedback.type === 'error' ? (
               <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
             ) : (
-              <Sparkles className="w-4 h-4 text-[#587731] shrink-0" />
+              <Sparkles className="w-4 h-4 text-[#2563EB] shrink-0" />
             )}
             <span>{feedback.message}</span>
           </div>
@@ -735,10 +735,10 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <Users className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div>
-                <h3 className={`font-black text-base tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                <h3 className={`font-black text-base tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                   Phase 1 — Keval
                 </h3>
-                <p className={`text-[11px] font-semibold mt-0.5 ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                <p className={`text-[11px] font-semibold mt-0.5 ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                   Unassigned &amp; New Admissions
                 </p>
               </div>
@@ -753,20 +753,20 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               <span className={kpiNumberClass}>
                 {displayCounts.p1}
               </span>
-              <span className={`text-xs ml-2 font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+              <span className={`text-xs ml-2 font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                 Students Active
               </span>
             </div>
             {pendingByPhase.p1 > 0 && (
-              <span className="text-xs font-black text-[#587731] dark:text-[#8CB752] bg-[#587731]/20 border border-[#587731]/40 px-2 py-0.5 rounded-md animate-pulse">
+              <span className="text-xs font-black text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/20 border border-[#2563EB]/40 px-2 py-0.5 rounded-md animate-pulse">
                 +{pendingByPhase.p1} pending
               </span>
             )}
           </div>
 
-          <div className={`${kpiSubtextClass} border-t pt-2.5 flex items-center justify-between ${isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'}`}>
+          <div className={`${kpiSubtextClass} border-t pt-2.5 flex items-center justify-between ${isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'}`}>
             <span>Auto-intake for all new students</span>
-            <span className="text-[#587731] dark:text-[#8CB752] group-hover:translate-x-1 transition-transform flex items-center gap-0.5 font-bold">
+            <span className="text-[#2563EB] dark:text-[#60A5FA] group-hover:translate-x-1 transition-transform flex items-center gap-0.5 font-bold">
               View table <ArrowRight className="w-3 h-3" />
             </span>
           </div>
@@ -780,10 +780,10 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <Users className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div>
-                <h3 className={`font-black text-base tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                <h3 className={`font-black text-base tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                   Phase 2 — Hiren
                 </h3>
-                <p className={`text-[11px] font-semibold mt-0.5 ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                <p className={`text-[11px] font-semibold mt-0.5 ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                   Intermediate / Ongoing Cohort
                 </p>
               </div>
@@ -798,20 +798,20 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               <span className={kpiNumberClass}>
                 {displayCounts.p2}
               </span>
-              <span className={`text-xs ml-2 font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+              <span className={`text-xs ml-2 font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                 Students Active
               </span>
             </div>
             {pendingByPhase.p2 > 0 && (
-              <span className="text-xs font-black text-[#587731] dark:text-[#8CB752] bg-[#587731]/20 border border-[#587731]/40 px-2 py-0.5 rounded-md animate-pulse">
+              <span className="text-xs font-black text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/20 border border-[#2563EB]/40 px-2 py-0.5 rounded-md animate-pulse">
                 +{pendingByPhase.p2} pending
               </span>
             )}
           </div>
 
-          <div className={`${kpiSubtextClass} border-t pt-2.5 flex items-center justify-between ${isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'}`}>
+          <div className={`${kpiSubtextClass} border-t pt-2.5 flex items-center justify-between ${isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'}`}>
             <span>Exclusively moved from Phase 1</span>
-            <span className="text-[#587731] dark:text-[#8CB752] group-hover:translate-x-1 transition-transform flex items-center gap-0.5 font-bold">
+            <span className="text-[#2563EB] dark:text-[#60A5FA] group-hover:translate-x-1 transition-transform flex items-center gap-0.5 font-bold">
               View table <ArrowRight className="w-3 h-3" />
             </span>
           </div>
@@ -825,10 +825,10 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <Users className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div>
-                <h3 className={`font-black text-base tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                <h3 className={`font-black text-base tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                   Phase 3 — Shweta
                 </h3>
-                <p className={`text-[11px] font-semibold mt-0.5 ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                <p className={`text-[11px] font-semibold mt-0.5 ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                   Placement &amp; Capstone Review
                 </p>
               </div>
@@ -843,20 +843,20 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               <span className={kpiNumberClass}>
                 {displayCounts.p3}
               </span>
-              <span className={`text-xs ml-2 font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+              <span className={`text-xs ml-2 font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                 Students Active
               </span>
             </div>
             {pendingByPhase.p3 > 0 && (
-              <span className="text-xs font-black text-[#587731] dark:text-[#8CB752] bg-[#587731]/20 border border-[#587731]/40 px-2 py-0.5 rounded-md animate-pulse">
+              <span className="text-xs font-black text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/20 border border-[#2563EB]/40 px-2 py-0.5 rounded-md animate-pulse">
                 +{pendingByPhase.p3} pending
               </span>
             )}
           </div>
 
-          <div className={`${kpiSubtextClass} border-t pt-2.5 flex items-center justify-between ${isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'}`}>
+          <div className={`${kpiSubtextClass} border-t pt-2.5 flex items-center justify-between ${isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'}`}>
             <span>Final phase; removed from 1 &amp; 2</span>
-            <span className="text-[#587731] dark:text-[#8CB752] group-hover:translate-x-1 transition-transform flex items-center gap-0.5 font-bold">
+            <span className="text-[#2563EB] dark:text-[#60A5FA] group-hover:translate-x-1 transition-transform flex items-center gap-0.5 font-bold">
               View table <ArrowRight className="w-3 h-3" />
             </span>
           </div>
@@ -866,17 +866,17 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
       {/* Quick Metrics Bar */}
       <div
         className={`p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 text-xs ${
-          isLight ? 'bg-[#F5EFDF] border-[#E5DCBE] text-[#243315]' : 'bg-[#182214]/60 border-[#2C3D21] text-neutral-300'
+          isLight ? 'bg-[#F1F5F9] border-[#CBD5E1] text-[#0F172A]' : 'bg-[#111827]/60 border-[#1E293B] text-neutral-300'
         }`}
       >
         <div className="flex items-center gap-4 flex-wrap font-bold">
           <span className="flex items-center gap-1.5">
-            <span className="text-[#587731] dark:text-[#8CB752] font-black">● Total Enrolled:</span>
+            <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">● Total Enrolled:</span>
             <span>{dbCounts.total} students</span>
           </span>
           <span className="hidden sm:inline text-neutral-400">|</span>
           <span className="flex items-center gap-1.5">
-            <span className="text-[#587731] dark:text-[#8CB752] font-black">● Default Placement:</span>
+            <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">● Default Placement:</span>
             <span>Phase 1 — Keval (0 Unassigned)</span>
           </span>
           <span className="hidden sm:inline text-neutral-400">|</span>
@@ -901,19 +901,19 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
       <div
         className={`p-4 sm:p-5 rounded-2xl border-2 space-y-4 shadow-sm ${
           isLight
-            ? 'bg-[#FAF6EE] border-[#E5DCBE] text-[#243315]'
-            : 'bg-[#182214]/90 border-[#2C3D21] text-neutral-100'
+            ? 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A]'
+            : 'bg-[#111827]/90 border-[#1E293B] text-neutral-100'
         }`}
       >
-        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3 ${isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3 ${isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'}`}>
           <div>
             <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2">
-              <ArrowRightLeft className="w-5 h-5 text-[#587731] dark:text-[#8CB752]" />
+              <ArrowRightLeft className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" />
               <span>Student Phase Transfer Station</span>
             </h2>
             <p
               className={`text-xs mt-0.5 ${
-                isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'
+                isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'
               }`}
             >
               Select one or multiple students from the database to reassign their exclusive phase.
@@ -941,12 +941,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 onClick={() => setIsSelectorOpen(prev => !prev)}
                 className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left text-sm font-bold transition-all cursor-pointer ${
                   isLight
-                    ? 'bg-white border-[#E5DCBE] text-[#19240E] hover:border-[#587731]'
-                    : 'bg-neutral-950 border-[#2C3D21] text-neutral-100 hover:border-[#587731]'
+                    ? 'bg-white border-[#CBD5E1] text-[#020617] hover:border-[#2563EB]'
+                    : 'bg-neutral-950 border-[#1E293B] text-neutral-100 hover:border-[#2563EB]'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Users className="w-4 h-4 text-[#587731] dark:text-[#8CB752] shrink-0" />
+                  <Users className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
                   <span className="truncate">
                     {selectedStudentIds.length === 0
                       ? 'Search & Select Students from Database...'
@@ -955,7 +955,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 </div>
                 <ChevronDown
                   className={`w-4 h-4 text-neutral-400 transition-transform ${
-                    isSelectorOpen ? 'rotate-180 text-[#587731]' : ''
+                    isSelectorOpen ? 'rotate-180 text-[#2563EB]' : ''
                   }`}
                 />
               </button>
@@ -965,8 +965,8 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <div
                   className={`absolute left-0 right-0 top-full mt-1.5 z-50 rounded-xl border shadow-2xl p-2.5 space-y-2 max-h-80 overflow-y-auto animate-fadeIn ${
                     isLight
-                      ? 'bg-white border-[#E5DCBE] text-[#243315]'
-                      : 'bg-neutral-950 border-[#2C3D21] text-neutral-100'
+                      ? 'bg-white border-[#CBD5E1] text-[#0F172A]'
+                      : 'bg-neutral-950 border-[#1E293B] text-neutral-100'
                   }`}
                 >
                   <div className="relative">
@@ -976,9 +976,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       placeholder="Type name, ID (COR-STU-...), phone..."
                       value={selectorSearch}
                       onChange={e => setSelectorSearch(e.target.value)}
-                      className={`w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border focus:outline-none focus:border-[#587731] ${
+                      className={`w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border focus:outline-none focus:border-[#2563EB] ${
                         isLight
-                          ? 'bg-[#FAF6EE] border-[#E5DCBE] text-[#19240E]'
+                          ? 'bg-[#FFFFFF] border-[#CBD5E1] text-[#020617]'
                           : 'bg-neutral-900 border-neutral-800 text-neutral-200'
                       }`}
                     />
@@ -988,7 +988,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     <button
                       type="button"
                       onClick={handleSelectAllInDropdown}
-                      className="text-[#587731] dark:text-[#8CB752] hover:underline cursor-pointer"
+                      className="text-[#2563EB] dark:text-[#60A5FA] hover:underline cursor-pointer"
                     >
                       Select All Matching ({filteredSelectorStudents.length})
                     </button>
@@ -1011,16 +1011,16 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors text-xs ${
                               isSelected
                                 ? isLight
-                                  ? 'bg-[#F5EFDF] text-[#19240E] font-bold'
-                                  : 'bg-[#587731]/20 text-neutral-100 font-bold'
+                                  ? 'bg-[#F1F5F9] text-[#020617] font-bold'
+                                  : 'bg-[#2563EB]/20 text-neutral-100 font-bold'
                                 : isLight
-                                ? 'hover:bg-[#FAF6EE]'
+                                ? 'hover:bg-[#FFFFFF]'
                                 : 'hover:bg-neutral-900'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               {isSelected ? (
-                                <CheckSquare className="w-4 h-4 text-[#587731] dark:text-[#8CB752] shrink-0" />
+                                <CheckSquare className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
                               ) : (
                                 <Square className="w-4 h-4 text-neutral-500 shrink-0" />
                               )}
@@ -1033,7 +1033,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                               </div>
                             </div>
                             <span
-                              className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30`}
+                              className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shrink-0 bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30`}
                             >
                               Phase {phaseInfo.phase} ({phaseInfo.assignedPerson})
                             </span>
@@ -1051,9 +1051,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleInitiateTransfer(1)}
-                className="flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black rounded-xl bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] border border-[#486228] shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-200 cursor-pointer shrink-0"
+                className="flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] border border-[#1D4ED8] shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-200 cursor-pointer shrink-0"
               >
-                <ArrowRight className="w-3.5 h-3.5 text-[#FAF6EE]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#FFFFFF]" />
                 <span>Assign to Phase 1 — Keval</span>
               </button>
 
@@ -1062,11 +1062,11 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 onClick={() => handleInitiateTransfer(2)}
                 className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black rounded-xl border transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] shadow-xs hover:shadow-xl cursor-pointer shrink-0 ${
                   isLight
-                    ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                    : 'bg-[#182214]/90 hover:bg-[#2C3D21] text-neutral-100 hover:text-white border-[#2C3D21] hover:border-[#587731]/70'
+                    ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                    : 'bg-[#111827]/90 hover:bg-[#1E293B] text-neutral-100 hover:text-white border-[#1E293B] hover:border-[#2563EB]/70'
                 }`}
               >
-                <ArrowRight className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                 <span>Assign to Phase 2 — Hiren</span>
               </button>
 
@@ -1075,11 +1075,11 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 onClick={() => handleInitiateTransfer(3)}
                 className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black rounded-xl border transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] shadow-xs hover:shadow-xl cursor-pointer shrink-0 ${
                   isLight
-                    ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                    : 'bg-[#182214]/90 hover:bg-[#2C3D21] text-neutral-100 hover:text-white border-[#2C3D21] hover:border-[#587731]/70'
+                    ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                    : 'bg-[#111827]/90 hover:bg-[#1E293B] text-neutral-100 hover:text-white border-[#1E293B] hover:border-[#2563EB]/70'
                 }`}
               >
-                <ArrowRight className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                 <span>Assign to Phase 3 — Shweta</span>
               </button>
             </div>
@@ -1098,13 +1098,13 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     key={id}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
                       isLight
-                        ? 'bg-white border-[#E5DCBE] text-[#19240E]'
-                        : 'bg-neutral-950 border-[#2C3D21] text-neutral-200'
+                        ? 'bg-white border-[#CBD5E1] text-[#020617]'
+                        : 'bg-neutral-950 border-[#1E293B] text-neutral-200'
                     }`}
                   >
                     <span>{s.name}</span>
                     <span className="text-[10px] font-mono text-neutral-400">({id})</span>
-                    <span className="text-[10px] text-[#587731] dark:text-[#8CB752] font-mono font-black">P{info.phase}</span>
+                    <span className="text-[10px] text-[#2563EB] dark:text-[#60A5FA] font-mono font-black">P{info.phase}</span>
                     <button
                       type="button"
                       onClick={() => handleToggleSelectStudent(id)}
@@ -1124,7 +1124,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
       {/* Global Filter & Search Bar for Tables */}
       <div
         className={`p-3.5 rounded-xl border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 ${
-          isLight ? 'bg-white border-[#E5DCBE]' : 'bg-[#182214]/60 border-[#2C3D21]'
+          isLight ? 'bg-white border-[#CBD5E1]' : 'bg-[#111827]/60 border-[#1E293B]'
         }`}
       >
         <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -1135,9 +1135,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               placeholder="Search across all 3 Phase tables (Name, Student ID, Phone, Course)..."
               value={globalSearch}
               onChange={e => setGlobalSearch(e.target.value)}
-              className={`w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-xl border focus:outline-none focus:border-[#587731] ${
+              className={`w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-xl border focus:outline-none focus:border-[#2563EB] ${
                 isLight
-                  ? 'bg-[#FAF6EE] border-[#E5DCBE] text-[#19240E]'
+                  ? 'bg-[#FFFFFF] border-[#CBD5E1] text-[#020617]'
                   : 'bg-neutral-950 border-neutral-800 text-neutral-200'
               }`}
             />
@@ -1156,14 +1156,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         <div className="flex items-center gap-2.5 flex-wrap">
           {/* Course Filter */}
           <div className="flex items-center gap-1.5 text-xs font-bold shrink-0">
-            <Filter className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+            <Filter className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             <select
               value={courseFilter}
               onChange={e => setCourseFilter(e.target.value)}
-              className={`px-3 py-2 text-xs font-bold rounded-xl border focus:outline-none focus:border-[#587731] cursor-pointer ${
+              className={`px-3 py-2 text-xs font-bold rounded-xl border focus:outline-none focus:border-[#2563EB] cursor-pointer ${
                 isLight
-                  ? 'bg-white border-[#E5DCBE] text-[#243315]'
-                  : 'bg-neutral-950 border-[#2C3D21] text-neutral-200'
+                  ? 'bg-white border-[#CBD5E1] text-[#0F172A]'
+                  : 'bg-neutral-950 border-[#1E293B] text-neutral-200'
               }`}
             >
               <option value="all">All Courses ({courses.length})</option>
@@ -1177,14 +1177,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
 
           {/* Sort By */}
           <div className="flex items-center gap-1.5 text-xs font-bold shrink-0">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value as any)}
-              className={`px-3 py-2 text-xs font-bold rounded-xl border focus:outline-none focus:border-[#587731] cursor-pointer ${
+              className={`px-3 py-2 text-xs font-bold rounded-xl border focus:outline-none focus:border-[#2563EB] cursor-pointer ${
                 isLight
-                  ? 'bg-white border-[#E5DCBE] text-[#243315]'
-                  : 'bg-neutral-950 border-[#2C3D21] text-neutral-200'
+                  ? 'bg-white border-[#CBD5E1] text-[#0F172A]'
+                  : 'bg-neutral-950 border-[#1E293B] text-neutral-200'
               }`}
             >
               <option value="date_desc">Assigned Date (Newest first)</option>
@@ -1204,31 +1204,31 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
       <section
         ref={phase1Ref}
         className={`rounded-2xl border-2 overflow-hidden shadow-sm transition-all ${
-          isLight ? 'bg-white border-[#E5DCBE]' : 'bg-[#182214]/90 border-[#2C3D21]'
+          isLight ? 'bg-white border-[#CBD5E1]' : 'bg-[#111827]/90 border-[#1E293B]'
         }`}
       >
         <div
           className={`p-4 sm:p-5 border-b flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-            isLight ? 'bg-[#F5EFDF] border-[#E5DCBE]' : 'bg-neutral-950/80 border-[#2C3D21]'
+            isLight ? 'bg-[#F1F5F9] border-[#CBD5E1]' : 'bg-neutral-950/80 border-[#1E293B]'
           }`}
         >
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="w-7 h-7 rounded-lg bg-[#587731]/20 text-[#587731] dark:text-[#8CB752] font-black text-xs flex items-center justify-center">
+              <span className="w-7 h-7 rounded-lg bg-[#2563EB]/20 text-[#2563EB] dark:text-[#60A5FA] font-black text-xs flex items-center justify-center">
                 1
               </span>
               <h2
                 className={`text-lg sm:text-xl font-black tracking-tight ${
-                  isLight ? 'text-[#19240E]' : 'text-neutral-100'
+                  isLight ? 'text-[#020617]' : 'text-neutral-100'
                 }`}
               >
                 Phase 1 — Keval
               </h2>
-              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30">
+              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30">
                 {phase1Students.length} Students
               </span>
             </div>
-            <p className={`text-xs ${isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'}`}>
+            <p className={`text-xs ${isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'}`}>
               Shows all students who have not yet been assigned to Phase 2 or Phase 3, including newly added students.
             </p>
           </div>
@@ -1242,9 +1242,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 setPhase1Search(e.target.value);
                 setPhase1Page(1);
               }}
-              className={`px-3 py-1.5 text-xs rounded-xl border focus:outline-none focus:border-[#587731] w-40 sm:w-48 ${
+              className={`px-3 py-1.5 text-xs rounded-xl border focus:outline-none focus:border-[#2563EB] w-40 sm:w-48 ${
                 isLight
-                  ? 'bg-white border-[#E5DCBE] text-[#19240E]'
+                  ? 'bg-white border-[#CBD5E1] text-[#020617]'
                   : 'bg-neutral-900 border-neutral-800 text-neutral-200'
               }`}
             />
@@ -1254,12 +1254,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               onClick={() => handleExportPhaseExcel(1)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-white hover:bg-[#FAF6EE] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                  : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700 hover:border-[#587731]'
+                  ? 'bg-white hover:bg-[#FFFFFF] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                  : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700 hover:border-[#2563EB]'
               }`}
               title="Export Phase 1 records to Excel (.xlsx)"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
               <span>Export</span>
             </button>
 
@@ -1270,7 +1270,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               onClick={() => handleSavePhase(1)}
               className={`flex items-center gap-2 px-4 py-2 text-xs font-black rounded-xl shadow-md transition-all cursor-pointer ${
                 pendingByPhase.p1 > 0
-                  ? 'bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] shadow-[#587731]/25 border border-[#486228] active:scale-95'
+                  ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-[#2563EB]/25 border border-[#1D4ED8] active:scale-95'
                   : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-400 border border-neutral-300 dark:border-neutral-700/50 cursor-not-allowed opacity-60'
               }`}
             >
@@ -1304,7 +1304,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
           <table className="w-full text-left text-sm border-collapse">
             <thead
               className={`text-xs uppercase tracking-wider font-black border-b sticky top-0 ${
-                isLight ? 'bg-[#FAF6EE] text-[#19240E] border-[#E5DCBE]' : 'bg-neutral-950 text-neutral-300 border-[#2C3D21]'
+                isLight ? 'bg-[#FFFFFF] text-[#020617] border-[#CBD5E1]' : 'bg-neutral-950 text-neutral-300 border-[#1E293B]'
               }`}
             >
               <tr>
@@ -1335,14 +1335,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       <tr
                         key={student.id}
                         className={`transition-colors ${
-                          student.isPending ? 'bg-[#587731]/10' : isLight ? 'hover:bg-neutral-50' : 'hover:bg-neutral-800/40'
+                          student.isPending ? 'bg-[#2563EB]/10' : isLight ? 'hover:bg-neutral-50' : 'hover:bg-neutral-800/40'
                         }`}
                       >
                         <td className="py-3 px-4 text-center font-mono text-xs font-bold text-neutral-400">
                           {rowNumber}
                         </td>
                         <td className="py-3 px-4 font-mono font-bold text-xs">
-                          <span className="text-[#587731] dark:text-[#8CB752]">{student.id}</span>
+                          <span className="text-[#2563EB] dark:text-[#60A5FA]">{student.id}</span>
                           {student.isPending && (
                             <span className="ml-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-black">
                               Pending
@@ -1350,7 +1350,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           )}
                         </td>
                         <td className="py-3 px-4 font-bold text-sm">
-                          <div className={isLight ? 'text-[#19240E]' : 'text-neutral-100'}>
+                          <div className={isLight ? 'text-[#020617]' : 'text-neutral-100'}>
                             {student.name}
                           </div>
                         </td>
@@ -1358,9 +1358,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           {student.phone ? (
                             <a
                               href={`tel:+91${student.phone}`}
-                              className="text-neutral-300 hover:text-[#587731] flex items-center gap-1"
+                              className="text-neutral-300 hover:text-[#2563EB] flex items-center gap-1"
                             >
-                              <Phone className="w-3 h-3 text-[#587731]" />
+                              <Phone className="w-3 h-3 text-[#2563EB]" />
                               <span>+91 {student.phone}</span>
                             </a>
                           ) : (
@@ -1377,7 +1377,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           )}
                         </td>
                         <td className="py-3 px-4 text-xs font-semibold">
-                          <span className={isLight ? 'text-[#243315]' : 'text-neutral-300'}>
+                          <span className={isLight ? 'text-[#0F172A]' : 'text-neutral-300'}>
                             {student.enrolledCourseName || '-'}
                           </span>
                         </td>
@@ -1391,8 +1391,8 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                               onClick={() => setViewingStudent(student)}
                               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                                 isLight
-                                  ? 'border-[#E5DCBE] text-[#243315] hover:border-[#587731] hover:text-[#587731]'
-                                  : 'border-neutral-700 text-neutral-300 hover:border-[#587731] hover:text-[#8CB752]'
+                                  ? 'border-[#CBD5E1] text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB]'
+                                  : 'border-neutral-700 text-neutral-300 hover:border-[#2563EB] hover:text-[#60A5FA]'
                               }`}
                               title="View complete student details"
                             >
@@ -1401,7 +1401,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRowTransfer(student, 2)}
-                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] hover:border-[#587731] transition-all duration-150 cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#2563EB] transition-all duration-150 cursor-pointer shadow-2xs"
                               title="Move to Phase 2 (Hiren)"
                             >
                               → Phase 2
@@ -1409,7 +1409,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRowTransfer(student, 3)}
-                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] hover:border-[#587731] transition-all duration-150 cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#2563EB] transition-all duration-150 cursor-pointer shadow-2xs"
                               title="Move to Phase 3 (Shweta)"
                             >
                               → Phase 3
@@ -1425,7 +1425,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         </div>
 
         {/* Phase 1 Mobile Cards List */}
-        <div className={`md:hidden divide-y ${isLight ? 'divide-[#E5DCBE]' : 'divide-neutral-800'}`}>
+        <div className={`md:hidden divide-y ${isLight ? 'divide-[#CBD5E1]' : 'divide-neutral-800'}`}>
           {phase1Students.length === 0 ? (
             <div className="p-8 text-center text-xs text-neutral-500 font-bold">
               No students currently in Phase 1.
@@ -1437,22 +1437,22 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <div key={student.id} className="p-4 space-y-2.5 text-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className={`font-black text-sm ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>{student.name}</div>
-                      <div className="text-[11px] font-mono text-[#587731] dark:text-[#8CB752] mt-0.5">{student.id}</div>
+                      <div className={`font-black text-sm ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>{student.name}</div>
+                      <div className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA] mt-0.5">{student.id}</div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] font-bold">
                       #{(phase1Page - 1) * pageSize + idx + 1}
                     </span>
                   </div>
 
                   <div className="space-y-1 text-neutral-400 font-medium">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                       <span className="truncate">{student.enrolledCourseName || '-'}</span>
                     </div>
                     {student.phone && (
                       <div className="flex items-center gap-1.5 font-mono">
-                        <Phone className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                        <Phone className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                         <span>+91 {student.phone}</span>
                       </div>
                     )}
@@ -1468,12 +1468,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     </div>
                   </div>
 
-                  <div className={`pt-2 flex items-center justify-between gap-2 border-t ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800'}`}>
+                  <div className={`pt-2 flex items-center justify-between gap-2 border-t ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800'}`}>
                     <button
                       type="button"
                       onClick={() => setViewingStudent(student)}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
-                        isLight ? 'border-[#E5DCBE] text-[#243315]' : 'border-neutral-700 text-neutral-300'
+                        isLight ? 'border-[#CBD5E1] text-[#0F172A]' : 'border-neutral-700 text-neutral-300'
                       }`}
                     >
                       View Details
@@ -1482,14 +1482,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleQuickRowTransfer(student, 2)}
-                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                       >
                         → Phase 2
                       </button>
                       <button
                         type="button"
                         onClick={() => handleQuickRowTransfer(student, 3)}
-                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                       >
                         → Phase 3
                       </button>
@@ -1504,7 +1504,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         {phase1Students.length > pageSize && (
           <div
             className={`p-3 border-t flex items-center justify-between text-xs font-bold ${
-              isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950 border-[#2C3D21]'
+              isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950 border-[#1E293B]'
             }`}
           >
             <span>
@@ -1538,31 +1538,31 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
       <section
         ref={phase2Ref}
         className={`rounded-2xl border-2 overflow-hidden shadow-sm transition-all ${
-          isLight ? 'bg-white border-[#E5DCBE]' : 'bg-[#182214]/90 border-[#2C3D21]'
+          isLight ? 'bg-white border-[#CBD5E1]' : 'bg-[#111827]/90 border-[#1E293B]'
         }`}
       >
         <div
           className={`p-4 sm:p-5 border-b flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-            isLight ? 'bg-[#F5EFDF] border-[#E5DCBE]' : 'bg-neutral-950/80 border-[#2C3D21]'
+            isLight ? 'bg-[#F1F5F9] border-[#CBD5E1]' : 'bg-neutral-950/80 border-[#1E293B]'
           }`}
         >
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="w-7 h-7 rounded-lg bg-[#587731]/20 text-[#587731] dark:text-[#8CB752] font-black text-xs flex items-center justify-center">
+              <span className="w-7 h-7 rounded-lg bg-[#2563EB]/20 text-[#2563EB] dark:text-[#60A5FA] font-black text-xs flex items-center justify-center">
                 2
               </span>
               <h2
                 className={`text-lg sm:text-xl font-black tracking-tight ${
-                  isLight ? 'text-[#19240E]' : 'text-neutral-100'
+                  isLight ? 'text-[#020617]' : 'text-neutral-100'
                 }`}
               >
                 Phase 2 — Hiren
               </h2>
-              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30">
+              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30">
                 {phase2Students.length} Students
               </span>
             </div>
-            <p className={`text-xs ${isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'}`}>
+            <p className={`text-xs ${isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'}`}>
               Shows only students assigned to Phase 2. Moving a student here removes them from Phase 1.
             </p>
           </div>
@@ -1576,9 +1576,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 setPhase2Search(e.target.value);
                 setPhase2Page(1);
               }}
-              className={`px-3 py-1.5 text-xs rounded-xl border focus:outline-none focus:border-[#587731] w-40 sm:w-48 ${
+              className={`px-3 py-1.5 text-xs rounded-xl border focus:outline-none focus:border-[#2563EB] w-40 sm:w-48 ${
                 isLight
-                  ? 'bg-white border-[#E5DCBE] text-[#19240E]'
+                  ? 'bg-white border-[#CBD5E1] text-[#020617]'
                   : 'bg-neutral-900 border-neutral-800 text-neutral-200'
               }`}
             />
@@ -1588,12 +1588,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               onClick={() => handleExportPhaseExcel(2)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-white hover:bg-[#FAF6EE] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                  : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700 hover:border-[#587731]'
+                  ? 'bg-white hover:bg-[#FFFFFF] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                  : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700 hover:border-[#2563EB]'
               }`}
               title="Export Phase 2 records to Excel (.xlsx)"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
               <span>Export</span>
             </button>
 
@@ -1604,7 +1604,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               onClick={() => handleSavePhase(2)}
               className={`flex items-center gap-2 px-4 py-2 text-xs font-black rounded-xl shadow-md transition-all cursor-pointer ${
                 pendingByPhase.p2 > 0
-                  ? 'bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] shadow-[#587731]/25 border border-[#486228] active:scale-95'
+                  ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-[#2563EB]/25 border border-[#1D4ED8] active:scale-95'
                   : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-400 border border-neutral-300 dark:border-neutral-700/50 cursor-not-allowed opacity-60'
               }`}
             >
@@ -1638,7 +1638,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
           <table className="w-full text-left text-sm border-collapse">
             <thead
               className={`text-xs uppercase tracking-wider font-black border-b sticky top-0 ${
-                isLight ? 'bg-[#FAF6EE] text-[#19240E] border-[#E5DCBE]' : 'bg-neutral-950 text-neutral-300 border-[#2C3D21]'
+                isLight ? 'bg-[#FFFFFF] text-[#020617] border-[#CBD5E1]' : 'bg-neutral-950 text-neutral-300 border-[#1E293B]'
               }`}
             >
               <tr>
@@ -1669,14 +1669,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       <tr
                         key={student.id}
                         className={`transition-colors ${
-                          student.isPending ? 'bg-[#587731]/10' : isLight ? 'hover:bg-neutral-50' : 'hover:bg-neutral-800/40'
+                          student.isPending ? 'bg-[#2563EB]/10' : isLight ? 'hover:bg-neutral-50' : 'hover:bg-neutral-800/40'
                         }`}
                       >
                         <td className="py-3 px-4 text-center font-mono text-xs font-bold text-neutral-400">
                           {rowNumber}
                         </td>
                         <td className="py-3 px-4 font-mono font-bold text-xs">
-                          <span className="text-[#587731] dark:text-[#8CB752]">{student.id}</span>
+                          <span className="text-[#2563EB] dark:text-[#60A5FA]">{student.id}</span>
                           {student.isPending && (
                             <span className="ml-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-black">
                               Pending
@@ -1684,7 +1684,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           )}
                         </td>
                         <td className="py-3 px-4 font-bold text-sm">
-                          <div className={isLight ? 'text-[#19240E]' : 'text-neutral-100'}>
+                          <div className={isLight ? 'text-[#020617]' : 'text-neutral-100'}>
                             {student.name}
                           </div>
                         </td>
@@ -1692,9 +1692,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           {student.phone ? (
                             <a
                               href={`tel:+91${student.phone}`}
-                              className="text-neutral-300 hover:text-[#587731] flex items-center gap-1"
+                              className="text-neutral-300 hover:text-[#2563EB] flex items-center gap-1"
                             >
-                              <Phone className="w-3 h-3 text-[#587731]" />
+                              <Phone className="w-3 h-3 text-[#2563EB]" />
                               <span>+91 {student.phone}</span>
                             </a>
                           ) : (
@@ -1711,7 +1711,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           )}
                         </td>
                         <td className="py-3 px-4 text-xs font-semibold">
-                          <span className={isLight ? 'text-[#243315]' : 'text-neutral-300'}>
+                          <span className={isLight ? 'text-[#0F172A]' : 'text-neutral-300'}>
                             {student.enrolledCourseName || '-'}
                           </span>
                         </td>
@@ -1725,8 +1725,8 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                               onClick={() => setViewingStudent(student)}
                               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                                 isLight
-                                  ? 'border-[#E5DCBE] text-[#243315] hover:border-[#587731] hover:text-[#587731]'
-                                  : 'border-neutral-700 text-neutral-300 hover:border-[#587731] hover:text-[#8CB752]'
+                                  ? 'border-[#CBD5E1] text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB]'
+                                  : 'border-neutral-700 text-neutral-300 hover:border-[#2563EB] hover:text-[#60A5FA]'
                               }`}
                               title="View complete student details"
                             >
@@ -1735,7 +1735,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRowTransfer(student, 1)}
-                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] hover:border-[#587731] transition-all duration-150 cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#2563EB] transition-all duration-150 cursor-pointer shadow-2xs"
                               title="Move back to Phase 1 (Keval)"
                             >
                               ← Phase 1
@@ -1743,7 +1743,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRowTransfer(student, 3)}
-                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] hover:border-[#587731] transition-all duration-150 cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#2563EB] transition-all duration-150 cursor-pointer shadow-2xs"
                               title="Move to Phase 3 (Shweta)"
                             >
                               → Phase 3
@@ -1759,7 +1759,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         </div>
 
         {/* Phase 2 Mobile Cards List */}
-        <div className={`md:hidden divide-y ${isLight ? 'divide-[#E5DCBE]' : 'divide-neutral-800'}`}>
+        <div className={`md:hidden divide-y ${isLight ? 'divide-[#CBD5E1]' : 'divide-neutral-800'}`}>
           {phase2Students.length === 0 ? (
             <div className="p-8 text-center text-xs text-neutral-500 font-bold">
               No students currently assigned to Phase 2.
@@ -1771,22 +1771,22 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <div key={student.id} className="p-4 space-y-2.5 text-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className={`font-black text-sm ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>{student.name}</div>
-                      <div className="text-[11px] font-mono text-[#587731] dark:text-[#8CB752] mt-0.5">{student.id}</div>
+                      <div className={`font-black text-sm ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>{student.name}</div>
+                      <div className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA] mt-0.5">{student.id}</div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] font-bold">
                       #{(phase2Page - 1) * pageSize + idx + 1}
                     </span>
                   </div>
 
                   <div className="space-y-1 text-neutral-400 font-medium">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                       <span className="truncate">{student.enrolledCourseName || '-'}</span>
                     </div>
                     {student.phone && (
                       <div className="flex items-center gap-1.5 font-mono">
-                        <Phone className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                        <Phone className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                         <span>+91 {student.phone}</span>
                       </div>
                     )}
@@ -1802,12 +1802,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     </div>
                   </div>
 
-                  <div className={`pt-2 flex items-center justify-between gap-2 border-t ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800'}`}>
+                  <div className={`pt-2 flex items-center justify-between gap-2 border-t ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800'}`}>
                     <button
                       type="button"
                       onClick={() => setViewingStudent(student)}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
-                        isLight ? 'border-[#E5DCBE] text-[#243315]' : 'border-neutral-700 text-neutral-300'
+                        isLight ? 'border-[#CBD5E1] text-[#0F172A]' : 'border-neutral-700 text-neutral-300'
                       }`}
                     >
                       View Details
@@ -1816,14 +1816,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleQuickRowTransfer(student, 1)}
-                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                       >
                         ← Phase 1
                       </button>
                       <button
                         type="button"
                         onClick={() => handleQuickRowTransfer(student, 3)}
-                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                       >
                         → Phase 3
                       </button>
@@ -1838,7 +1838,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         {phase2Students.length > pageSize && (
           <div
             className={`p-3 border-t flex items-center justify-between text-xs font-bold ${
-              isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950 border-[#2C3D21]'
+              isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950 border-[#1E293B]'
             }`}
           >
             <span>
@@ -1872,31 +1872,31 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
       <section
         ref={phase3Ref}
         className={`rounded-2xl border-2 overflow-hidden shadow-sm transition-all ${
-          isLight ? 'bg-white border-[#E5DCBE]' : 'bg-[#182214]/90 border-[#2C3D21]'
+          isLight ? 'bg-white border-[#CBD5E1]' : 'bg-[#111827]/90 border-[#1E293B]'
         }`}
       >
         <div
           className={`p-4 sm:p-5 border-b flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-            isLight ? 'bg-[#F5EFDF] border-[#E5DCBE]' : 'bg-neutral-950/80 border-[#2C3D21]'
+            isLight ? 'bg-[#F1F5F9] border-[#CBD5E1]' : 'bg-neutral-950/80 border-[#1E293B]'
           }`}
         >
           <div className="space-y-1">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="w-7 h-7 rounded-lg bg-[#587731]/20 text-[#587731] dark:text-[#8CB752] font-black text-xs flex items-center justify-center">
+              <span className="w-7 h-7 rounded-lg bg-[#2563EB]/20 text-[#2563EB] dark:text-[#60A5FA] font-black text-xs flex items-center justify-center">
                 3
               </span>
               <h2
                 className={`text-lg sm:text-xl font-black tracking-tight ${
-                  isLight ? 'text-[#19240E]' : 'text-neutral-100'
+                  isLight ? 'text-[#020617]' : 'text-neutral-100'
                 }`}
               >
                 Phase 3 — Shweta
               </h2>
-              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30">
+              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30">
                 {phase3Students.length} Students
               </span>
             </div>
-            <p className={`text-xs ${isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'}`}>
+            <p className={`text-xs ${isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'}`}>
               Shows only students assigned to Phase 3. Moving a student here removes them from Phases 1 and 2.
             </p>
           </div>
@@ -1910,9 +1910,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 setPhase3Search(e.target.value);
                 setPhase3Page(1);
               }}
-              className={`px-3 py-1.5 text-xs rounded-xl border focus:outline-none focus:border-[#587731] w-40 sm:w-48 ${
+              className={`px-3 py-1.5 text-xs rounded-xl border focus:outline-none focus:border-[#2563EB] w-40 sm:w-48 ${
                 isLight
-                  ? 'bg-white border-[#E5DCBE] text-[#19240E]'
+                  ? 'bg-white border-[#CBD5E1] text-[#020617]'
                   : 'bg-neutral-900 border-neutral-800 text-neutral-200'
               }`}
             />
@@ -1922,12 +1922,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               onClick={() => handleExportPhaseExcel(3)}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-white hover:bg-[#FAF6EE] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
-                  : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700 hover:border-[#587731]'
+                  ? 'bg-white hover:bg-[#FFFFFF] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
+                  : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700 hover:border-[#2563EB]'
               }`}
               title="Export Phase 3 records to Excel (.xlsx)"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
               <span>Export</span>
             </button>
 
@@ -1938,7 +1938,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               onClick={() => handleSavePhase(3)}
               className={`flex items-center gap-2 px-4 py-2 text-xs font-black rounded-xl shadow-md transition-all cursor-pointer ${
                 pendingByPhase.p3 > 0
-                  ? 'bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] shadow-[#587731]/25 border border-[#486228] active:scale-95'
+                  ? 'bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-[#2563EB]/25 border border-[#1D4ED8] active:scale-95'
                   : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-400 border border-neutral-300 dark:border-neutral-700/50 cursor-not-allowed opacity-60'
               }`}
             >
@@ -1972,7 +1972,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
           <table className="w-full text-left text-sm border-collapse">
             <thead
               className={`text-xs uppercase tracking-wider font-black border-b sticky top-0 ${
-                isLight ? 'bg-[#FAF6EE] text-[#19240E] border-[#E5DCBE]' : 'bg-neutral-950 text-neutral-300 border-[#2C3D21]'
+                isLight ? 'bg-[#FFFFFF] text-[#020617] border-[#CBD5E1]' : 'bg-neutral-950 text-neutral-300 border-[#1E293B]'
               }`}
             >
               <tr>
@@ -2003,14 +2003,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       <tr
                         key={student.id}
                         className={`transition-colors ${
-                          student.isPending ? 'bg-[#587731]/10' : isLight ? 'hover:bg-neutral-50' : 'hover:bg-neutral-800/40'
+                          student.isPending ? 'bg-[#2563EB]/10' : isLight ? 'hover:bg-neutral-50' : 'hover:bg-neutral-800/40'
                         }`}
                       >
                         <td className="py-3 px-4 text-center font-mono text-xs font-bold text-neutral-400">
                           {rowNumber}
                         </td>
                         <td className="py-3 px-4 font-mono font-bold text-xs">
-                          <span className="text-[#587731] dark:text-[#8CB752]">{student.id}</span>
+                          <span className="text-[#2563EB] dark:text-[#60A5FA]">{student.id}</span>
                           {student.isPending && (
                             <span className="ml-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-black">
                               Pending
@@ -2018,7 +2018,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           )}
                         </td>
                         <td className="py-3 px-4 font-bold text-sm">
-                          <div className={isLight ? 'text-[#19240E]' : 'text-neutral-100'}>
+                          <div className={isLight ? 'text-[#020617]' : 'text-neutral-100'}>
                             {student.name}
                           </div>
                         </td>
@@ -2026,9 +2026,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           {student.phone ? (
                             <a
                               href={`tel:+91${student.phone}`}
-                              className="text-neutral-300 hover:text-[#587731] flex items-center gap-1"
+                              className="text-neutral-300 hover:text-[#2563EB] flex items-center gap-1"
                             >
-                              <Phone className="w-3 h-3 text-[#587731]" />
+                              <Phone className="w-3 h-3 text-[#2563EB]" />
                               <span>+91 {student.phone}</span>
                             </a>
                           ) : (
@@ -2045,7 +2045,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                           )}
                         </td>
                         <td className="py-3 px-4 text-xs font-semibold">
-                          <span className={isLight ? 'text-[#243315]' : 'text-neutral-300'}>
+                          <span className={isLight ? 'text-[#0F172A]' : 'text-neutral-300'}>
                             {student.enrolledCourseName || '-'}
                           </span>
                         </td>
@@ -2059,8 +2059,8 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                               onClick={() => setViewingStudent(student)}
                               className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                                 isLight
-                                  ? 'border-[#E5DCBE] text-[#243315] hover:border-[#587731] hover:text-[#587731]'
-                                  : 'border-neutral-700 text-neutral-300 hover:border-[#587731] hover:text-[#8CB752]'
+                                  ? 'border-[#CBD5E1] text-[#0F172A] hover:border-[#2563EB] hover:text-[#2563EB]'
+                                  : 'border-neutral-700 text-neutral-300 hover:border-[#2563EB] hover:text-[#60A5FA]'
                               }`}
                               title="View complete student details"
                             >
@@ -2069,7 +2069,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRowTransfer(student, 1)}
-                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] hover:border-[#587731] transition-all duration-150 cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#2563EB] transition-all duration-150 cursor-pointer shadow-2xs"
                               title="Move back to Phase 1 (Keval)"
                             >
                               ← Phase 1
@@ -2077,7 +2077,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleQuickRowTransfer(student, 2)}
-                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] hover:border-[#587731] transition-all duration-150 cursor-pointer shadow-2xs"
+                              className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] hover:border-[#2563EB] transition-all duration-150 cursor-pointer shadow-2xs"
                               title="Move to Phase 2 (Hiren)"
                             >
                               ← Phase 2
@@ -2093,7 +2093,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         </div>
 
         {/* Phase 3 Mobile Cards List */}
-        <div className={`md:hidden divide-y ${isLight ? 'divide-[#E5DCBE]' : 'divide-neutral-800'}`}>
+        <div className={`md:hidden divide-y ${isLight ? 'divide-[#CBD5E1]' : 'divide-neutral-800'}`}>
           {phase3Students.length === 0 ? (
             <div className="p-8 text-center text-xs text-neutral-500 font-bold">
               No students currently assigned to Phase 3.
@@ -2105,22 +2105,22 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 <div key={student.id} className="p-4 space-y-2.5 text-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className={`font-black text-sm ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>{student.name}</div>
-                      <div className="text-[11px] font-mono text-[#587731] dark:text-[#8CB752] mt-0.5">{student.id}</div>
+                      <div className={`font-black text-sm ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>{student.name}</div>
+                      <div className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA] mt-0.5">{student.id}</div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] font-bold">
                       #{(phase3Page - 1) * pageSize + idx + 1}
                     </span>
                   </div>
 
                   <div className="space-y-1 text-neutral-400 font-medium">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                       <span className="truncate">{student.enrolledCourseName || '-'}</span>
                     </div>
                     {student.phone && (
                       <div className="flex items-center gap-1.5 font-mono">
-                        <Phone className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                        <Phone className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                         <span>+91 {student.phone}</span>
                       </div>
                     )}
@@ -2136,12 +2136,12 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     </div>
                   </div>
 
-                  <div className={`pt-2 flex items-center justify-between gap-2 border-t ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800'}`}>
+                  <div className={`pt-2 flex items-center justify-between gap-2 border-t ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800'}`}>
                     <button
                       type="button"
                       onClick={() => setViewingStudent(student)}
                       className={`px-2.5 py-1 text-xs font-bold rounded-lg border ${
-                        isLight ? 'border-[#E5DCBE] text-[#243315]' : 'border-neutral-700 text-neutral-300'
+                        isLight ? 'border-[#CBD5E1] text-[#0F172A]' : 'border-neutral-700 text-neutral-300'
                       }`}
                     >
                       View Details
@@ -2150,14 +2150,14 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleQuickRowTransfer(student, 1)}
-                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                       >
                         ← Phase 1
                       </button>
                       <button
                         type="button"
                         onClick={() => handleQuickRowTransfer(student, 2)}
-                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                       >
                         ← Phase 2
                       </button>
@@ -2172,7 +2172,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
         {phase3Students.length > pageSize && (
           <div
             className={`p-3 border-t flex items-center justify-between text-xs font-bold ${
-              isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950 border-[#2C3D21]'
+              isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950 border-[#1E293B]'
             }`}
           >
             <span>
@@ -2206,19 +2206,19 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
           <div
             className={`w-full max-w-md p-6 rounded-2xl border shadow-2xl space-y-4 ${
               isLight
-                ? 'bg-white border-[#E5DCBE] text-[#19240E]'
-                : 'bg-neutral-900 border-[#2C3D21] text-neutral-100'
+                ? 'bg-white border-[#CBD5E1] text-[#020617]'
+                : 'bg-neutral-900 border-[#1E293B] text-neutral-100'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#587731]/20 text-[#587731] dark:text-[#8CB752] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#2563EB]/20 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
                   <ArrowRightLeft className="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <div>
                   <h3 className="text-base font-black tracking-tight">Confirm Phase Assignment</h3>
                   <p className="text-xs text-neutral-400 mt-0.5">
-                    Target: <strong className="text-[#587731] dark:text-[#8CB752]">Phase {confirmModalData.targetPhase} — {confirmModalData.targetPerson}</strong>
+                    Target: <strong className="text-[#2563EB] dark:text-[#60A5FA]">Phase {confirmModalData.targetPhase} — {confirmModalData.targetPerson}</strong>
                   </p>
                 </div>
               </div>
@@ -2233,7 +2233,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
 
             <div
               className={`p-3.5 rounded-xl border text-xs space-y-2 max-h-48 overflow-y-auto ${
-                isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950 border-[#2C3D21]'
+                isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950 border-[#1E293B]'
               }`}
             >
               <div className="font-bold text-neutral-400 uppercase tracking-wider text-[10px]">
@@ -2253,8 +2253,8 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
 
             <div className={`p-3 rounded-xl border text-[11px] font-semibold leading-relaxed ${
               isLight
-                ? 'bg-[#F5EFDF] border-[#E5DCBE] text-[#243315]'
-                : 'bg-[#587731]/15 border-[#587731]/30 text-neutral-200'
+                ? 'bg-[#F1F5F9] border-[#CBD5E1] text-[#0F172A]'
+                : 'bg-[#2563EB]/15 border-[#2563EB]/30 text-neutral-200'
             }`}>
               <strong>Essential Rule:</strong> Moving students assigns them exclusively to Phase {confirmModalData.targetPhase} ({confirmModalData.targetPerson}) and removes them from previous phases. Course, fees, and invoice records remain 100% intact.
             </div>
@@ -2264,7 +2264,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 type="button"
                 onClick={() => setConfirmModalData(null)}
                 className={`px-3.5 py-2 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
-                  isLight ? 'border-[#E5DCBE] hover:bg-[#FAF6EE]' : 'border-neutral-700 hover:bg-neutral-800'
+                  isLight ? 'border-[#CBD5E1] hover:bg-[#FFFFFF]' : 'border-neutral-700 hover:bg-neutral-800'
                 }`}
               >
                 Cancel
@@ -2273,7 +2273,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 type="button"
                 onClick={handleConfirmTransfer}
                 className={`px-3.5 py-2 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
-                  isLight ? 'border-[#E5DCBE] hover:bg-[#FAF6EE] text-[#243315]' : 'border-neutral-700 hover:bg-neutral-800 text-neutral-200'
+                  isLight ? 'border-[#CBD5E1] hover:bg-[#FFFFFF] text-[#0F172A]' : 'border-neutral-700 hover:bg-neutral-800 text-neutral-200'
                 }`}
                 title="Stage changes to commit later via the Save Changes button"
               >
@@ -2282,9 +2282,9 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               <button
                 type="button"
                 onClick={handleDirectTransferAndSave}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-black rounded-xl bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] shadow-md transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-black rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-md transition-all cursor-pointer"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#FAF6EE]" />
+                <CheckCircle2 className="w-4 h-4 text-[#FFFFFF]" />
                 <span>Save &amp; Move to Phase {confirmModalData.targetPhase} ({confirmModalData.targetPerson}) Now</span>
               </button>
             </div>
@@ -2298,19 +2298,19 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
           <div
             className={`w-full max-w-lg p-6 rounded-2xl border shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto ${
               isLight
-                ? 'bg-white border-[#E5DCBE] text-[#19240E]'
-                : 'bg-neutral-900 border-[#2C3D21] text-neutral-100'
+                ? 'bg-white border-[#CBD5E1] text-[#020617]'
+                : 'bg-neutral-900 border-[#1E293B] text-neutral-100'
             }`}
           >
-            <div className={`flex items-start justify-between gap-3 border-b pb-3 ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800'}`}>
+            <div className={`flex items-start justify-between gap-3 border-b pb-3 ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800'}`}>
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#587731] to-[#7EA746] text-[#FAF6EE] flex items-center justify-center text-base font-black shrink-0 shadow-md">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#60A5FA] text-[#FFFFFF] flex items-center justify-center text-base font-black shrink-0 shadow-md">
                   {viewingStudent.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-black tracking-tight">{viewingStudent.name}</h3>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs font-mono font-bold text-[#587731] dark:text-[#8CB752]">{viewingStudent.id}</span>
+                    <span className="text-xs font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">{viewingStudent.id}</span>
                     {viewingStudent.enrollmentId && (
                       <span className="text-xs font-mono text-neutral-400">· {viewingStudent.enrollmentId}</span>
                     )}
@@ -2331,13 +2331,13 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
               const pInfo = getPhaseForStudent(viewingStudent);
               return (
                 <div className={`p-3 rounded-xl border flex items-center justify-between ${
-                  isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-[#182214]/80 border-[#2C3D21]'
+                  isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-[#111827]/80 border-[#1E293B]'
                 }`}>
                   <div>
-                    <div className="text-[10px] font-black uppercase tracking-wider text-[#587731] dark:text-[#8CB752]">
+                    <div className="text-[10px] font-black uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
                       Active Phase Assignment
                     </div>
-                    <div className={`text-sm font-black mt-0.5 ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                    <div className={`text-sm font-black mt-0.5 ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                       Phase {pInfo.phase} — {pInfo.assignedPerson}
                     </div>
                   </div>
@@ -2351,40 +2351,40 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
 
             {/* Student Metadata Grid */}
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950/60 border-neutral-800'}`}>
+              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950/60 border-neutral-800'}`}>
                 <div className="text-neutral-500 font-bold">Contact Number</div>
-                <div className={`font-mono font-bold mt-1 ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>
+                <div className={`font-mono font-bold mt-1 ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>
                   {viewingStudent.phone ? `+91 ${viewingStudent.phone}` : '-'}
                 </div>
               </div>
-              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950/60 border-neutral-800'}`}>
+              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950/60 border-neutral-800'}`}>
                 <div className="text-neutral-500 font-bold">Email Address</div>
-                <div className={`font-mono font-bold mt-1 truncate ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`} title={viewingStudent.email}>
+                <div className={`font-mono font-bold mt-1 truncate ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`} title={viewingStudent.email}>
                   {viewingStudent.email || '-'}
                 </div>
               </div>
-              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950/60 border-neutral-800'}`}>
+              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950/60 border-neutral-800'}`}>
                 <div className="text-neutral-500 font-bold">Enrolled Course</div>
-                <div className={`font-bold mt-1 ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>{viewingStudent.enrolledCourseName}</div>
+                <div className={`font-bold mt-1 ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>{viewingStudent.enrolledCourseName}</div>
               </div>
-              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950/60 border-neutral-800'}`}>
+              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950/60 border-neutral-800'}`}>
                 <div className="text-neutral-500 font-bold">Admission Date</div>
-                <div className={`font-mono font-bold mt-1 ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>{viewingStudent.enrollmentDate || '-'}</div>
+                <div className={`font-mono font-bold mt-1 ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>{viewingStudent.enrollmentDate || '-'}</div>
               </div>
             </div>
 
             {/* Fee & Financial Summary */}
-            <div className={`p-3.5 rounded-xl border text-xs space-y-2 ${isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950 border-neutral-800'}`}>
+            <div className={`p-3.5 rounded-xl border text-xs space-y-2 ${isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950 border-neutral-800'}`}>
               <div className="flex items-center justify-between font-bold text-neutral-400 text-[11px]">
                 <span>Tuition Ledger</span>
-                <span className="uppercase font-mono px-2 py-0.5 rounded bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] font-black">
+                <span className="uppercase font-mono px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] font-black">
                   {viewingStudent.paymentStatus}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center pt-1 font-mono">
                 <div>
                   <div className="text-neutral-500 text-[10px]">Agreed Fee</div>
-                  <div className={`font-black text-sm ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>
+                  <div className={`font-black text-sm ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>
                     ₹{(viewingStudent.agreedFee || 5000).toLocaleString('en-IN')}
                   </div>
                 </div>
@@ -2404,7 +2404,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
             </div>
 
             {/* Direct Reassignment Quick Actions */}
-            <div className={`space-y-1.5 pt-2 border-t ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800'}`}>
+            <div className={`space-y-1.5 pt-2 border-t ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800'}`}>
               <div className="text-xs font-bold text-neutral-400">Quick Phase Transfer:</div>
               <div className="grid grid-cols-3 gap-2">
                 <button
@@ -2413,7 +2413,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     handleQuickRowTransfer(viewingStudent, 1);
                     setViewingStudent(null);
                   }}
-                  className="px-3 py-2 text-xs font-black rounded-xl bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-all cursor-pointer text-center"
+                  className="px-3 py-2 text-xs font-black rounded-xl bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-all cursor-pointer text-center"
                 >
                   Phase 1 (Keval)
                 </button>
@@ -2423,7 +2423,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     handleQuickRowTransfer(viewingStudent, 2);
                     setViewingStudent(null);
                   }}
-                  className="px-3 py-2 text-xs font-black rounded-xl bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-all cursor-pointer text-center"
+                  className="px-3 py-2 text-xs font-black rounded-xl bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-all cursor-pointer text-center"
                 >
                   Phase 2 (Hiren)
                 </button>
@@ -2433,7 +2433,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                     handleQuickRowTransfer(viewingStudent, 3);
                     setViewingStudent(null);
                   }}
-                  className="px-3 py-2 text-xs font-black rounded-xl bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 hover:bg-[#587731] hover:text-[#FAF6EE] transition-all cursor-pointer text-center"
+                  className="px-3 py-2 text-xs font-black rounded-xl bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-all cursor-pointer text-center"
                 >
                   Phase 3 (Shweta)
                 </button>
@@ -2446,7 +2446,7 @@ export const PhaseManagementView: React.FC<PhaseManagementViewProps> = ({
                 onClick={() => setViewingStudent(null)}
                 className={`px-4 py-2 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
                   isLight
-                    ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border border-[#E5DCBE]'
+                    ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1]'
                     : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200'
                 }`}
               >

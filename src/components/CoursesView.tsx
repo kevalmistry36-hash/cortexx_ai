@@ -119,26 +119,26 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
 
   // Shared card classes - Olive & Beige palette matching Dashboard, Students & Invoices
   const kpiCardClass = isLight
-    ? 'dashboard-kpi-card bg-[#FAF6EE] border-2 border-[#E5DCBE] border-t-4 border-t-[#587731] shadow-sm hover:shadow-xl hover:border-[#587731] hover:-translate-y-0.5 text-[#243315] rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between'
-    : 'dashboard-kpi-card bg-[#182214]/90 border border-[#2C3D21] border-t-4 border-t-[#587731] hover:border-[#587731]/70 hover:shadow-xl hover:shadow-[#587731]/10 hover:-translate-y-0.5 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between';
+    ? 'dashboard-kpi-card bg-[#FFFFFF] border-2 border-[#CBD5E1] border-t-4 border-t-[#2563EB] shadow-sm hover:shadow-xl hover:border-[#2563EB] hover:-translate-y-0.5 text-[#0F172A] rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between'
+    : 'dashboard-kpi-card bg-[#111827]/90 border border-[#1E293B] border-t-4 border-t-[#2563EB] hover:border-[#2563EB]/70 hover:shadow-xl hover:shadow-[#2563EB]/10 hover:-translate-y-0.5 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between';
 
   const kpiTitleClass = isLight
-    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#243315] font-sans truncate'
+    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#0F172A] font-sans truncate'
     : 'text-[11px] sm:text-xs font-bold tracking-wider uppercase text-neutral-200 font-sans truncate';
 
   const kpiNumberClass = isLight
-    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#19240E] tracking-tight'
+    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#020617] tracking-tight'
     : 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-white tracking-tight';
 
   const kpiSubtextClass = isLight
-    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#243315] font-extrabold font-sans'
+    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#0F172A] font-extrabold font-sans'
     : 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-neutral-300 font-semibold font-sans';
 
   const kpiBadgeClass =
-    'text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 font-sans shrink-0';
+    'text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 font-sans shrink-0';
 
   const kpiIconBoxClass =
-    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#587731]/15 border border-[#587731]/35 flex items-center justify-center text-[#587731] dark:text-[#8CB752] shadow-sm shrink-0';
+    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/35 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shadow-sm shrink-0';
 
   const certifiedCount = courses.filter(c => c.certificateIncluded).length;
   const totalModules = courses.reduce((sum, c) => sum + (c.modules?.length || 0), 0);
@@ -146,19 +146,19 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header - Matches Dashboard Command Center */}
-      <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b ${isLight ? 'border-[#E5DCBE]' : 'border-[#2C3D21]'}`}>
+      <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b ${isLight ? 'border-[#CBD5E1]' : 'border-[#1E293B]'}`}>
         <div>
-          <h1 className={`text-2xl lg:text-3xl font-extrabold tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+          <h1 className={`text-2xl lg:text-3xl font-extrabold tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
             Course Curriculum Catalog
           </h1>
-          <p className={`text-sm mt-1 ${isLight ? 'text-[#243315] font-bold' : 'text-neutral-400'}`}>
-            Cortexx AI Institute · <span className="text-[#587731] dark:text-[#8CB752] font-black">Practical AI Modules, Pricing &amp; Syllabus</span>
+          <p className={`text-sm mt-1 ${isLight ? 'text-[#0F172A] font-bold' : 'text-neutral-400'}`}>
+            Cortexx AI Institute · <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">Practical AI Modules, Pricing &amp; Syllabus</span>
           </p>
         </div>
 
         <button
           onClick={openAddModal}
-          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black rounded-xl shadow-md transition-colors shrink-0 text-sm cursor-pointer"
+          className="flex items-center justify-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black rounded-xl shadow-md transition-colors shrink-0 text-sm cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Course</span>
@@ -175,7 +175,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <span className={kpiTitleClass}>Total Courses</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <BookOpen className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <BookOpen className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-2">
@@ -183,7 +183,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <span className={kpiBadgeClass}>Live</span>
           </div>
           <div className={kpiSubtextClass}>
-            <span className={isLight ? 'text-[#243315] font-extrabold' : 'text-neutral-300'}>Active Academic Programs</span>
+            <span className={isLight ? 'text-[#0F172A] font-extrabold' : 'text-neutral-300'}>Active Academic Programs</span>
           </div>
         </div>
 
@@ -195,7 +195,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <span className={kpiTitleClass}>Flagship Program</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <Sparkles className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <Sparkles className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-2">
@@ -203,7 +203,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <span className={kpiBadgeClass}>Practical AI</span>
           </div>
           <div className={kpiSubtextClass}>
-            <span className={isLight ? 'text-[#243315] font-extrabold' : 'text-neutral-300'}>Hands-on Masterclass</span>
+            <span className={isLight ? 'text-[#0F172A] font-extrabold' : 'text-neutral-300'}>Hands-on Masterclass</span>
           </div>
         </div>
 
@@ -215,7 +215,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <span className={kpiTitleClass}>Certifications</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <Award className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <Award className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-2">
@@ -223,7 +223,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <span className={kpiBadgeClass}>Included</span>
           </div>
           <div className={kpiSubtextClass}>
-            <span className={isLight ? 'text-[#243315] font-extrabold' : 'text-amber-400'}>QR Verified Credentials</span>
+            <span className={isLight ? 'text-[#0F172A] font-extrabold' : 'text-amber-400'}>QR Verified Credentials</span>
           </div>
         </div>
 
@@ -235,7 +235,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <span className={kpiTitleClass}>Practical Modules</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <CheckCircle className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <CheckCircle className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-2">
@@ -243,7 +243,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             <span className={kpiBadgeClass}>Topics</span>
           </div>
           <div className={kpiSubtextClass}>
-            <span className={isLight ? 'text-[#243315] font-extrabold' : 'text-neutral-300'}>Curriculum Breakdown</span>
+            <span className={isLight ? 'text-[#0F172A] font-extrabold' : 'text-neutral-300'}>Curriculum Breakdown</span>
           </div>
         </div>
       </div>
@@ -258,12 +258,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               key={course.id}
               className={`flex flex-col justify-between border rounded-2xl p-6 transition-all duration-300 relative overflow-hidden hover:-translate-y-1 ${
                 isLight
-                  ? `bg-[#FAF6EE] border-2 ${isFlagship ? 'border-[#587731] shadow-md hover:shadow-xl' : 'border-[#E5DCBE] shadow-sm hover:shadow-lg'} text-[#243315]`
-                  : `bg-[#182214]/90 ${isFlagship ? 'border-[#587731]/70 shadow-lg shadow-[#587731]/20 hover:border-[#587731]' : 'border-[#2C3D21] hover:border-neutral-700 hover:shadow-lg'} text-neutral-100`
+                  ? `bg-[#FFFFFF] border-2 ${isFlagship ? 'border-[#2563EB] shadow-md hover:shadow-xl' : 'border-[#CBD5E1] shadow-sm hover:shadow-lg'} text-[#0F172A]`
+                  : `bg-[#111827]/90 ${isFlagship ? 'border-[#2563EB]/70 shadow-lg shadow-[#2563EB]/20 hover:border-[#2563EB]' : 'border-[#1E293B] hover:border-neutral-700 hover:shadow-lg'} text-neutral-100`
               }`}
             >
               {isFlagship && (
-                <div className="absolute top-0 right-0 bg-[#587731] text-[#FAF6EE] text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-bl-xl shadow-sm">
+                <div className="absolute top-0 right-0 bg-[#2563EB] text-[#FFFFFF] text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-bl-xl shadow-sm">
                   Flagship Program
                 </div>
               )}
@@ -271,12 +271,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <div>
                 {/* Course Metadata Strip */}
                 <div className="flex items-center gap-2 text-xs font-mono font-black">
-                  <span className={isLight ? 'text-[#243315]' : 'text-neutral-300'}>{course.duration}</span>
-                  <span className={isLight ? 'text-[#587731]' : 'text-neutral-600'}>·</span>
-                  <span className={isLight ? 'text-[#243315]' : 'text-neutral-300'}>{course.mode}</span>
+                  <span className={isLight ? 'text-[#0F172A]' : 'text-neutral-300'}>{course.duration}</span>
+                  <span className={isLight ? 'text-[#2563EB]' : 'text-neutral-600'}>·</span>
+                  <span className={isLight ? 'text-[#0F172A]' : 'text-neutral-300'}>{course.mode}</span>
                   {course.certificateIncluded && (
                     <>
-                      <span className={isLight ? 'text-[#587731]' : 'text-neutral-600'}>·</span>
+                      <span className={isLight ? 'text-[#2563EB]' : 'text-neutral-600'}>·</span>
                       <span className={`flex items-center gap-1 font-black ${isLight ? 'text-emerald-800' : 'text-emerald-400'}`}>
                         <Award className="w-3.5 h-3.5" /> Certificate
                       </span>
@@ -285,35 +285,35 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 </div>
 
                 {/* Course Title & Fee */}
-                <h3 className={`text-xl font-black mt-2 leading-snug tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                <h3 className={`text-xl font-black mt-2 leading-snug tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                   {course.name}
                 </h3>
 
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className={`text-3xl font-black font-mono tabular-nums ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                  <span className={`text-3xl font-black font-mono tabular-nums ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                     ₹{course.fee.toLocaleString('en-IN')}
                   </span>
-                  <span className={`text-xs font-black ${isLight ? 'text-[#587731]' : 'text-neutral-400'}`}>All-Inclusive</span>
+                  <span className={`text-xs font-black ${isLight ? 'text-[#2563EB]' : 'text-neutral-400'}`}>All-Inclusive</span>
                 </div>
 
-                <p className={`text-xs mt-3 line-clamp-2 leading-relaxed font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
+                <p className={`text-xs mt-3 line-clamp-2 leading-relaxed font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
                   {course.description}
                 </p>
 
                 {/* Module List (Interactive Numbered Roadmap) */}
-                <div className={`mt-5 pt-4 border-t ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800/80'}`}>
-                  <div className={`text-xs font-black uppercase tracking-wider mb-2.5 flex items-center justify-between ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
+                <div className={`mt-5 pt-4 border-t ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800/80'}`}>
+                  <div className={`text-xs font-black uppercase tracking-wider mb-2.5 flex items-center justify-between ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
                     <span>Curriculum Syllabus</span>
-                    <span className={`font-mono text-[11px] font-black ${isLight ? 'text-[#587731]' : 'text-neutral-400'}`}>{course.modules.length} Modules</span>
+                    <span className={`font-mono text-[11px] font-black ${isLight ? 'text-[#2563EB]' : 'text-neutral-400'}`}>{course.modules.length} Modules</span>
                   </div>
 
-                  <ul className={`space-y-1.5 max-h-52 overflow-y-auto pr-1 text-xs font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-200'}`}>
+                  <ul className={`space-y-1.5 max-h-52 overflow-y-auto pr-1 text-xs font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-200'}`}>
                     {course.modules.map((mod, modIdx) => (
-                      <li key={modIdx} className="flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-[#587731]/10 transition-colors">
-                        <span className="w-5 h-5 rounded-md bg-[#587731]/15 border border-[#587731]/30 text-[#587731] dark:text-[#8CB752] font-mono text-[10px] flex items-center justify-center shrink-0 font-black">
+                      <li key={modIdx} className="flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-[#2563EB]/10 transition-colors">
+                        <span className="w-5 h-5 rounded-md bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#2563EB] dark:text-[#60A5FA] font-mono text-[10px] flex items-center justify-center shrink-0 font-black">
                           {modIdx + 1 < 10 ? `0${modIdx + 1}` : modIdx + 1}
                         </span>
-                        <span className={`truncate text-xs ${isLight ? 'text-[#243315] font-bold' : 'text-neutral-200'}`}>
+                        <span className={`truncate text-xs ${isLight ? 'text-[#0F172A] font-bold' : 'text-neutral-200'}`}>
                           {mod.replace(/^\d+[\.\s]+/, '')}
                         </span>
                       </li>
@@ -323,10 +323,10 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className={`mt-6 pt-4 border-t flex flex-col gap-2 ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800'}`}>
+              <div className={`mt-6 pt-4 border-t flex flex-col gap-2 ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800'}`}>
                 <button
                   onClick={() => onEnrollInCourse(course)}
-                  className="w-full py-2.5 px-3 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer border border-[#486228] active:scale-[0.99]"
+                  className="w-full py-2.5 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-black rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md cursor-pointer border border-[#1D4ED8] active:scale-[0.99]"
                 >
                   <Users className="w-3.5 h-3.5" />
                   <span>Enroll Student</span>
@@ -335,7 +335,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 <div className={`flex items-center justify-end gap-2 pt-1 text-xs font-bold ${isLight ? 'text-black' : 'text-neutral-500'}`}>
                   <button
                     onClick={() => openEditModal(course)}
-                    className={`flex items-center gap-1 cursor-pointer transition-colors ${isLight ? 'text-black font-black hover:text-[#587731]' : 'hover:text-[#8CB752]'}`}
+                    className={`flex items-center gap-1 cursor-pointer transition-colors ${isLight ? 'text-black font-black hover:text-[#2563EB]' : 'hover:text-[#60A5FA]'}`}
                   >
                     <Edit3 className="w-3 h-3" /> Edit
                   </button>
@@ -403,7 +403,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="e.g. 1-Month Practical AI Course"
-                    className="w-full px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    className="w-full px-3.5 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30"
                   />
                 </div>
 
@@ -417,7 +417,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       value={duration}
                       onChange={e => setDuration(e.target.value)}
                       placeholder="1 Month"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30"
                     />
                   </div>
 
@@ -430,7 +430,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       value={mode}
                       onChange={e => setMode(e.target.value)}
                       placeholder="100% Online"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30"
                     />
                   </div>
 
@@ -443,7 +443,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                       min={0}
                       value={fee}
                       onChange={e => setFee(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-sm font-mono text-neutral-100 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30"
                     />
                   </div>
                 </div>
@@ -454,7 +454,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     id="certCheck"
                     checked={certificateIncluded}
                     onChange={e => setCertificateIncluded(e.target.checked)}
-                    className="rounded border-neutral-700 text-[#587731] focus:ring-[#587731]"
+                    className="rounded border-neutral-700 text-[#2563EB] focus:ring-[#2563EB]"
                   />
                   <label htmlFor="certCheck" className="text-xs font-medium text-neutral-300">
                     Official Course Certificate Included upon Completion
@@ -470,7 +470,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     value={description}
                     onChange={e => setDescription(e.target.value)}
                     placeholder="Hands-on practical AI mastery from foundation to agentic tools."
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm text-neutral-100 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30"
                   />
                 </div>
 
@@ -484,7 +484,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     value={modulesText}
                     onChange={e => setModulesText(e.target.value)}
                     placeholder="01. AI Tools & Productivity&#10;02. Prompt Engineering&#10;03. AI Image Generation..."
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs font-mono text-neutral-100 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30"
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs font-mono text-neutral-100 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30"
                   />
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-xl shadow-md transition-colors cursor-pointer border border-[#486228]"
+                  className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black text-xs rounded-xl shadow-md transition-colors cursor-pointer border border-[#1D4ED8]"
                 >
                   Save Course
                 </button>

@@ -500,10 +500,10 @@ export async function sendAdmissionLetterEmail(
     <head><meta charset="utf-8"></head>
     <body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0f172a;">
       <div style="max-width: 640px; margin: 30px auto; background-color: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;">
-        <div style="background: linear-gradient(135deg, #11180E 0%, #243315 100%); padding: 30px; color: #FAF6EE; border-bottom: 3px solid #587731;">
-          <h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; color: #FAF6EE;">${INSTITUTE_PROFILE.name.toUpperCase()}</h1>
+        <div style="background: linear-gradient(135deg, #0B0F19 0%, #0F172A 100%); padding: 30px; color: #FFFFFF; border-bottom: 3px solid #2563EB;">
+          <h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; color: #FFFFFF;">${INSTITUTE_PROFILE.name.toUpperCase()}</h1>
           <p style="margin: 4px 0 0; font-size: 13px; color: #D4DEBE; font-style: italic;">"${INSTITUTE_PROFILE.tagline}"</p>
-          <div style="margin-top: 12px; display: inline-block; background-color: rgba(88,119,49,0.35); border: 1px solid #8CB752; border-radius: 6px; padding: 4px 12px; font-size: 11px; font-weight: 700; color: #FAF6EE; letter-spacing: 1px;">
+          <div style="margin-top: 12px; display: inline-block; background-color: rgba(88,119,49,0.35); border: 1px solid #60A5FA; border-radius: 6px; padding: 4px 12px; font-size: 11px; font-weight: 700; color: #FFFFFF; letter-spacing: 1px;">
             OFFICIAL ADMISSION CONFIRMATION LETTER · ${letter.letterNumber}
           </div>
         </div>
@@ -513,7 +513,7 @@ export async function sendAdmissionLetterEmail(
             Congratulations and welcome to <strong>${INSTITUTE_PROFILE.name}</strong>! We are pleased to officially confirm your admission into the <strong>${letter.courseName}</strong> (${letter.courseDuration}, ${letter.courseMode}).
           </p>
           <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; margin-bottom: 22px;">
-            <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: #243315; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
+            <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: #0F172A; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
               Enrollment & Batch Particulars
             </div>
             <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
@@ -523,7 +523,7 @@ export async function sendAdmissionLetterEmail(
               <tr><td style="padding: 6px 0; color: #64748b;">Duration & Mode:</td><td style="padding: 6px 0; text-align: right; font-weight: 600; color: #0f172a;">${letter.courseDuration} · ${letter.courseMode}</td></tr>
               <tr><td style="padding: 6px 0; color: #64748b;">Batch Start Date:</td><td style="padding: 6px 0; text-align: right; font-weight: 700; color: #0f172a;">${letter.batchStartDate || letter.enrollmentDate}</td></tr>
               <tr><td style="padding: 6px 0; color: #64748b;">Session Timing:</td><td style="padding: 6px 0; text-align: right; font-weight: 600; color: #0f172a;">${letter.batchTiming || '7:00 PM - 8:30 PM IST'}</td></tr>
-              <tr><td style="padding: 6px 0; color: #64748b;">Academic Lead / Mentor:</td><td style="padding: 6px 0; text-align: right; font-weight: 700; color: #243315;">${letter.assignedMentor || 'Keval'}</td></tr>
+              <tr><td style="padding: 6px 0; color: #64748b;">Academic Lead / Mentor:</td><td style="padding: 6px 0; text-align: right; font-weight: 700; color: #0F172A;">${letter.assignedMentor || 'Keval'}</td></tr>
               <tr><td style="padding: 6px 0; color: #64748b;">Course Tuition & Paid:</td><td style="padding: 6px 0; text-align: right; font-weight: 700; color: #0f172a;">${inr(letter.agreedFee)} (Paid: ${inr(letter.amountPaid)})</td></tr>
             </table>
           </div>
@@ -532,7 +532,7 @@ export async function sendAdmissionLetterEmail(
             We look forward to seeing you in live hands-on training sessions. For any support, contact us at <strong>${INSTITUTE_PROFILE.phone}</strong> or <strong>${INSTITUTE_PROFILE.email}</strong>.
           </p>
         </div>
-        <div style="background-color: #11180E; padding: 18px 30px; text-align: center; color: #94a3b8; font-size: 11px;">
+        <div style="background-color: #0B0F19; padding: 18px 30px; text-align: center; color: #94a3b8; font-size: 11px;">
           <p style="margin: 0;">© ${new Date().getFullYear()} ${INSTITUTE_PROFILE.name} · ${INSTITUTE_PROFILE.tagline}</p>
         </div>
       </div>

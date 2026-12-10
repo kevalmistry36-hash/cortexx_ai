@@ -358,26 +358,26 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
 
   // Shared card classes - Olive & Beige palette with proper responsive typography
   const kpiCardClass = isLight
-    ? 'dashboard-kpi-card bg-[#FAF6EE] border-2 border-[#E5DCBE] border-t-4 border-t-[#587731] shadow-md hover:border-[#587731] text-[#243315] rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between'
-    : 'dashboard-kpi-card bg-[#182214]/90 border border-[#2C3D21] border-t-4 border-t-[#587731] hover:border-[#587731]/70 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between';
+    ? 'dashboard-kpi-card bg-[#FFFFFF] border-2 border-[#CBD5E1] border-t-4 border-t-[#2563EB] shadow-md hover:border-[#2563EB] text-[#0F172A] rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between'
+    : 'dashboard-kpi-card bg-[#111827]/90 border border-[#1E293B] border-t-4 border-t-[#2563EB] hover:border-[#2563EB]/70 text-neutral-100 rounded-xl p-4 sm:p-5 transition-all relative overflow-hidden flex flex-col justify-between';
 
   const kpiTitleClass = isLight
-    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#243315] font-sans truncate'
+    ? 'text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#0F172A] font-sans truncate'
     : 'text-[11px] sm:text-xs font-bold tracking-wider uppercase text-neutral-200 font-sans truncate';
 
   const kpiNumberClass = isLight
-    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#19240E] tracking-tight'
+    ? 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-[#020617] tracking-tight'
     : 'text-2xl sm:text-3xl xl:text-4xl font-black font-sans tabular-nums text-white tracking-tight';
 
   const kpiSubtextClass = isLight
-    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#243315] font-extrabold font-sans'
+    ? 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[#0F172A] font-extrabold font-sans'
     : 'mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-neutral-300 font-semibold font-sans';
 
   const kpiBadgeClass =
-    'kpi-orange-badge text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/30 font-sans shrink-0';
+    'kpi-orange-badge text-[10px] sm:text-[11px] uppercase font-black tracking-wider px-2 sm:px-2.5 py-0.5 rounded-md bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/30 font-sans shrink-0';
 
   const kpiIconBoxClass =
-    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#587731]/15 border border-[#587731]/35 flex items-center justify-center text-[#587731] dark:text-[#8CB752] shadow-sm shrink-0';
+    'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/35 flex items-center justify-center text-[#2563EB] dark:text-[#60A5FA] shadow-sm shrink-0';
 
   const paidCount = students.filter(s => s.paymentStatus === 'paid').length;
   const partialCount = students.filter(s => s.paymentStatus === 'partially_paid').length;
@@ -387,13 +387,13 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header & Primary Action - Matches Dashboard Command Center */}
-      <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b ${isLight ? 'border-[#E5DCBE]' : 'border-neutral-800/80'}`}>
+      <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b ${isLight ? 'border-[#CBD5E1]' : 'border-neutral-800/80'}`}>
         <div>
-          <h1 className={`text-2xl lg:text-3xl font-extrabold tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+          <h1 className={`text-2xl lg:text-3xl font-extrabold tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
             Student Admissions
           </h1>
-          <p className={`text-sm mt-1 ${isLight ? 'text-[#243315] font-semibold' : 'text-neutral-400'}`}>
-            Cortexx AI Institute · <span className="text-[#587731] font-bold">Registrations, Enrollment IDs & Fee Ledgers</span>
+          <p className={`text-sm mt-1 ${isLight ? 'text-[#0F172A] font-semibold' : 'text-neutral-400'}`}>
+            Cortexx AI Institute · <span className="text-[#2563EB] font-bold">Registrations, Enrollment IDs & Fee Ledgers</span>
           </p>
         </div>
 
@@ -402,12 +402,12 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
             onClick={handleExportStudentsExcel}
             className={`flex items-center justify-center gap-2 px-3.5 py-2 font-bold rounded-xl border shadow-sm transition-colors shrink-0 text-sm cursor-pointer ${
               isLight
-                ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
+                ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
                 : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700/80'
             }`}
             title="Export all student records to Excel (.xlsx)"
           >
-            <FileDown className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+            <FileDown className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             <span>Export Excel</span>
           </button>
 
@@ -415,20 +415,20 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
             onClick={() => setIsBulkImportOpen(true)}
             className={`flex items-center justify-center gap-2 px-3.5 py-2 font-bold rounded-xl border shadow-sm transition-colors shrink-0 text-sm cursor-pointer ${
               isLight
-                ? 'bg-[#FAF6EE] hover:bg-[#F5EFDF] text-[#243315] border-[#E5DCBE] hover:border-[#587731]'
+                ? 'bg-[#FFFFFF] hover:bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1] hover:border-[#2563EB]'
                 : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-700/80'
             }`}
             title="Import multiple students from Excel (.xlsx, .xls) or Google Sheets"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+            <FileSpreadsheet className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             <span>Import Excel</span>
           </button>
 
           <button
             onClick={openAddModal}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black rounded-xl shadow-md transition-colors shrink-0 text-sm cursor-pointer"
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black rounded-xl shadow-md transition-colors shrink-0 text-sm cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#FAF6EE]" />
+            <Plus className="w-4 h-4 text-[#FFFFFF]" />
             <span>New Admission</span>
           </button>
         </div>
@@ -461,7 +461,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
             {lastDeletedStudent && (
               <button
                 onClick={handleUndoDelete}
-                className="flex items-center gap-1.5 px-3 py-1 text-xs font-black text-[#587731] dark:text-[#8CB752] hover:text-[#486228] dark:hover:text-[#A4D465] bg-[#587731]/15 hover:bg-[#587731]/25 border border-[#587731]/35 rounded-lg transition-all duration-150 cursor-pointer shadow-2xs"
+                className="flex items-center gap-1.5 px-3 py-1 text-xs font-black text-[#2563EB] dark:text-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] bg-[#2563EB]/15 hover:bg-[#2563EB]/25 border border-[#2563EB]/35 rounded-lg transition-all duration-150 cursor-pointer shadow-2xs"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Undo</span>
@@ -487,7 +487,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               <span className={kpiTitleClass}>Total Enrolled</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <Users className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <Users className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-1.5 flex-wrap">
@@ -567,7 +567,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               <span className={kpiTitleClass}>Total Collection</span>
             </div>
             <div className={kpiIconBoxClass}>
-              <IndianRupee className="w-4 h-4 text-[#587731] dark:text-[#8CB752]" />
+              <IndianRupee className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between gap-1.5 flex-wrap">
@@ -592,7 +592,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search by student name, phone (+91), email, or Student ID..."
-            className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-sm placeholder-neutral-500 focus:outline-none focus:border-[#587731] focus:ring-1 focus:ring-[#587731]/30 transition-all border ${
+            className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-sm placeholder-neutral-500 focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB]/30 transition-all border ${
               isLight
                 ? 'bg-white border-neutral-300 text-black font-semibold shadow-sm'
                 : 'bg-neutral-900 border-neutral-800 text-neutral-200'
@@ -604,7 +604,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           {/* View Mode Toggle: Table View and Card View Tabs */}
           <div className={`flex items-center gap-1 p-1 rounded-xl border shrink-0 ${
-            isLight ? 'bg-[#FAF6EE] border-[#E5DCBE] shadow-2xs' : 'bg-[#182214] border-[#2C3D21]'
+            isLight ? 'bg-[#FFFFFF] border-[#CBD5E1] shadow-2xs' : 'bg-[#111827] border-[#1E293B]'
           }`}>
             <button
               type="button"
@@ -614,10 +614,10 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                   : isLight
-                  ? 'text-[#243315] hover:text-[#587731] font-bold hover:bg-[#587731]/10'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#587731]/20'
+                  ? 'text-[#0F172A] hover:text-[#2563EB] font-bold hover:bg-[#2563EB]/10'
+                  : 'text-neutral-400 hover:text-white hover:bg-[#2563EB]/20'
               }`}
               title="Switch to Table View"
             >
@@ -632,10 +632,10 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               }}
               className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 viewMode === 'card'
-                  ? 'bg-[#587731] text-[#FAF6EE] shadow-sm border border-[#486228]'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm border border-[#1D4ED8]'
                   : isLight
-                  ? 'text-[#243315] hover:text-[#587731] font-bold hover:bg-[#587731]/10'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#587731]/20'
+                  ? 'text-[#0F172A] hover:text-[#2563EB] font-bold hover:bg-[#2563EB]/10'
+                  : 'text-neutral-400 hover:text-white hover:bg-[#2563EB]/20'
               }`}
               title="Switch to Card View"
             >
@@ -646,14 +646,14 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
 
           {/* Status Filter Segmented Control */}
           <div className={`flex items-center gap-1 p-1 rounded-xl border shrink-0 ${
-            isLight ? 'bg-[#FAF6EE] border-[#E5DCBE] shadow-2xs' : 'bg-[#182214] border-[#2C3D21]'
+            isLight ? 'bg-[#FFFFFF] border-[#CBD5E1] shadow-2xs' : 'bg-[#111827] border-[#1E293B]'
           }`}>
             <button
               onClick={() => setStatusFilter('all')}
               className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 statusFilter === 'all'
-                  ? 'bg-[#587731] text-[#FAF6EE] shadow-sm font-black border border-[#486228]'
-                  : isLight ? 'text-[#243315] hover:text-[#587731] font-bold hover:bg-[#587731]/10' : 'text-neutral-400 hover:text-neutral-200 hover:bg-[#587731]/15'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm font-black border border-[#1D4ED8]'
+                  : isLight ? 'text-[#0F172A] hover:text-[#2563EB] font-bold hover:bg-[#2563EB]/10' : 'text-neutral-400 hover:text-neutral-200 hover:bg-[#2563EB]/15'
               }`}
             >
               All ({students.length})
@@ -663,7 +663,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 statusFilter === 'paid'
                   ? 'bg-emerald-600 text-white shadow-sm font-black border border-emerald-700'
-                  : isLight ? 'text-[#243315] hover:text-emerald-700 font-bold hover:bg-emerald-500/10' : 'text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/15'
+                  : isLight ? 'text-[#0F172A] hover:text-emerald-700 font-bold hover:bg-emerald-500/10' : 'text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/15'
               }`}
             >
               Paid ({paidCount})
@@ -673,7 +673,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 statusFilter === 'partially_paid'
                   ? 'bg-amber-600 text-white shadow-sm font-black border border-amber-700'
-                  : isLight ? 'text-[#243315] hover:text-amber-700 font-bold hover:bg-amber-500/10' : 'text-neutral-400 hover:text-amber-400 hover:bg-amber-500/15'
+                  : isLight ? 'text-[#0F172A] hover:text-amber-700 font-bold hover:bg-amber-500/10' : 'text-neutral-400 hover:text-amber-400 hover:bg-amber-500/15'
               }`}
             >
               Partial ({partialCount})
@@ -683,7 +683,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
               className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all duration-150 cursor-pointer ${
                 statusFilter === 'unpaid'
                   ? 'bg-rose-600 text-white shadow-sm font-black border border-rose-700'
-                  : isLight ? 'text-[#243315] hover:text-rose-700 font-bold hover:bg-rose-500/10' : 'text-neutral-400 hover:text-rose-400 hover:bg-rose-500/15'
+                  : isLight ? 'text-[#0F172A] hover:text-rose-700 font-bold hover:bg-rose-500/10' : 'text-neutral-400 hover:text-rose-400 hover:bg-rose-500/15'
               }`}
             >
               Pending ({unpaidCount})
@@ -701,7 +701,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
           <div className="hidden md:block overflow-x-auto max-h-[75vh]">
             <table className="w-full text-left text-sm border-collapse min-w-[720px]">
               <thead className={`text-xs uppercase tracking-wider font-black border-b sticky top-0 z-10 backdrop-blur-md ${
-                isLight ? 'bg-[#F5EFDF] text-[#19240E] border-[#E5DCBE] shadow-2xs' : 'bg-neutral-900/95 text-neutral-200 font-bold border-neutral-700/80 shadow-2xs'
+                isLight ? 'bg-[#F1F5F9] text-[#020617] border-[#CBD5E1] shadow-2xs' : 'bg-neutral-900/95 text-neutral-200 font-bold border-neutral-700/80 shadow-2xs'
               }`}>
                 <tr>
                   <th className="py-4 px-4 font-black">Student & Contact Details</th>
@@ -738,21 +738,21 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         {/* Column 1: Student & Contact Details */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-start gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-[#587731]/15 border border-[#587731]/30 flex items-center justify-center font-bold text-[#587731] dark:text-[#8CB752] text-xs shrink-0 mt-0.5 shadow-sm">
+                            <div className="w-9 h-9 rounded-xl bg-[#2563EB]/15 border border-[#2563EB]/30 flex items-center justify-center font-bold text-[#2563EB] dark:text-[#60A5FA] text-xs shrink-0 mt-0.5 shadow-sm">
                               {initials}
                             </div>
                             <div className="min-w-0 space-y-0.5">
                               {/* Line 1: Student Name */}
-                              <div className={`font-black text-sm tracking-tight truncate ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                              <div className={`font-black text-sm tracking-tight truncate ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                                 {student.name}
                               </div>
                               {/* Line 2: Phone Number */}
-                              <div className={`flex items-center gap-1.5 text-xs font-mono font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
-                                <Phone className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                              <div className={`flex items-center gap-1.5 text-xs font-mono font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
+                                <Phone className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                                 <span>+91 {student.phone}</span>
                               </div>
                               {/* Line 3: Mail ID */}
-                              <div className={`flex items-center gap-1.5 text-xs font-mono font-medium ${isLight ? 'text-[#3E5422]' : 'text-neutral-400'}`}>
+                              <div className={`flex items-center gap-1.5 text-xs font-mono font-medium ${isLight ? 'text-[#334155]' : 'text-neutral-400'}`}>
                                 <Mail className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                                 <span className="truncate max-w-[190px]" title={student.email}>{student.email}</span>
                               </div>
@@ -764,16 +764,16 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         <td className="py-3.5 px-4">
                           <div className="space-y-0.5">
                             {/* Line 1: Course Name */}
-                            <div className={`font-black text-sm tracking-tight ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                            <div className={`font-black text-sm tracking-tight ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                               {student.enrolledCourseName}
                             </div>
                             {/* Line 2: Duration */}
-                            <div className={`text-xs flex items-center gap-1.5 font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-300'}`}>
-                              <BookOpen className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                            <div className={`text-xs flex items-center gap-1.5 font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-300'}`}>
+                              <BookOpen className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                               <span>{course?.duration || '1 Month Practical'}</span>
                             </div>
                             {/* Line 3: Duration Date / Admission Date */}
-                            <div className={`text-xs font-mono flex items-center gap-1.5 font-medium ${isLight ? 'text-[#3E5422]' : 'text-neutral-400'}`}>
+                            <div className={`text-xs font-mono flex items-center gap-1.5 font-medium ${isLight ? 'text-[#334155]' : 'text-neutral-400'}`}>
                               <Calendar className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                               <span>{student.enrollmentDate}</span>
                             </div>
@@ -795,19 +795,19 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                                   : isLight ? 'bg-rose-50 text-rose-800 border-rose-300' : 'bg-rose-500/20 text-rose-400 border-rose-500/50'
                               }`}
                             >
-                              <option value="paid" className="bg-[#FAF6EE] text-emerald-800 font-bold">
+                              <option value="paid" className="bg-[#FFFFFF] text-emerald-800 font-bold">
                                 ✓ Paid
                               </option>
-                              <option value="unpaid" className="bg-[#FAF6EE] text-rose-800 font-bold">
+                              <option value="unpaid" className="bg-[#FFFFFF] text-rose-800 font-bold">
                                 ✕ Unpaid
                               </option>
                               {student.paymentStatus === 'partially_paid' && (
-                                <option value="partially_paid" className="bg-[#FAF6EE] text-amber-800 font-bold">
+                                <option value="partially_paid" className="bg-[#FFFFFF] text-amber-800 font-bold">
                                   ⏳ Partial
                                 </option>
                               )}
                             </select>
-                            <span className={`text-[10px] font-mono uppercase font-black ${isLight ? 'text-[#587731]' : 'text-neutral-400'}`}>
+                            <span className={`text-[10px] font-mono uppercase font-black ${isLight ? 'text-[#2563EB]' : 'text-neutral-400'}`}>
                               {student.paymentMethod || 'UPI'}
                             </span>
                           </div>
@@ -817,7 +817,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         <td className="py-3.5 px-4 text-right font-mono text-xs">
                           {/* Total Paid with + sign */}
                           <div className="flex items-center justify-end gap-1.5">
-                            <span className={`text-[11px] font-sans font-bold ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>Paid:</span>
+                            <span className={`text-[11px] font-sans font-bold ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>Paid:</span>
                             <span className={`font-black text-sm tracking-tight ${isLight ? 'text-emerald-700 font-mono' : 'text-emerald-400'}`}>
                               +₹{paid.toLocaleString('en-IN')}
                             </span>
@@ -839,7 +839,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                           </div>
 
                           {/* Total Fee Reference */}
-                          <div className={`text-[10px] mt-0.5 font-bold ${isLight ? 'text-[#3E5422]' : 'text-neutral-500'}`}>
+                          <div className={`text-[10px] mt-0.5 font-bold ${isLight ? 'text-[#334155]' : 'text-neutral-500'}`}>
                             Total: ₹{totalFee.toLocaleString('en-IN')}
                           </div>
                         </td>
@@ -850,7 +850,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                             <button
                               onClick={() => handleDownloadStudentInvoicePdf(student)}
                               title={`Download Tax Invoice (PDF) for ${student.name}`}
-                              className="p-1.5 text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border border-[#587731]/30 rounded-lg transition-colors cursor-pointer group flex items-center gap-1"
+                              className="p-1.5 text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border border-[#2563EB]/30 rounded-lg transition-colors cursor-pointer group flex items-center gap-1"
                             >
                               <Download className="w-4 h-4 group-hover:scale-110 transition-transform" />
                               <span className="text-[10px] font-black">PDF</span>
@@ -859,7 +859,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                               onClick={() => onGenerateInvoiceForStudent(student)}
                               title="Generate Invoice in Ledger"
                               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                                isLight ? 'text-[#243315] hover:text-[#587731] hover:bg-[#E5DCBE]' : 'text-neutral-400 hover:text-emerald-400 hover:bg-neutral-800'
+                                isLight ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#CBD5E1]' : 'text-neutral-400 hover:text-emerald-400 hover:bg-neutral-800'
                               }`}
                             >
                               <Receipt className="w-4 h-4" />
@@ -868,7 +868,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                               onClick={() => openEditModal(student)}
                               title="Edit Student Info"
                               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                                isLight ? 'text-[#243315] hover:text-blue-600 hover:bg-blue-50' : 'text-neutral-400 hover:text-blue-400 hover:bg-neutral-800'
+                                isLight ? 'text-[#0F172A] hover:text-blue-600 hover:bg-blue-50' : 'text-neutral-400 hover:text-blue-400 hover:bg-neutral-800'
                               }`}
                             >
                               <Edit3 className="w-4 h-4" />
@@ -891,7 +891,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
           </div>
 
           {/* Mobile Students Cards List (Properly Arranged Vertical Fees Status Layout) */}
-          <div className={`md:hidden divide-y ${isLight ? 'divide-[#E5DCBE] bg-[#FAF6EE]' : 'divide-neutral-800 bg-neutral-900/40'}`}>
+          <div className={`md:hidden divide-y ${isLight ? 'divide-[#CBD5E1] bg-[#FFFFFF]' : 'divide-neutral-800 bg-neutral-900/40'}`}>
             {filteredStudents.length === 0 ? (
               <div className="p-8 text-center text-neutral-500">
                 <User className="w-8 h-8 mx-auto text-neutral-600 mb-2 opacity-50" />
@@ -913,24 +913,24 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                   .slice(0, 2) || 'ST';
 
                 return (
-                  <div key={student.id} className={`p-4 space-y-3.5 transition-colors ${isLight ? 'hover:bg-[#F5EFDF]/60 text-[#243315]' : 'hover:bg-neutral-900/60 text-neutral-100'}`}>
+                  <div key={student.id} className={`p-4 space-y-3.5 transition-colors ${isLight ? 'hover:bg-[#F1F5F9]/60 text-[#0F172A]' : 'hover:bg-neutral-900/60 text-neutral-100'}`}>
                     {/* Header: Avatar, Name, IDs */}
                     <div className="flex items-start gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#587731] to-[#7EA746] border-2 border-[#587731]/40 flex items-center justify-center font-black text-[#FAF6EE] text-sm shrink-0 shadow-md mt-0.5">
+                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#60A5FA] border-2 border-[#2563EB]/40 flex items-center justify-center font-black text-[#FFFFFF] text-sm shrink-0 shadow-md mt-0.5">
                         {initials}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className={`font-black text-base truncate ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`} title={student.name}>
+                        <h4 className={`font-black text-base truncate ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`} title={student.name}>
                           {student.name}
                         </h4>
                         <div className="flex items-center gap-1.5 flex-wrap mt-1">
                           {student.id && (
-                            <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-md border border-[#587731]/30 bg-[#587731]/15 text-[#587731] dark:text-[#8CB752]">
+                            <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-md border border-[#2563EB]/30 bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA]">
                               ID: {student.id}
                             </span>
                           )}
                           {student.enrollmentId && (
-                            <span className={`text-[10px] font-mono font-black px-2 py-0.5 rounded-md border ${isLight ? 'border-[#E5DCBE] bg-[#F5EFDF] text-[#243315]' : 'border-neutral-700 bg-neutral-800 text-neutral-200'}`}>
+                            <span className={`text-[10px] font-mono font-black px-2 py-0.5 rounded-md border ${isLight ? 'border-[#CBD5E1] bg-[#F1F5F9] text-[#0F172A]' : 'border-neutral-700 bg-neutral-800 text-neutral-200'}`}>
                               {student.enrollmentId}
                             </span>
                           )}
@@ -939,15 +939,15 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     </div>
 
                     {/* Contact Info Box */}
-                    <div className={`p-2.5 rounded-xl border space-y-1.5 text-xs ${isLight ? 'bg-[#FAF6EE] border-[#E5DCBE]' : 'bg-neutral-950/60 border-neutral-800'}`}>
+                    <div className={`p-2.5 rounded-xl border space-y-1.5 text-xs ${isLight ? 'bg-[#FFFFFF] border-[#CBD5E1]' : 'bg-neutral-950/60 border-neutral-800'}`}>
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 font-mono font-black">
-                          <Phone className="w-3.5 h-3.5 text-[#587731] shrink-0" />
+                          <Phone className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                           <span>+91 {student.phone}</span>
                         </div>
                         <a
                           href={`tel:+91${student.phone}`}
-                          className="text-[11px] font-black px-2.5 py-0.5 rounded bg-[#587731] text-[#FAF6EE] shadow-xs"
+                          className="text-[11px] font-black px-2.5 py-0.5 rounded bg-[#2563EB] text-[#FFFFFF] shadow-xs"
                         >
                           Call
                         </a>
@@ -959,17 +959,17 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     </div>
 
                     {/* Course Details Box */}
-                    <div className={`p-2.5 rounded-xl border space-y-1 ${isLight ? 'bg-[#F5EFDF]/90 border-[#E5DCBE]' : 'bg-neutral-950/70 border-neutral-800/80'}`}>
-                      <div className={`text-xs font-black ${isLight ? 'text-[#19240E]' : 'text-neutral-200'}`}>
+                    <div className={`p-2.5 rounded-xl border space-y-1 ${isLight ? 'bg-[#F1F5F9]/90 border-[#CBD5E1]' : 'bg-neutral-950/70 border-neutral-800/80'}`}>
+                      <div className={`text-xs font-black ${isLight ? 'text-[#020617]' : 'text-neutral-200'}`}>
                         {student.enrolledCourseName}
                       </div>
-                      <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[#E5DCBE] dark:border-neutral-800/60 font-bold">
+                      <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[#CBD5E1] dark:border-neutral-800/60 font-bold">
                         <span className="flex items-center gap-1">
-                          <BookOpen className="w-3 h-3 text-[#587731]" />
+                          <BookOpen className="w-3 h-3 text-[#2563EB]" />
                           {course?.duration || '1 Month Practical'}
                         </span>
                         <span className="flex items-center gap-1 font-mono">
-                          <Calendar className="w-3 h-3 text-[#587731]" />
+                          <Calendar className="w-3 h-3 text-[#2563EB]" />
                           {student.enrollmentDate}
                         </span>
                       </div>
@@ -978,12 +978,12 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     {/* PROPER VERTICAL FEES STATUS BLOCK */}
                     <div className={`p-3.5 rounded-xl border-2 space-y-2.5 ${
                       isLight
-                        ? 'bg-[#FAF6EE] border-[#587731]/40 shadow-sm'
-                        : 'bg-[#182214]/90 border-[#2C3D21]'
+                        ? 'bg-[#FFFFFF] border-[#2563EB]/40 shadow-sm'
+                        : 'bg-[#111827]/90 border-[#1E293B]'
                     }`}>
                       {/* Header with Fee Status & Dropdown */}
-                      <div className="flex items-center justify-between pb-2 border-b border-[#E5DCBE] dark:border-[#2C3D21]">
-                        <span className="text-[11px] font-black uppercase tracking-wider font-sans text-[#587731] dark:text-[#8CB752] flex items-center gap-1.5">
+                      <div className="flex items-center justify-between pb-2 border-b border-[#CBD5E1] dark:border-[#1E293B]">
+                        <span className="text-[11px] font-black uppercase tracking-wider font-sans text-[#2563EB] dark:text-[#60A5FA] flex items-center gap-1.5">
                           <IndianRupee className="w-3.5 h-3.5" />
                           <span>Vertical Fee Status</span>
                         </span>
@@ -999,27 +999,27 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                               : 'bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/50'
                           }`}
                         >
-                          <option value="paid" className="bg-[#FAF6EE] text-emerald-800 font-bold">✓ Paid</option>
-                          <option value="unpaid" className="bg-[#FAF6EE] text-rose-800 font-bold">✕ Unpaid</option>
+                          <option value="paid" className="bg-[#FFFFFF] text-emerald-800 font-bold">✓ Paid</option>
+                          <option value="unpaid" className="bg-[#FFFFFF] text-rose-800 font-bold">✕ Unpaid</option>
                           {student.paymentStatus === 'partially_paid' && (
-                            <option value="partially_paid" className="bg-[#FAF6EE] text-amber-800 font-bold">⏳ Partial</option>
+                            <option value="partially_paid" className="bg-[#FFFFFF] text-amber-800 font-bold">⏳ Partial</option>
                           )}
                         </select>
                       </div>
 
                       {/* Vertical Row 1: Total Course Fee */}
                       <div className="flex items-center justify-between text-xs">
-                        <span className={`font-bold font-sans ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                        <span className={`font-bold font-sans ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                           Total Course Fee:
                         </span>
-                        <span className={`font-mono font-black text-sm ${isLight ? 'text-[#19240E]' : 'text-neutral-100'}`}>
+                        <span className={`font-mono font-black text-sm ${isLight ? 'text-[#020617]' : 'text-neutral-100'}`}>
                           ₹{totalFee.toLocaleString('en-IN')}
                         </span>
                       </div>
 
                       {/* Vertical Row 2: Total Paid */}
                       <div className="flex items-center justify-between text-xs">
-                        <span className={`font-bold font-sans ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                        <span className={`font-bold font-sans ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                           Total Paid:
                         </span>
                         <span className="font-mono font-black text-base text-emerald-700 dark:text-emerald-400">
@@ -1028,8 +1028,8 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       </div>
 
                       {/* Vertical Row 3: Remaining Due / Balance */}
-                      <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
-                        <span className={`font-bold font-sans ${isLight ? 'text-[#243315]' : 'text-neutral-400'}`}>
+                      <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#CBD5E1] dark:border-[#1E293B]">
+                        <span className={`font-bold font-sans ${isLight ? 'text-[#0F172A]' : 'text-neutral-400'}`}>
                           Remaining Due / Balance:
                         </span>
                         {balance > 0 ? (
@@ -1044,16 +1044,16 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       </div>
 
                       {/* Vertical Row 4: Mode & Progress Bar */}
-                      <div className="space-y-1 pt-1 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
+                      <div className="space-y-1 pt-1 border-t border-[#CBD5E1] dark:border-[#1E293B]">
                         <div className="flex items-center justify-between text-[10px] font-mono font-bold">
-                          <span className="uppercase px-1.5 py-0.5 rounded bg-[#587731]/15 text-[#587731] dark:text-[#8CB752]">
+                          <span className="uppercase px-1.5 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA]">
                             Mode: {student.paymentMethod || 'UPI'}
                           </span>
-                          <span className="text-[#587731] dark:text-[#8CB752] font-black">{percentPaid}% Cleared</span>
+                          <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">{percentPaid}% Cleared</span>
                         </div>
-                        <div className={`w-full h-2 rounded-full overflow-hidden ${isLight ? 'bg-[#E5DCBE]' : 'bg-neutral-800'}`}>
+                        <div className={`w-full h-2 rounded-full overflow-hidden ${isLight ? 'bg-[#CBD5E1]' : 'bg-neutral-800'}`}>
                           <div
-                            className="h-full bg-gradient-to-r from-[#587731] to-[#8CB752] rounded-full transition-all duration-300"
+                            className="h-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA] rounded-full transition-all duration-300"
                             style={{ width: `${percentPaid}%` }}
                           />
                         </div>
@@ -1061,10 +1061,10 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     </div>
 
                     {/* Actions Bar */}
-                    <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#E5DCBE] dark:border-neutral-800/80 flex-wrap">
+                    <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-[#CBD5E1] dark:border-neutral-800/80 flex-wrap">
                       <button
                         onClick={() => handleDownloadStudentInvoicePdf(student)}
-                        className="px-2.5 py-1.5 text-xs font-bold text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border border-[#587731]/40 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-2.5 py-1.5 text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border border-[#2563EB]/40 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                         title="Download Tax Invoice PDF"
                       >
                         <Download className="w-3.5 h-3.5" />
@@ -1073,7 +1073,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       <button
                         onClick={() => onGenerateInvoiceForStudent(student)}
                         className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
-                          isLight ? 'text-[#243315] hover:text-[#587731] hover:bg-[#E5DCBE]' : 'text-neutral-400 hover:text-emerald-400 hover:bg-neutral-800'
+                          isLight ? 'text-[#0F172A] hover:text-[#2563EB] hover:bg-[#CBD5E1]' : 'text-neutral-400 hover:text-emerald-400 hover:bg-neutral-800'
                         }`}
                         title="Generate Invoice"
                       >
@@ -1082,7 +1082,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       <button
                         onClick={() => openEditModal(student)}
                         className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
-                          isLight ? 'text-[#243315] hover:text-blue-600 hover:bg-blue-50' : 'text-neutral-400 hover:text-blue-400 hover:bg-neutral-800'
+                          isLight ? 'text-[#0F172A] hover:text-blue-600 hover:bg-blue-50' : 'text-neutral-400 hover:text-blue-400 hover:bg-neutral-800'
                         }`}
                         title="Edit Student"
                       >
@@ -1132,30 +1132,30 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 return (
                   <div
                     key={student.id}
-                    className="border-2 border-[#587731]/40 dark:border-[#587731]/50 rounded-2xl p-5 flex flex-col justify-between gap-4.5 bg-gradient-to-br from-[#FAF6EE] via-[#F5EFDF] to-[#EBE2CD] dark:from-[#182214] dark:via-[#151D11] dark:to-[#121A0E] hover:border-[#587731] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 shadow-md group"
+                    className="border-2 border-[#2563EB]/40 dark:border-[#2563EB]/50 rounded-2xl p-5 flex flex-col justify-between gap-4.5 bg-gradient-to-br from-[#FFFFFF] via-[#F1F5F9] to-[#EBE2CD] dark:from-[#111827] dark:via-[#151D11] dark:to-[#121A0E] hover:border-[#2563EB] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 shadow-md group"
                   >
                     {/* Header: Avatar, Name, IDs & Status Indicator */}
                     <div className="space-y-3.5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3 min-w-0">
-                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#587731] to-[#7EA746] border-2 border-[#587731]/40 flex items-center justify-center font-black text-[#FAF6EE] text-base shrink-0 shadow-md mt-0.5">
+                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#60A5FA] border-2 border-[#2563EB]/40 flex items-center justify-center font-black text-[#FFFFFF] text-base shrink-0 shadow-md mt-0.5">
                             {initials}
                           </div>
                           <div className="min-w-0">
                             <h4
-                              className="font-black text-lg leading-snug truncate text-[#19240E] dark:text-[#E8F3D6] tracking-tight"
+                              className="font-black text-lg leading-snug truncate text-[#020617] dark:text-[#E8F3D6] tracking-tight"
                               title={student.name}
                             >
                               {student.name}
                             </h4>
                             <div className="flex items-center gap-1.5 flex-wrap mt-1">
                               {student.id && (
-                                <span className="text-[11px] font-mono font-black px-2 py-0.5 rounded-lg border-2 border-[#587731]/30 bg-[#587731]/15 text-[#587731] dark:text-[#8CB752]">
+                                <span className="text-[11px] font-mono font-black px-2 py-0.5 rounded-lg border-2 border-[#2563EB]/30 bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA]">
                                   ID: {student.id}
                                 </span>
                               )}
                               {student.enrollmentId && (
-                                <span className="text-[11px] font-mono font-black px-2 py-0.5 rounded-lg border-2 border-[#E5DCBE] dark:border-[#2C3D21] bg-[#F5EFDF] dark:bg-[#182214] text-[#243315] dark:text-[#E8F3D6]">
+                                <span className="text-[11px] font-mono font-black px-2 py-0.5 rounded-lg border-2 border-[#CBD5E1] dark:border-[#1E293B] bg-[#F1F5F9] dark:bg-[#111827] text-[#0F172A] dark:text-[#E8F3D6]">
                                   {student.enrollmentId}
                                 </span>
                               )}
@@ -1178,48 +1178,48 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       </div>
 
                       {/* Contact Info Card */}
-                      <div className="p-3 rounded-xl border-2 border-[#E5DCBE] dark:border-[#2C3D21] bg-[#FAF6EE]/80 dark:bg-[#182214]/60 text-xs space-y-2">
+                      <div className="p-3 rounded-xl border-2 border-[#CBD5E1] dark:border-[#1E293B] bg-[#FFFFFF]/80 dark:bg-[#111827]/60 text-xs space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 font-mono font-black text-[#243315] dark:text-[#E8F3D6] text-sm">
-                            <Phone className="w-4 h-4 text-[#587731] shrink-0" />
+                          <div className="flex items-center gap-2 font-mono font-black text-[#0F172A] dark:text-[#E8F3D6] text-sm">
+                            <Phone className="w-4 h-4 text-[#2563EB] shrink-0" />
                             <span>+91 {student.phone}</span>
                           </div>
                           <a
                             href={`tel:+91${student.phone}`}
-                            className="text-xs font-black px-3 py-1 rounded-lg bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] shadow-sm transition-all"
+                            className="text-xs font-black px-3 py-1 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] shadow-sm transition-all"
                           >
                             Call
                           </a>
                         </div>
-                        <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#243315] dark:text-[#E8F3D6]">
-                          <Mail className="w-4 h-4 text-[#587731] shrink-0" />
+                        <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#0F172A] dark:text-[#E8F3D6]">
+                          <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
                           <span className="truncate" title={student.email}>{student.email}</span>
                         </div>
                       </div>
 
                       {/* Enrolled Course & Duration Details */}
-                      <div className="p-3 rounded-xl border-2 border-[#E5DCBE] dark:border-[#2C3D21] bg-[#FAF6EE]/80 dark:bg-[#182214]/60 text-xs space-y-2">
-                        <div className="font-black text-sm tracking-tight flex items-center gap-2 text-[#243315] dark:text-[#E8F3D6]">
-                          <BookOpen className="w-4 h-4 text-[#587731] shrink-0" />
+                      <div className="p-3 rounded-xl border-2 border-[#CBD5E1] dark:border-[#1E293B] bg-[#FFFFFF]/80 dark:bg-[#111827]/60 text-xs space-y-2">
+                        <div className="font-black text-sm tracking-tight flex items-center gap-2 text-[#0F172A] dark:text-[#E8F3D6]">
+                          <BookOpen className="w-4 h-4 text-[#2563EB] shrink-0" />
                           <span className="truncate">{student.enrolledCourseName}</span>
                         </div>
-                        <div className="flex items-center justify-between text-xs gap-2 pt-1.5 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
-                          <div className="flex items-center gap-1.5 font-black text-[#243315] dark:text-[#E8F3D6]">
-                            <Clock className="w-4 h-4 text-[#587731] shrink-0" />
+                        <div className="flex items-center justify-between text-xs gap-2 pt-1.5 border-t border-[#CBD5E1] dark:border-[#1E293B]">
+                          <div className="flex items-center gap-1.5 font-black text-[#0F172A] dark:text-[#E8F3D6]">
+                            <Clock className="w-4 h-4 text-[#2563EB] shrink-0" />
                             <span>{course?.duration || '1 Month Practical'}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 font-mono font-black text-[#243315] dark:text-[#E8F3D6]">
-                            <Calendar className="w-4 h-4 text-[#587731] shrink-0" />
+                          <div className="flex items-center gap-1.5 font-mono font-black text-[#0F172A] dark:text-[#E8F3D6]">
+                            <Calendar className="w-4 h-4 text-[#2563EB] shrink-0" />
                             <span>{student.enrollmentDate}</span>
                           </div>
                         </div>
                       </div>
 
                       {/* PROPER VERTICAL FEES STATUS BLOCK */}
-                      <div className="p-3.5 rounded-xl border-2 border-[#587731]/40 dark:border-[#2C3D21] bg-[#FAF6EE] dark:bg-[#182214]/90 space-y-2.5 shadow-sm">
+                      <div className="p-3.5 rounded-xl border-2 border-[#2563EB]/40 dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827]/90 space-y-2.5 shadow-sm">
                         {/* Header with Fee Status & Dropdown */}
-                        <div className="flex items-center justify-between pb-2 border-b border-[#E5DCBE] dark:border-[#2C3D21]">
-                          <span className="text-[11px] font-black uppercase tracking-wider font-sans text-[#587731] dark:text-[#8CB752] flex items-center gap-1.5">
+                        <div className="flex items-center justify-between pb-2 border-b border-[#CBD5E1] dark:border-[#1E293B]">
+                          <span className="text-[11px] font-black uppercase tracking-wider font-sans text-[#2563EB] dark:text-[#60A5FA] flex items-center gap-1.5">
                             <IndianRupee className="w-3.5 h-3.5" />
                             <span>Vertical Fee Status</span>
                           </span>
@@ -1235,31 +1235,31 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                                 : 'bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/50'
                             }`}
                           >
-                            <option value="paid" className="bg-[#FAF6EE] text-emerald-800 font-bold">✓ Paid</option>
-                            <option value="unpaid" className="bg-[#FAF6EE] text-rose-800 font-bold">✕ Unpaid</option>
+                            <option value="paid" className="bg-[#FFFFFF] text-emerald-800 font-bold">✓ Paid</option>
+                            <option value="unpaid" className="bg-[#FFFFFF] text-rose-800 font-bold">✕ Unpaid</option>
                             {student.paymentStatus === 'partially_paid' && (
-                              <option value="partially_paid" className="bg-[#FAF6EE] text-amber-800 font-bold">⏳ Partial</option>
+                              <option value="partially_paid" className="bg-[#FFFFFF] text-amber-800 font-bold">⏳ Partial</option>
                             )}
                           </select>
                         </div>
 
                         {/* Vertical Row 1: Total Course Fee */}
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#243315] dark:text-[#C2B694]">Total Course Fee:</span>
-                          <span className="font-mono font-black text-sm text-[#19240E] dark:text-[#FAF6EE]">₹{totalFee.toLocaleString('en-IN')}</span>
+                          <span className="font-bold text-[#0F172A] dark:text-[#94A3B8]">Total Course Fee:</span>
+                          <span className="font-mono font-black text-sm text-[#020617] dark:text-[#FFFFFF]">₹{totalFee.toLocaleString('en-IN')}</span>
                         </div>
 
                         {/* Vertical Row 2: Total Paid */}
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-[#243315] dark:text-[#C2B694]">Total Paid:</span>
+                          <span className="font-bold text-[#0F172A] dark:text-[#94A3B8]">Total Paid:</span>
                           <span className="font-mono font-black text-base text-emerald-700 dark:text-emerald-400">
                             +₹{paid.toLocaleString('en-IN')}
                           </span>
                         </div>
 
                         {/* Vertical Row 3: Remaining Due / Balance */}
-                        <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
-                          <span className="font-bold text-[#243315] dark:text-[#C2B694]">Remaining Due / Balance:</span>
+                        <div className="flex items-center justify-between text-xs pt-1.5 border-t border-[#CBD5E1] dark:border-[#1E293B]">
+                          <span className="font-bold text-[#0F172A] dark:text-[#94A3B8]">Remaining Due / Balance:</span>
                           {balance > 0 ? (
                             <span className="text-xs font-black text-rose-700 dark:text-rose-400 bg-rose-500/20 border-2 border-rose-400 px-2.5 py-0.5 rounded-lg shadow-xs font-mono">
                               ₹{balance.toLocaleString('en-IN')} Due
@@ -1272,18 +1272,18 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         </div>
 
                         {/* Vertical Row 4: Mode & Progress Bar */}
-                        <div className="space-y-1.5 pt-1.5 border-t border-[#E5DCBE] dark:border-[#2C3D21]">
+                        <div className="space-y-1.5 pt-1.5 border-t border-[#CBD5E1] dark:border-[#1E293B]">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-mono uppercase font-black px-2 py-0.5 rounded-md bg-[#587731]/15 border border-[#587731]/30 text-[#587731] dark:text-[#8CB752]">
+                            <span className="font-mono uppercase font-black px-2 py-0.5 rounded-md bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#2563EB] dark:text-[#60A5FA]">
                               Mode: {student.paymentMethod || 'UPI'}
                             </span>
-                            <span className="font-black text-[#587731] dark:text-[#8CB752]">
+                            <span className="font-black text-[#2563EB] dark:text-[#60A5FA]">
                               {percentPaid}% Cleared
                             </span>
                           </div>
-                          <div className="w-full h-2 rounded-full bg-[#E5DCBE] dark:bg-neutral-800 border border-[#DCD1B0] dark:border-neutral-700 overflow-hidden">
+                          <div className="w-full h-2 rounded-full bg-[#CBD5E1] dark:bg-neutral-800 border border-[#CBD5E1] dark:border-neutral-700 overflow-hidden">
                             <div
-                              className="h-full bg-gradient-to-r from-[#587731] to-[#8CB752] rounded-full transition-all duration-300"
+                              className="h-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA] rounded-full transition-all duration-300"
                               style={{ width: `${percentPaid}%` }}
                             />
                           </div>
@@ -1291,7 +1291,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
 
                         {student.notes && (
                           <p
-                            className="text-xs font-bold italic truncate pt-1.5 border-t border-[#E5DCBE] dark:border-[#2C3D21] text-[#243315] dark:text-[#C2B694]"
+                            className="text-xs font-bold italic truncate pt-1.5 border-t border-[#CBD5E1] dark:border-[#1E293B] text-[#0F172A] dark:text-[#94A3B8]"
                             title={student.notes}
                           >
                             "{student.notes}"
@@ -1301,29 +1301,29 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     </div>
 
                     {/* Action Buttons Footer with Olive & Beige styling */}
-                    <div className="pt-3 border-t-2 border-[#E5DCBE] dark:border-[#2C3D21] grid grid-cols-4 gap-2">
+                    <div className="pt-3 border-t-2 border-[#CBD5E1] dark:border-[#1E293B] grid grid-cols-4 gap-2">
                       <button
                         onClick={() => handleDownloadStudentInvoicePdf(student)}
-                        className="py-2 px-2 text-xs font-black text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border-2 border-[#587731]/40 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer group"
+                        className="py-2 px-2 text-xs font-black text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border-2 border-[#2563EB]/40 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer group"
                         title="Download Tax Invoice PDF"
                       >
-                        <Download className="w-4 h-4 text-[#587731] group-hover:text-[#FAF6EE] transition-colors" />
+                        <Download className="w-4 h-4 text-[#2563EB] group-hover:text-[#FFFFFF] transition-colors" />
                         <span>PDF</span>
                       </button>
                       <button
                         onClick={() => onGenerateInvoiceForStudent(student)}
-                        className="py-2 px-2 text-xs font-black text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border-2 border-[#587731]/40 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer group"
+                        className="py-2 px-2 text-xs font-black text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border-2 border-[#2563EB]/40 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer group"
                         title="View / Record Invoice"
                       >
-                        <Receipt className="w-4 h-4 text-[#587731] group-hover:text-[#FAF6EE] transition-colors" />
+                        <Receipt className="w-4 h-4 text-[#2563EB] group-hover:text-[#FFFFFF] transition-colors" />
                         <span>Bill</span>
                       </button>
                       <button
                         onClick={() => openEditModal(student)}
-                        className="py-2 px-2 text-xs font-black text-[#587731] dark:text-[#8CB752] hover:text-[#FAF6EE] hover:bg-[#587731] bg-[#587731]/15 border-2 border-[#587731]/40 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer group"
+                        className="py-2 px-2 text-xs font-black text-[#2563EB] dark:text-[#60A5FA] hover:text-[#FFFFFF] hover:bg-[#2563EB] bg-[#2563EB]/15 border-2 border-[#2563EB]/40 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer group"
                         title="Edit Student Info"
                       >
-                        <Edit3 className="w-4 h-4 text-[#587731] group-hover:text-[#FAF6EE] transition-colors" />
+                        <Edit3 className="w-4 h-4 text-[#2563EB] group-hover:text-[#FFFFFF] transition-colors" />
                         <span>Edit</span>
                       </button>
                       <button
@@ -1385,7 +1385,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         });
                       }}
                       title="Scroll form fields"
-                      className="flex items-center gap-1 px-2 py-1 text-[10px] font-black rounded-lg bg-[#587731]/15 text-[#587731] dark:text-[#8CB752] border border-[#587731]/35 hover:bg-[#587731] hover:text-[#FAF6EE] transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-2 py-1 text-[10px] font-black rounded-lg bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/35 hover:bg-[#2563EB] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                     >
                       <ArrowUpDown className="w-2.5 h-2.5" />
                       <span>Scroll</span>
@@ -1415,7 +1415,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 {!editingStudent && (
                   <div className="px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg flex items-center justify-between gap-1.5 text-[11px]">
                     <div className="flex items-center gap-1.5 text-neutral-300 font-medium min-w-0 truncate">
-                      <FileSpreadsheet className="w-3.5 h-3.5 text-[#587731] dark:text-[#8CB752] shrink-0" />
+                      <FileSpreadsheet className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
                       <span className="truncate">Enrolling multiple students from a spreadsheet?</span>
                     </div>
                     <button
@@ -1424,7 +1424,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         handleCloseModal();
                         setIsBulkImportOpen(true);
                       }}
-                      className="text-[#587731] dark:text-[#8CB752] hover:underline font-black shrink-0 cursor-pointer whitespace-nowrap"
+                      className="text-[#2563EB] dark:text-[#60A5FA] hover:underline font-black shrink-0 cursor-pointer whitespace-nowrap"
                     >
                       Bulk Import Excel →
                     </button>
@@ -1448,7 +1448,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     value={formName}
                     onChange={e => setFormName(e.target.value)}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-medium text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
@@ -1469,7 +1469,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                         value={formPhone}
                         onChange={e => setFormPhone(e.target.value.replace(/\D/g, ''))}
                         placeholder="9825012345"
-                        className="w-full min-w-0 max-w-full box-border pl-8 pr-2 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                        className="w-full min-w-0 max-w-full box-border pl-8 pr-2 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono font-medium text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                       />
                     </div>
                   </div>
@@ -1484,7 +1484,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       value={formEmail}
                       onChange={e => setFormEmail(e.target.value)}
                       placeholder="student@example.com"
-                      className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-medium text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                 </div>
@@ -1497,13 +1497,13 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     </label>
                     <div className="flex items-center gap-2 text-[10px] text-neutral-400 font-mono">
                       <span className="font-semibold">Duration: {selectedCourse?.duration}</span>
-                      <span className="text-[#587731] dark:text-[#8CB752] font-black">Standard Fee: ₹{courseFee.toLocaleString('en-IN')}</span>
+                      <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">Standard Fee: ₹{courseFee.toLocaleString('en-IN')}</span>
                     </div>
                   </div>
                   <select
                     value={formCourseId}
                     onChange={e => setFormCourseId(e.target.value)}
-                    className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-semibold text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                   >
                     {courses.map(course => (
                       <option key={course.id} value={course.id}>
@@ -1522,7 +1522,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     <select
                       value={formFeeStatus}
                       onChange={e => handleFormFeeStatusChange(e.target.value as PaymentStatus)}
-                      className="w-full min-w-0 max-w-full box-border px-2 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-2 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-bold text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                     >
                       <option value="paid" className="bg-neutral-900 text-emerald-400 font-semibold">
                         ✓ Paid (Full Fee: ₹{courseFee.toLocaleString('en-IN')})
@@ -1551,7 +1551,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       max={courseFee}
                       value={formAmountPaid}
                       onChange={e => handleFormAmountPaidChange(Number(e.target.value))}
-                      className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono font-bold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono font-bold text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
                 </div>
@@ -1574,8 +1574,8 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       onClick={() => setFormPhase(1)}
                       className={`min-w-0 py-1.5 px-1.5 rounded-lg border text-center transition-all cursor-pointer flex items-center justify-center gap-1 ${
                         formPhase === 1
-                          ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm font-black'
-                          : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
+                          ? 'bg-[#2563EB] text-[#FFFFFF] border-[#1D4ED8] shadow-sm font-black'
+                          : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#2563EB]/60 font-bold'
                       }`}
                     >
                       <span className="text-[11px] leading-tight truncate">Phase 1</span>
@@ -1586,8 +1586,8 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       onClick={() => setFormPhase(2)}
                       className={`min-w-0 py-1.5 px-1.5 rounded-lg border text-center transition-all cursor-pointer flex items-center justify-center gap-1 ${
                         formPhase === 2
-                          ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm font-black'
-                          : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
+                          ? 'bg-[#2563EB] text-[#FFFFFF] border-[#1D4ED8] shadow-sm font-black'
+                          : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#2563EB]/60 font-bold'
                       }`}
                     >
                       <span className="text-[11px] leading-tight truncate">Phase 2</span>
@@ -1598,8 +1598,8 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       onClick={() => setFormPhase(3)}
                       className={`min-w-0 py-1.5 px-1.5 rounded-lg border text-center transition-all cursor-pointer flex items-center justify-center gap-1 ${
                         formPhase === 3
-                          ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] shadow-sm font-black'
-                          : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
+                          ? 'bg-[#2563EB] text-[#FFFFFF] border-[#1D4ED8] shadow-sm font-black'
+                          : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#2563EB]/60 font-bold'
                       }`}
                     >
                       <span className="text-[11px] leading-tight truncate">Phase 3</span>
@@ -1618,7 +1618,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                       type="date"
                       value={formEnrollmentDate}
                       onChange={e => setFormEnrollmentDate(e.target.value)}
-                      className="w-full min-w-0 max-w-full block box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono font-semibold text-neutral-100 focus:outline-none focus:border-[#587731]"
+                      className="w-full min-w-0 max-w-full block box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-mono font-semibold text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                     />
                   </div>
 
@@ -1634,8 +1634,8 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                           onClick={() => setFormPaymentMethod(method)}
                           className={`min-w-0 py-1.5 px-1 text-[10px] tracking-tight rounded-lg border text-center transition-all cursor-pointer truncate ${
                             formPaymentMethod === method
-                              ? 'bg-[#587731] text-[#FAF6EE] border-[#486228] font-black shadow-2xs'
-                              : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#587731]/60 font-bold'
+                              ? 'bg-[#2563EB] text-[#FFFFFF] border-[#1D4ED8] font-black shadow-2xs'
+                              : 'bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-[#2563EB]/60 font-bold'
                           }`}
                         >
                           {method}
@@ -1655,7 +1655,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                     value={formNotes}
                     onChange={e => setFormNotes(e.target.value)}
                     placeholder="e.g. Paid first installment via UPI. Batch timings confirmed."
-                    className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-medium text-neutral-100 focus:outline-none focus:border-[#587731]"
+                    className="w-full min-w-0 max-w-full box-border px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs font-medium text-neutral-100 focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
               </div>
@@ -1671,7 +1671,7 @@ export const StudentsView: React.FC<StudentsViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 sm:flex-none px-4 py-1.5 bg-[#587731] hover:bg-[#486228] text-[#FAF6EE] font-black text-xs rounded-lg shadow-sm transition-all cursor-pointer border border-[#486228] text-center whitespace-nowrap"
+                  className="flex-1 sm:flex-none px-4 py-1.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] font-black text-xs rounded-lg shadow-sm transition-all cursor-pointer border border-[#1D4ED8] text-center whitespace-nowrap"
                 >
                   {editingStudent ? 'Save Changes' : 'Confirm Admission'}
                 </button>
