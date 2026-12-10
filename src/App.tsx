@@ -22,7 +22,6 @@ import { BannerStudioView } from './components/BannerStudioView';
 import { YouTubeVideosView } from './components/YouTubeVideosView';
 import { PhaseManagementView } from './components/PhaseManagementView';
 import { CertificatesView } from './components/CertificatesView';
-import { AdmissionLettersView } from './components/AdmissionLettersView';
 import { CertificateVerificationGateway } from './components/CertificateVerificationGateway';
 import { InvoiceModal } from './components/InvoiceModal';
 import { ReceiptModal } from './components/ReceiptModal';
@@ -309,15 +308,6 @@ export default function App() {
               setIsGenerateInvoiceOpen(false);
               setSelectedStudentForInvoice(null);
             }}
-            theme={theme}
-          />
-        )}
-
-        {activeView === 'admission-letters' && (
-          <AdmissionLettersView
-            students={students}
-            courses={courses}
-            onOpenAddStudent={handleOpenAddStudent}
             theme={theme}
           />
         )}
